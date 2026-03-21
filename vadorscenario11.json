@@ -1,0 +1,2113 @@
+
+[
+  {
+    "id": "NEG01",
+    "roles": ["Acheteur", "Commercial", "Manager"],
+    "theme": "negotiation",
+    "image": "🤝",
+    "title": {
+      "fr": "Négociation avec un fournisseur japonais (Aisin)",
+      "en": "Negotiation with a Japanese supplier (Aisin)",
+      "cn": "与日本供应商（爱信）的谈判",
+      "jp": "日本のサプライヤー（アイシン）との交渉",
+      "nl": "Onderhandeling met een Japanse leverancier (Aisin)"
+    },
+    "dialogue": [
+      {
+        "who": "Fournisseur",
+        "emoji": "🇯🇵",
+        "text": {
+          "fr": "M. Tanaka, responsable commercial. Nous avons bien reçu votre demande de baisse de prix sur les pompes à huile. Nous proposons une réduction de 3%.",
+          "en": "Mr. Tanaka, sales manager. We have received your request for a price reduction on oil pumps. We propose a 3% reduction.",
+          "cn": "田中先生，销售经理。我们已收到您关于油泵降价的要求。我们提议降价3%。",
+          "jp": "田中と申します、営業責任者です。オイルポンプの値下げ依頼を承りました。3%の値下げを提案します。",
+          "nl": "Dhr. Tanaka, verkoopleider. We hebben uw verzoek om prijsverlaging op oliepompen ontvangen. We stellen een verlaging van 3% voor."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Merci M. Tanaka. Cependant, notre analyse des coûts montre que les matières premières ont baissé de 12% cette année. Nous visons 8%.",
+          "en": "Thank you, Mr. Tanaka. However, our cost analysis shows that raw materials have dropped by 12% this year. We are targeting 8%.",
+          "cn": "谢谢田中先生。然而，我们的成本分析显示今年原材料下降了12%。我们的目标是8%。",
+          "jp": "田中さん、ありがとうございます。しかし、当社のコスト分析では、今年の原材料は12%下落しています。8%を目標としています。",
+          "nl": "Dank u, meneer Tanaka. Onze kostenanalyse toont echter aan dat grondstoffen dit jaar met 12% zijn gedaald. We mikken op 8%."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[S:8]</strong> \"Nous envisageons de doubler les volumes l'an prochain. Une baisse de 8% rendrait ce partenariat très attractif.\"",
+          "en": "<strong>[S:8]</strong> \"We are considering doubling volumes next year. An 8% reduction would make this partnership very attractive.\"",
+          "cn": "<strong>[战略:8]</strong> “我们考虑明年将数量翻倍。8%的降价将使这个合作非常有吸引力。”",
+          "jp": "<strong>[戦略:8]</strong> 「来年は数量を倍増することを検討しています。8%の値下げはこのパートナーシップを非常に魅力的にします。」",
+          "nl": "<strong>[S:8]</strong> \"We overwegen om de volumes volgend jaar te verdubbelen. Een verlaging van 8% zou deze samenwerking zeer aantrekkelijk maken.\""
+        },
+        "attribute": "S",
+        "check": 8,
+        "response": {
+          "who": "Fournisseur",
+          "emoji": "🇯🇵",
+          "text": {
+            "fr": "C'est intéressant. Nous pourrions accepter 6%, avec un engagement de volume.",
+            "en": "That's interesting. We could accept 6%, with a volume commitment.",
+            "cn": "这很有趣。我们可以接受6%，但有数量承诺。",
+            "jp": "それは興味深いですね。数量確約で6%なら受け入れ可能です。",
+            "nl": "Dat is interessant. We zouden 6% kunnen accepteren, met een volumecommitment."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Vous obtenez 7% et sécurisez les volumes. Partenariat renforcé.",
+            "en": "You get 7% and secure volumes. Partnership strengthened.",
+            "cn": "你获得了7%的降价并锁定了数量。合作关系加强。",
+            "jp": "7%を獲得し、数量を確保。パートナーシップ強化。",
+            "nl": "U krijgt 7% en zekerheid over volumes. Partnerschap versterkt."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+7%", "Reputation": "+15", "Temps": "=", "Qualité": "+5", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le fournisseur ne croit pas à vos volumes. Il reste à 3%.",
+            "en": "The supplier doesn't believe your volumes. He stays at 3%.",
+            "cn": "供应商不相信你的数量。他坚持3%。",
+            "jp": "サプライヤーはあなたの数量を信じていません。3%のままです。",
+            "nl": "De leverancier gelooft uw volumes niet. Hij blijft bij 3%."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-3%", "Reputation": "-5", "Temps": "-1 sem", "Qualité": "=", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:9]</strong> \"Notre analyse du Vespel montre un potentiel de réduction des coûts de 15% via un changement de fournisseur. Peut-être pouvons-nous collaborer sur ce point?\"",
+          "en": "<strong>[I:9]</strong> \"Our analysis of Vespel shows a potential cost reduction of 15% through a supplier change. Perhaps we can collaborate on this?\"",
+          "cn": "<strong>[智力:9]</strong> “我们对Vespel的分析显示，通过更换供应商可以降低15%的成本。也许我们可以在这方面合作？”",
+          "jp": "<strong>[知性:9]</strong> 「Vespelの分析では、サプライヤー変更により15%のコスト削減の可能性があります。これについて協力できませんか？」",
+          "nl": "<strong>[I:9]</strong> \"Onze analyse van Vespel toont een potentiële kostenreductie van 15% door een leverancierswissel. Kunnen we hierin samenwerken?\""
+        },
+        "attribute": "I",
+        "check": 9,
+        "response": {
+          "who": "Fournisseur",
+          "emoji": "🇯🇵",
+          "text": {
+            "fr": "Vous avez fait une analyse très poussée. Discutons-en.",
+            "en": "You've done a very thorough analysis. Let's discuss it.",
+            "cn": "你做了非常深入的分析。我们来讨论一下。",
+            "jp": "非常に詳細な分析をされましたね。それについて話し合いましょう。",
+            "nl": "U heeft een zeer grondige analyse gemaakt. Laten we het bespreken."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Vous obtenez une réduction de 10% et une collaboration technique.",
+            "en": "You get a 10% reduction and technical collaboration.",
+            "cn": "你获得了10%的降价和技术合作。",
+            "jp": "10%の値下げと技術協力を得ました。",
+            "nl": "U krijgt 10% korting en technische samenwerking."
+          },
+          "xp": 35,
+          "impact": { "Budget": "+10%", "Reputation": "+20", "Temps": "-2 sem", "Qualité": "+10", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le fournisseur estime que vos données ne sont pas fiables.",
+            "en": "The supplier thinks your data is not reliable.",
+            "cn": "供应商认为你的数据不可靠。",
+            "jp": "サプライヤーはあなたのデータが信頼できないと考えています。",
+            "nl": "De leverancier vindt uw gegevens niet betrouwbaar."
+          },
+          "xp": 0,
+          "impact": { "Budget": "-2%", "Reputation": "-10", "Temps": "-1 sem", "Qualité": "-5", "Moral": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CRI01",
+    "roles": ["Acheteur", "Manager", "Qualité"],
+    "theme": "crisis",
+    "image": "🔥",
+    "title": {
+      "fr": "Crise d'approvisionnement chez Baxter",
+      "en": "Supply Crisis at Baxter",
+      "cn": "百特公司的供应危机",
+      "jp": "バクスターの供給危機",
+      "nl": "Leveringscrisis bij Baxter"
+    },
+    "dialogue": [
+      {
+        "who": "Directeur Production",
+        "emoji": "🏭",
+        "text": {
+          "fr": "François, nous avons un problème critique. Notre fournisseur unique de résine PA66 a un incendie. Stock pour 3 jours.",
+          "en": "François, we have a critical problem. Our sole supplier of PA66 resin has a fire. Stock for 3 days.",
+          "cn": "弗朗索瓦，我们有一个严重问题。我们的PA66树脂唯一供应商发生了火灾。库存只有3天。",
+          "jp": "フランソワ、重大な問題です。PA66樹脂の唯一のサプライヤーで火災が発生しました。在庫は3日分です。",
+          "nl": "François, we hebben een kritiek probleem. Onze enige leverancier van PA66-hars heeft brand. Voorraad voor 3 dagen."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je contacte immédiatement nos fournisseurs alternatifs en Asie et en Europe. Je regarde aussi les stocks chez nos concurrents.",
+          "en": "I'll immediately contact our alternative suppliers in Asia and Europe. I'm also checking stocks at our competitors.",
+          "cn": "我立即联系我们在亚洲和欧洲的替代供应商。我也在查看竞争对手的库存。",
+          "jp": "すぐにアジアと欧州の代替サプライヤーに連絡します。競合他社の在庫も確認しています。",
+          "nl": "Ik neem onmiddellijk contact op met onze alternatieve leveranciers in Azië en Europa. Ik kijk ook naar voorraden bij concurrenten."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[A:8]</strong> \"Je lance une procédure d'urgence : fret aérien depuis un fournisseur chinois, même si le coût est 5x supérieur.\"",
+          "en": "<strong>[A:8]</strong> \"I'm launching an emergency procedure: air freight from a Chinese supplier, even if the cost is 5x higher.\"",
+          "cn": "<strong>[敏捷:8]</strong> “我启动紧急程序：从中国供应商空运，即使成本高出5倍。”",
+          "jp": "<strong>[敏捷性:8]</strong> 「緊急手続きを開始します。中国のサプライヤーからの航空輸送、コストは5倍でも。」",
+          "nl": "<strong>[A:8]</strong> \"Ik start een noodprocedure: luchtvracht van een Chinese leverancier, ook al zijn de kosten 5x hoger.\""
+        },
+        "attribute": "A",
+        "check": 8,
+        "response": {
+          "who": "Directeur Production",
+          "emoji": "🏭",
+          "text": {
+            "fr": "Faites-le. La production doit continuer.",
+            "en": "Do it. Production must continue.",
+            "cn": "去做吧。生产必须继续。",
+            "jp": "やってください。生産を続けなければなりません。",
+            "nl": "Doe het. De productie moet doorgaan."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Livraison en 48h. Production sauvée. Coût élevé mais contrat préservé.",
+            "en": "Delivery in 48h. Production saved. High cost but contract preserved.",
+            "cn": "48小时内交货。生产得救。成本高但合同保住。",
+            "jp": "48時間で納品。生産を救済。コストは高いが契約は守られた。",
+            "nl": "Levering binnen 48u. Productie gered. Hoge kosten maar contract behouden."
+          },
+          "xp": 30,
+          "impact": { "Budget": "-5%", "Reputation": "+15", "Temps": "=", "Qualité": "=", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le fournisseur chinois n'a pas de stock. Vous perdez 2 jours.",
+            "en": "The Chinese supplier has no stock. You lose 2 days.",
+            "cn": "中国供应商没有库存。你损失了2天。",
+            "jp": "中国のサプライヤーに在庫がありません。2日を失いました。",
+            "nl": "De Chinese leverancier heeft geen voorraad. U verliest 2 dagen."
+          },
+          "xp": -5,
+          "impact": { "Budget": "-8%", "Reputation": "-10", "Temps": "-2j", "Qualité": "-5", "Moral": "-15" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[L:7]</strong> \"Je contacte notre service juridique pour activer la clause de force majeure et renégocier les pénalités.\"",
+          "en": "<strong>[L:7]</strong> \"I'm contacting our legal department to activate the force majeure clause and renegotiate penalties.\"",
+          "cn": "<strong>[法律:7]</strong> “我联系我们的法务部门启动不可抗力条款并重新谈判罚款。”",
+          "jp": "<strong>[法律:7]</strong> 「法務部に連絡し、不可抗力条項を発動し、罰則を再交渉します。」",
+          "nl": "<strong>[L:7]</strong> \"Ik neem contact op met onze juridische afdeling om de overmachtclausule te activeren en boetes te heronderhandelen.\""
+        },
+        "attribute": "L",
+        "check": 7,
+        "response": {
+          "who": "Directeur Production",
+          "emoji": "🏭",
+          "text": {
+            "fr": "Bonne idée, mais ça ne résout pas le problème immédiat.",
+            "en": "Good idea, but it doesn't solve the immediate problem.",
+            "cn": "好主意，但不能解决眼前的问题。",
+            "jp": "良いアイデアですが、差し迫った問題は解決しません。",
+            "nl": "Goed idee, maar het lost het onmiddellijke probleem niet op."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Vous gagnez du temps, mais la production s'arrête. Vous trouvez une solution après 5 jours.",
+            "en": "You gain time, but production stops. You find a solution after 5 days.",
+            "cn": "你赢得了时间，但生产停止了。5天后你找到了解决方案。",
+            "jp": "時間は稼げましたが、生産は停止しました。5日後に解決策を見つけました。",
+            "nl": "U wint tijd, maar de productie stopt. U vindt na 5 dagen een oplossing."
+          },
+          "xp": 15,
+          "impact": { "Budget": "-3%", "Reputation": "-5", "Temps": "-5j", "Qualité": "-5", "Moral": "-10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le client n'accepte pas la force majeure. Pénalités lourdes.",
+            "en": "The client does not accept force majeure. Heavy penalties.",
+            "cn": "客户不接受不可抗力。高额罚款。",
+            "jp": "顧客は不可抗力を受け入れません。高額な罰則。",
+            "nl": "De klant accepteert overmacht niet. Zware boetes."
+          },
+          "xp": -10,
+          "impact": { "Budget": "-12%", "Reputation": "-15", "Temps": "-1 sem", "Qualité": "-10", "Moral": "-20" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "PUB01",
+    "roles": ["Acheteur", "Legal", "Manager"],
+    "theme": "legal",
+    "image": "📋",
+    "title": {
+      "fr": "Appel d'offres public pour IRE",
+      "en": "Public Tender for IRE",
+      "cn": "为IRE进行的公开招标",
+      "jp": "IREのための公開入札",
+      "nl": "Openbare aanbesteding voor IRE"
+    },
+    "dialogue": [
+      {
+        "who": "Directeur IRE",
+        "emoji": "👨‍🔬",
+        "text": {
+          "fr": "François, nous devons lancer un appel d'offres européen pour des conteneurs AGNES. Le budget est de 2,5M€.",
+          "en": "François, we need to launch a European tender for AGNES containers. The budget is €2.5M.",
+          "cn": "弗朗索瓦，我们需要为AGNES容器发起欧洲招标。预算为250万欧元。",
+          "jp": "フランソワ、AGNESコンテナの欧州入札を開始する必要があります。予算は250万ユーロです。",
+          "nl": "François, we moeten een Europese aanbesteding lanceren voor AGNES-containers. Het budget is €2,5M."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je prépare le cahier des charges et je publie l'appel d'offres au JOUE. Nous avons des fournisseurs potentiels en France, Belgique et Allemagne.",
+          "en": "I'll prepare the specifications and publish the tender in the OJEU. We have potential suppliers in France, Belgium and Germany.",
+          "cn": "我准备招标规范并在欧盟官方公报上发布招标。我们在法国、比利时和德国有潜在供应商。",
+          "jp": "仕様書を作成し、OJEUに入札を掲載します。フランス、ベルギー、ドイツに潜在的なサプライヤーがいます。",
+          "nl": "Ik bereid het bestek voor en publiceer de aanbesteding in het PBEG. We hebben potentiële leveranciers in Frankrijk, België en Duitsland."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[L:8]</strong> \"Je rédige un cahier des charges très précis pour éviter les recours. Je consulte le service juridique.\"",
+          "en": "<strong>[L:8]</strong> \"I'm writing very precise specifications to avoid appeals. I'm consulting the legal department.\"",
+          "cn": "<strong>[法律:8]</strong> “我编写非常精确的规范以避免上诉。我咨询法律部门。”",
+          "jp": "<strong>[法律:8]</strong> 「不服申し立てを避けるために非常に正確な仕様書を作成します。法務部に相談しています。」",
+          "nl": "<strong>[L:8]</strong> \"Ik schrijf een zeer precies bestek om beroepen te voorkomen. Ik raadpleeg de juridische afdeling.\""
+        },
+        "attribute": "L",
+        "check": 8,
+        "response": {
+          "who": "Directeur IRE",
+          "emoji": "👨‍🔬",
+          "text": {
+            "fr": "Parfait. La transparence est cruciale.",
+            "en": "Perfect. Transparency is crucial.",
+            "cn": "完美。透明度至关重要。",
+            "jp": "完璧です。透明性が重要です。",
+            "nl": "Perfect. Transparantie is cruciaal."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Appel d'offres sans recours. Vous obtenez une économie de 660k€.",
+            "en": "Tender without appeals. You save €660k.",
+            "cn": "招标无上诉。你节省了66万欧元。",
+            "jp": "不服申し立てのない入札。66万ユーロの節約。",
+            "nl": "Aanbesteding zonder beroepen. U bespaart €660k."
+          },
+          "xp": 35,
+          "impact": { "Budget": "+26%", "Reputation": "+20", "Temps": "=", "Qualité": "+5", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Un fournisseur attaque le marché. Retard de 3 mois.",
+            "en": "A supplier challenges the tender. 3-month delay.",
+            "cn": "一家供应商质疑招标。延迟3个月。",
+            "jp": "サプライヤーが入札を不服申し立て。3ヶ月の遅延。",
+            "nl": "Een leverancier betwist de aanbesteding. 3 maanden vertraging."
+          },
+          "xp": 0,
+          "impact": { "Budget": "-5%", "Reputation": "-10", "Temps": "-3 mois", "Qualité": "=", "Moral": "-10" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[C:7]</strong> \"Je contacte directement trois fournisseurs pour les inciter à répondre et créer de la concurrence.\"",
+          "en": "<strong>[C:7]</strong> \"I directly contact three suppliers to encourage them to bid and create competition.\"",
+          "cn": "<strong>[魅力:7]</strong> “我直接联系三家供应商，鼓励他们投标并制造竞争。”",
+          "jp": "<strong>[カリスマ:7]</strong> 「3社のサプライヤーに直接連絡し、入札を促し、競争を生み出します。」",
+          "nl": "<strong>[C:7]</strong> \"Ik neem rechtstreeks contact op met drie leveranciers om hen aan te moedigen in te schrijven en concurrentie te creëren.\""
+        },
+        "attribute": "C",
+        "check": 7,
+        "response": {
+          "who": "Directeur IRE",
+          "emoji": "👨‍🔬",
+          "text": {
+            "fr": "Bonne initiative, mais attention à l'égalité de traitement.",
+            "en": "Good initiative, but be careful about equal treatment.",
+            "cn": "好主意，但要注意平等对待。",
+            "jp": "良い取り組みですが、平等な扱いに注意してください。",
+            "nl": "Goed initiatief, maar let op gelijke behandeling."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Vous obtenez 4 offres, économie de 500k€.",
+            "en": "You get 4 bids, saving €500k.",
+            "cn": "你得到4份报价，节省50万欧元。",
+            "jp": "4件の入札があり、50万ユーロの節約。",
+            "nl": "U krijgt 4 biedingen, besparing van €500k."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+20%", "Reputation": "+10", "Temps": "=", "Qualité": "+5", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Un fournisseur se plaint de partialité. Enquête.",
+            "en": "A supplier complains of bias. Investigation.",
+            "cn": "一家供应商投诉偏见。调查。",
+            "jp": "サプライヤーが偏りを訴える。調査。",
+            "nl": "Een leverancier klaagt over partijdigheid. Onderzoek."
+          },
+          "xp": -5,
+          "impact": { "Budget": "-2%", "Reputation": "-15", "Temps": "-2 mois", "Qualité": "=", "Moral": "-15" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "TEC01",
+    "roles": ["Ingénieur", "Acheteur"],
+    "theme": "innovation",
+    "image": "💡",
+    "title": {
+      "fr": "Optimisation du Vespel chez Twin Disc",
+      "en": "Vespel Optimization at Twin Disc",
+      "cn": "Twin Disc的Vespel优化",
+      "jp": "ツインディスクでのVespel最適化",
+      "nl": "Vespel-optimalisatie bij Twin Disc"
+    },
+    "dialogue": [
+      {
+        "who": "Responsable R&D",
+        "emoji": "🔬",
+        "text": {
+          "fr": "François, nous utilisons du Vespel dans nos nouvelles transmissions. Le coût est très élevé. Peux-tu trouver une alternative ?",
+          "en": "François, we use Vespel in our new transmissions. The cost is very high. Can you find an alternative?",
+          "cn": "弗朗索瓦，我们在新变速箱中使用Vespel。成本非常高。你能找到替代品吗？",
+          "jp": "フランソワ、新型トランスミッションにVespelを使用しています。コストが非常に高いです。代替品を見つけられますか？",
+          "nl": "François, we gebruiken Vespel in onze nieuwe transmissies. De kosten zijn erg hoog. Kun je een alternatief vinden?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "J'ai identifié un fournisseur avec un matériau similaire à 60% du prix. Je propose un test de qualification.",
+          "en": "I've identified a supplier with a similar material at 60% of the price. I propose a qualification test.",
+          "cn": "我找到了一个供应商，其类似材料价格仅为60%。我建议进行资格测试。",
+          "jp": "価格が60%の類似材料を持つサプライヤーを見つけました。認定テストを提案します。",
+          "nl": "Ik heb een leverancier gevonden met een vergelijkbaar materiaal voor 60% van de prijs. Ik stel een kwalificatietest voor."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[I:9]</strong> \"Je demande un échantillon et je mets en place un plan de test accéléré de 3 mois.\"",
+          "en": "<strong>[I:9]</strong> \"I request a sample and set up an accelerated test plan for 3 months.\"",
+          "cn": "<strong>[智力:9]</strong> “我要求样品，并制定为期3个月的加速测试计划。”",
+          "jp": "<strong>[知性:9]</strong> 「サンプルを依頼し、3ヶ月の加速試験計画を立てます。」",
+          "nl": "<strong>[I:9]</strong> \"Ik vraag een monster en stel een versneld testplan op voor 3 maanden.\""
+        },
+        "attribute": "I",
+        "check": 9,
+        "response": {
+          "who": "Responsable R&D",
+          "emoji": "🔬",
+          "text": {
+            "fr": "C'est ambitieux mais nécessaire. Allons-y.",
+            "en": "It's ambitious but necessary. Let's go.",
+            "cn": "雄心勃勃但必要。开始吧。",
+            "jp": "野心的ですが必要です。やりましょう。",
+            "nl": "Het is ambitieus maar noodzakelijk. Laten we gaan."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Le test est réussi. Économie annuelle de 235k€.",
+            "en": "The test is successful. Annual saving of €235k.",
+            "cn": "测试成功。每年节省23.5万欧元。",
+            "jp": "テスト成功。年間23.5万ユーロの節約。",
+            "nl": "De test is geslaagd. Jaarlijkse besparing van €235k."
+          },
+          "xp": 40,
+          "impact": { "Budget": "+15%", "Reputation": "+25", "Temps": "-3 mois", "Qualité": "+10", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le matériau ne résiste pas aux tests. Perte de 3 mois.",
+            "en": "The material fails the tests. Loss of 3 months.",
+            "cn": "材料未通过测试。损失3个月。",
+            "jp": "材料がテストに不合格。3ヶ月の損失。",
+            "nl": "Het materiaal doorstaat de tests niet. Verlies van 3 maanden."
+          },
+          "xp": -5,
+          "impact": { "Budget": "-3%", "Reputation": "-10", "Temps": "-3 mois", "Qualité": "-5", "Moral": "-15" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[P:8]</strong> \"Je propose de réduire l'épaisseur du Vespel de 15% sans changer de fournisseur. Les simulations sont bonnes.\"",
+          "en": "<strong>[P:8]</strong> \"I propose to reduce the Vespel thickness by 15% without changing supplier. The simulations are good.\"",
+          "cn": "<strong>[洞察:8]</strong> “我建议在不更换供应商的情况下将Vespel厚度减少15%。模拟结果很好。”",
+          "jp": "<strong>[知覚:8]</strong> 「サプライヤーを変えずにVespelの厚みを15%減らすことを提案します。シミュレーションは良好です。」",
+          "nl": "<strong>[P:8]</strong> \"Ik stel voor om de Vespel-dikte met 15% te verminderen zonder van leverancier te veranderen. De simulaties zijn goed.\""
+        },
+        "attribute": "P",
+        "check": 8,
+        "response": {
+          "who": "Responsable R&D",
+          "emoji": "🔬",
+          "text": {
+            "fr": "Intéressant. Faisons un prototype.",
+            "en": "Interesting. Let's make a prototype.",
+            "cn": "有趣。我们做个原型。",
+            "jp": "興味深いですね。試作しましょう。",
+            "nl": "Interessant. Laten we een prototype maken."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Prototype validé. Économie de 10%.",
+            "en": "Prototype validated. 10% saving.",
+            "cn": "原型验证通过。节省10%。",
+            "jp": "試作承認。10%の節約。",
+            "nl": "Prototype gevalideerd. 10% besparing."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+10%", "Reputation": "+15", "Temps": "-1 mois", "Qualité": "=", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le prototype casse. Retour en arrière.",
+            "en": "The prototype breaks. Back to square one.",
+            "cn": "原型破裂。回到原点。",
+            "jp": "試作が壊れる。振り出しに戻る。",
+            "nl": "Het prototype breekt. Terug naar af."
+          },
+          "xp": -5,
+          "impact": { "Budget": "-2%", "Reputation": "-10", "Temps": "-2 mois", "Qualité": "-5", "Moral": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "MAN01",
+    "roles": ["Manager"],
+    "theme": "management",
+    "image": "👥",
+    "title": {
+      "fr": "Conflit dans l'équipe achats",
+      "en": "Conflict in the Purchasing Team",
+      "cn": "采购团队冲突",
+      "jp": "購買チーム内の対立",
+      "nl": "Conflict in het inkoopteam"
+    },
+    "dialogue": [
+      {
+        "who": "Marie",
+        "emoji": "👩‍💼",
+        "text": {
+          "fr": "François, Pierre prend des décisions sans me consulter sur les fournisseurs que je gère depuis des années.",
+          "en": "François, Pierre makes decisions without consulting me on suppliers I've managed for years.",
+          "cn": "弗朗索瓦，皮埃尔在我管理多年的供应商上不征求我的意见就做决定。",
+          "jp": "フランソワ、ピエールは私が何年も管理してきたサプライヤーについて私に相談せずに決定を下します。",
+          "nl": "François, Pierre neemt beslissingen zonder mij te raadplegen over leveranciers die ik al jaren beheer."
+        }
+      },
+      {
+        "who": "Pierre",
+        "emoji": "👨‍💼",
+        "text": {
+          "fr": "Marie bloque toutes mes initiatives. On perd des opportunités.",
+          "en": "Marie blocks all my initiatives. We're losing opportunities.",
+          "cn": "玛丽阻碍了我所有的倡议。我们在失去机会。",
+          "jp": "マリーは私のすべてのイニシアチブを妨害します。機会を逃しています。",
+          "nl": "Marie blokkeert al mijn initiatieven. We missen kansen."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:9]</strong> \"Organisons une médiation. Chacun exposera ses griefs et nous trouverons un terrain d'entente.\"",
+          "en": "<strong>[C:9]</strong> \"Let's organize a mediation. Each will state their grievances and we'll find common ground.\"",
+          "cn": "<strong>[魅力:9]</strong> “我们组织一次调解。每个人陈述不满，我们找到共同点。”",
+          "jp": "<strong>[カリスマ:9]</strong> 「調停をしましょう。それぞれが不満を述べ、共通点を見つけます。」",
+          "nl": "<strong>[C:9]</strong> \"Laten we een bemiddeling organiseren. Ieder zal zijn grieven uiten en we vinden een gemeenschappelijke basis.\""
+        },
+        "attribute": "C",
+        "check": 9,
+        "response": {
+          "who": "Marie",
+          "emoji": "👩‍💼",
+          "text": {
+            "fr": "D'accord, mais j'espère que Pierre écoutera.",
+            "en": "Okay, but I hope Pierre will listen.",
+            "cn": "好的，但我希望皮埃尔会听。",
+            "jp": "わかりました。でもピエールが聞いてくれることを願います。",
+            "nl": "Oké, maar ik hoop dat Pierre luistert."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Médiation réussie. Vous définissez des rôles clairs. L'équipe est plus soudée.",
+            "en": "Successful mediation. You define clear roles. The team is more united.",
+            "cn": "调解成功。你明确了角色。团队更加团结。",
+            "jp": "調停成功。明確な役割を定義。チームはより結束した。",
+            "nl": "Succesvolle bemiddeling. U definieert duidelijke rollen. Het team is meer verenigd."
+          },
+          "xp": 35,
+          "impact": { "Budget": "=", "Reputation": "+15", "Temps": "+1 sem", "Qualité": "+10", "Moral": "+25" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "La médiation échoue. Les tensions persistent.",
+            "en": "Mediation fails. Tensions persist.",
+            "cn": "调解失败。紧张局势持续。",
+            "jp": "調停失敗。緊張が続く。",
+            "nl": "Bemiddeling mislukt. Spanningen blijven bestaan."
+          },
+          "xp": -5,
+          "impact": { "Budget": "=", "Reputation": "-10", "Temps": "-1 sem", "Qualité": "-5", "Moral": "-20" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[L:8]</strong> \"Je réattribue les fournisseurs. Pierre, tu prendras les nouveaux projets. Marie, tu gardes ton portefeuille.\"",
+          "en": "<strong>[L:8]</strong> \"I reassign suppliers. Pierre, you'll take new projects. Marie, you keep your portfolio.\"",
+          "cn": "<strong>[领导力:8]</strong> “我重新分配供应商。皮埃尔，你负责新项目。玛丽，你保留你的组合。”",
+          "jp": "<strong>[リーダーシップ:8]</strong> 「サプライヤーを再割り当てします。ピエールは新規プロジェクトを担当。マリーは自分のポートフォリオを維持。」",
+          "nl": "<strong>[L:8]</strong> \"Ik wijs leveranciers opnieuw toe. Pierre, jij neemt nieuwe projecten. Marie, jij behoudt je portfolio.\""
+        },
+        "attribute": "L",
+        "check": 8,
+        "response": {
+          "who": "Pierre",
+          "emoji": "👨‍💼",
+          "text": {
+            "fr": "D'accord, mais j'aimerais participer aux décisions stratégiques.",
+            "en": "Okay, but I'd like to be involved in strategic decisions.",
+            "cn": "好的，但我希望参与战略决策。",
+            "jp": "わかりました。でも戦略的な決定に関わりたいです。",
+            "nl": "Oké, maar ik wil graag betrokken zijn bij strategische beslissingen."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Les deux sont satisfaits. La productivité augmente.",
+            "en": "Both are satisfied. Productivity increases.",
+            "cn": "双方都满意。生产力提高。",
+            "jp": "両者とも満足。生産性向上。",
+            "nl": "Beiden zijn tevreden. Productiviteit neemt toe."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+3%", "Reputation": "+10", "Temps": "=", "Qualité": "+5", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Marie se sent dépossédée. Elle démissione.",
+            "en": "Marie feels dispossessed. She resigns.",
+            "cn": "玛丽感到被剥夺。她辞职了。",
+            "jp": "マリーは奪われたと感じる。彼女は辞職。",
+            "nl": "Marie voelt zich onteigend. Ze neemt ontslag."
+          },
+          "xp": -15,
+          "impact": { "Budget": "-5%", "Reputation": "-20", "Temps": "-2 sem", "Qualité": "-10", "Moral": "-30" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "BID01",
+    "roles": ["Acheteur", "Manager", "Commercial"],
+    "theme": "negotiation",
+    "image": "🚆",
+    "title": {
+      "fr": "Offre géante AM30 pour la SNCB",
+      "en": "Giant AM30 Bid for SNCB",
+      "cn": "为SNCB的AM30大型投标",
+      "jp": "SNCB向けAM30大型入札",
+      "nl": "Reuzen AM30-offerte voor SNCB"
+    },
+    "dialogue": [
+      {
+        "who": "Directeur Commercial",
+        "emoji": "💼",
+        "text": {
+          "fr": "François, on prépare l'offre pour les 570 trains AM30. 4,4 milliards. Il faut des prix compétitifs sur les composants.",
+          "en": "François, we're preparing the bid for the 570 AM30 trains. €4.4 billion. We need competitive prices on components.",
+          "cn": "弗朗索瓦，我们正在为570列AM30列车准备投标。44亿欧元。我们需要在组件上有竞争力的价格。",
+          "jp": "フランソワ、570両のAM30列車の入札を準備しています。44億ユーロです。コンポーネントに競争力のある価格が必要です。",
+          "nl": "François, we bereiden de offerte voor voor de 570 AM30-treinen. €4,4 miljard. We hebben concurrerende prijzen nodig voor componenten."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "J'ai déjà contacté nos principaux fournisseurs. Certains proposent des réductions de volume intéressantes.",
+          "en": "I've already contacted our main suppliers. Some offer interesting volume discounts.",
+          "cn": "我已经联系了我们的主要供应商。有些提供了有吸引力的数量折扣。",
+          "jp": "主要サプライヤーにはすでに連絡しました。いくつかは興味深い数量割引を提案しています。",
+          "nl": "Ik heb al contact opgenomen met onze belangrijkste leveranciers. Sommigen bieden interessante volumekortingen."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[S:9]</strong> \"Je propose de négocier des contrats-cadres de 10 ans pour sécuriser les prix sur la durée du projet.\"",
+          "en": "<strong>[S:9]</strong> \"I propose to negotiate 10-year framework agreements to secure prices over the project duration.\"",
+          "cn": "<strong>[战略:9]</strong> “我建议谈判10年框架协议，以在项目期间锁定价格。”",
+          "jp": "<strong>[戦略:9]</strong> 「プロジェクト期間中の価格を確保するために10年のフレームワーク契約を交渉することを提案します。」",
+          "nl": "<strong>[S:9]</strong> \"Ik stel voor om 10-jarige raamovereenkomsten te onderhandelen om prijzen voor de duur van het project vast te leggen.\""
+        },
+        "attribute": "S",
+        "check": 9,
+        "response": {
+          "who": "Directeur Commercial",
+          "emoji": "💼",
+          "text": {
+            "fr": "Excellente idée. Ça rassurera aussi le client.",
+            "en": "Excellent idea. It will also reassure the client.",
+            "cn": "好主意。这也会让客户放心。",
+            "jp": "素晴らしいアイデアです。顧客も安心します。",
+            "nl": "Uitstekend idee. Het zal ook de klant geruststellen."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Vous obtenez des prix stables et gagnez le contrat.",
+            "en": "You get stable prices and win the contract.",
+            "cn": "你获得稳定的价格并赢得合同。",
+            "jp": "安定した価格を獲得し、契約を勝ち取る。",
+            "nl": "U krijgt stabiele prijzen en wint het contract."
+          },
+          "xp": 50,
+          "impact": { "Budget": "+5%", "Reputation": "+30", "Temps": "+10 ans", "Qualité": "+10", "Moral": "+25" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Les fournisseurs refusent de s'engager sur 10 ans. Vous perdez un avantage concurrentiel.",
+            "en": "Suppliers refuse to commit for 10 years. You lose a competitive advantage.",
+            "cn": "供应商拒绝承诺10年。你失去了竞争优势。",
+            "jp": "サプライヤーが10年間のコミットメントを拒否。競争優位を失う。",
+            "nl": "Leveranciers weigeren zich voor 10 jaar te binden. U verliest een concurrentievoordeel."
+          },
+          "xp": 10,
+          "impact": { "Budget": "-2%", "Reputation": "-5", "Temps": "=", "Qualité": "=", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[A:8]</strong> \"Je lance une consultation éclair auprès de nouveaux fournisseurs asiatiques pour tester le marché.\"",
+          "en": "<strong>[A:8]</strong> \"I launch a quick consultation with new Asian suppliers to test the market.\"",
+          "cn": "<strong>[敏捷:8]</strong> “我向新的亚洲供应商发起快速咨询，以测试市场。”",
+          "jp": "<strong>[敏捷性:8]</strong> 「新しいアジアのサプライヤーに迅速なコンサルテーションを実施し、市場をテストします。」",
+          "nl": "<strong>[A:8]</strong> \"Ik start een snelle raadpleging met nieuwe Aziatische leveranciers om de markt te testen.\""
+        },
+        "attribute": "A",
+        "check": 8,
+        "response": {
+          "who": "Directeur Commercial",
+          "emoji": "💼",
+          "text": {
+            "fr": "Bonne réactivité. Mais attention aux délais.",
+            "en": "Good responsiveness. But be careful with deadlines.",
+            "cn": "反应快。但要注意截止日期。",
+            "jp": "良い対応力です。でも期限に注意してください。",
+            "nl": "Goede reactiviteit. Maar wees voorzichtig met deadlines."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Vous trouvez un fournisseur 15% moins cher. L'offre est très compétitive.",
+            "en": "You find a supplier 15% cheaper. The bid is very competitive.",
+            "cn": "你找到一个便宜15%的供应商。投标非常有竞争力。",
+            "jp": "15%安いサプライヤーを見つける。入札は非常に競争力がある。",
+            "nl": "U vindt een leverancier die 15% goedkoper is. De offerte is zeer concurrerend."
+          },
+          "xp": 40,
+          "impact": { "Budget": "+15%", "Reputation": "+20", "Temps": "-2 sem", "Qualité": "=", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Les nouveaux fournisseurs ne sont pas qualifiés à temps. Vous perdez des points.",
+            "en": "New suppliers are not qualified in time. You lose points.",
+            "cn": "新供应商未及时获得资格。你失分。",
+            "jp": "新しいサプライヤーが時間内に資格を取得できない。ポイントを失う。",
+            "nl": "Nieuwe leveranciers worden niet op tijd gekwalificeerd. U verliest punten."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-3%", "Reputation": "-10", "Temps": "-2 sem", "Qualité": "-5", "Moral": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "FRE01",
+    "roles": ["HR", "Manager"],
+    "theme": "hr",
+    "image": "💰",
+    "title": {
+      "fr": "Négociation de mission freelance",
+      "en": "Freelance Mission Negotiation",
+      "cn": "自由职业任务谈判",
+      "jp": "フリーランス案件交渉",
+      "nl": "Freelance opdracht onderhandeling"
+    },
+    "dialogue": [
+      {
+        "who": "Responsable Achats",
+        "emoji": "👔",
+        "text": {
+          "fr": "François, nous sommes intéressés par votre profil pour une mission de 6 mois chez Siemens Mobility. Quel est votre TJM ?",
+          "en": "François, we are interested in your profile for a 6-month mission at Siemens Mobility. What is your daily rate?",
+          "cn": "弗朗索瓦，我们对您在西门子交通的6个月任务感兴趣。您的日薪是多少？",
+          "jp": "フランソワ、シーメンス・モビリティでの6ヶ月の案件にあなたのプロフィールに興味があります。日当はいくらですか？",
+          "nl": "François, we zijn geïnteresseerd in uw profiel voor een opdracht van 6 maanden bij Siemens Mobility. Wat is uw dagtarief?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Mon TJM habituel est de 850€. Mais je suis ouvert à discuter selon le périmètre.",
+          "en": "My usual daily rate is €850. But I'm open to discussion depending on the scope.",
+          "cn": "我通常的日薪是850欧元。但我愿意根据范围讨论。",
+          "jp": "通常の日当は850ユーロです。ただし、範囲によっては相談に応じます。",
+          "nl": "Mijn gebruikelijke dagtarief is €850. Maar ik sta open voor discussie afhankelijk van de scope."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:8]</strong> \"Je peux descendre à 800€ si vous vous engagez sur 12 mois.\"",
+          "en": "<strong>[C:8]</strong> \"I can go down to €800 if you commit to 12 months.\"",
+          "cn": "<strong>[魅力:8]</strong> “如果你承诺12个月，我可以降到800欧元。”",
+          "jp": "<strong>[カリスマ:8]</strong> 「12ヶ月の契約なら800ユーロまで下げられます。」",
+          "nl": "<strong>[C:8]</strong> \"Ik kan naar €800 gaan als u zich voor 12 maanden vastlegt.\""
+        },
+        "attribute": "C",
+        "check": 8,
+        "response": {
+          "who": "Responsable Achats",
+          "emoji": "👔",
+          "text": {
+            "fr": "C'est une bonne proposition. Je dois valider en interne.",
+            "en": "That's a good proposal. I need to validate internally.",
+            "cn": "这是个好提议。我需要在内部确认。",
+            "jp": "良い提案です。社内で承認を得る必要があります。",
+            "nl": "Dat is een goed voorstel. Ik moet het intern valideren."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Contrat de 12 mois signé à 800€/jour. Stabilité assurée.",
+            "en": "12-month contract signed at €800/day. Stability ensured.",
+            "cn": "12个月合同以800欧元/天签订。稳定性得到保证。",
+            "jp": "12ヶ月契約、800ユーロ/日で署名。安定性確保。",
+            "nl": "12-maandscontract getekend voor €800/dag. Stabiliteit verzekerd."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+10%", "Reputation": "+15", "Temps": "+6 mois", "Qualité": "=", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ils préfèrent un contrat de 6 mois à 750€. Vous refusez.",
+            "en": "They prefer a 6-month contract at €750. You refuse.",
+            "cn": "他们更倾向于6个月合同，750欧元。你拒绝了。",
+            "jp": "彼らは6ヶ月750ユーロを希望。あなたは断る。",
+            "nl": "Ze geven de voorkeur aan een contract van 6 maanden voor €750. U weigert."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-5%", "Reputation": "-5", "Temps": "=", "Qualité": "=", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:7]</strong> \"Je peux justifier ce tarif par les économies que j'ai générées chez Aisin (75M€). Voulez-vous voir le détail ?\"",
+          "en": "<strong>[I:7]</strong> \"I can justify this rate by the savings I generated at Aisin (€75M). Do you want to see the details?\"",
+          "cn": "<strong>[智力:7]</strong> “我可以用我在爱信创造的节约（7500万欧元）来证明这个价格。你想看细节吗？”",
+          "jp": "<strong>[知性:7]</strong> 「アイシンで生み出した節約額（7500万ユーロ）でこのレートを正当化できます。詳細をご覧になりますか？」",
+          "nl": "<strong>[I:7]</strong> \"Ik kan dit tarief rechtvaardigen met de besparingen die ik bij Aisin heb gegenereerd (€75M). Wilt u de details zien?\""
+        },
+        "attribute": "I",
+        "check": 7,
+        "response": {
+          "who": "Responsable Achats",
+          "emoji": "👔",
+          "text": {
+            "fr": "Impressionnant. Envoyez-moi une synthèse.",
+            "en": "Impressive. Send me a summary.",
+            "cn": "令人印象深刻。给我发一份摘要。",
+            "jp": "印象的です。概要を送ってください。",
+            "nl": "Indrukwekkend. Stuur me een samenvatting."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Ils acceptent 850€/jour pour 6 mois, renouvelable.",
+            "en": "They accept €850/day for 6 months, renewable.",
+            "cn": "他们接受850欧元/天，6个月，可续签。",
+            "jp": "6ヶ月850ユーロ/日、更新可能で受け入れ。",
+            "nl": "Ze accepteren €850/dag voor 6 maanden, verlengbaar."
+          },
+          "xp": 25,
+          "impact": { "Budget": "=", "Reputation": "+10", "Temps": "=", "Qualité": "=", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ils trouvent que vous êtes trop cher malgré vos résultats.",
+            "en": "They think you're too expensive despite your results.",
+            "cn": "尽管你有成果，他们认为你太贵了。",
+            "jp": "結果にもかかわらず、高すぎると思われている。",
+            "nl": "Ze vinden u te duur ondanks uw resultaten."
+          },
+          "xp": 0,
+          "impact": { "Budget": "-3%", "Reputation": "-10", "Temps": "-1 sem", "Qualité": "=", "Moral": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "REC06",
+    "roles": ["Acheteur", "HR"],
+    "theme": "hr",
+    "image": "🛒",
+    "title": {
+      "fr": "Entretien d'embauche - Acheteur Senior",
+      "en": "Job Interview - Senior Buyer",
+      "cn": "招聘面试 - 高级采购员",
+      "jp": "採用面接 - シニアバイヤー",
+      "nl": "Sollicitatiegesprek - Senior Inkoper"
+    },
+    "dialogue": [
+      {
+        "who": "Responsable Achats",
+        "emoji": "👔",
+        "text": {
+          "fr": "Bonjour, je suis le directeur achats. Parlez-moi de votre expérience dans le secteur ferroviaire.",
+          "en": "Hello, I'm the purchasing director. Tell me about your experience in the railway sector.",
+          "cn": "你好，我是采购总监。请谈谈你在铁路行业的经验。",
+          "jp": "こんにちは、購買部長です。鉄道業界での経験について教えてください。",
+          "nl": "Hallo, ik ben de inkoopdirecteur. Vertel me over uw ervaring in de spoorwegsector."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "J'ai 3 ans chez Siemens Mobility, où j'ai géré des achats de composants de rolling stock et participé à des offres majeures comme l'AM30.",
+          "en": "I have 3 years at Siemens Mobility, where I managed purchases of rolling stock components and participated in major bids like the AM30.",
+          "cn": "我在西门子交通有3年经验，管理铁路车辆部件的采购，并参与了像AM30这样的大型投标。",
+          "jp": "シーメンス・モビリティに3年間在籍し、鉄道車両部品の購買を管理し、AM30のような大型入札に参加しました。",
+          "nl": "Ik heb 3 jaar bij Siemens Mobility, waar ik aankopen van rollend materieel componenten beheerde en deelnam aan grote offertes zoals de AM30."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[L:8]</strong> \"J'ai également managé une équipe de 5 personnes et mis en place une nouvelle stratégie d'achat.\"",
+          "en": "<strong>[L:8]</strong> \"I also managed a team of 5 people and implemented a new purchasing strategy.\"",
+          "cn": "<strong>[领导力:8]</strong> “我还管理了一个5人团队，并实施了新的采购战略。”",
+          "jp": "<strong>[リーダーシップ:8]</strong> 「また、5人のチームを管理し、新しい購買戦略を実施しました。」",
+          "nl": "<strong>[L:8]</strong> \"Ik heb ook een team van 5 mensen geleid en een nieuwe inkoopstrategie geïmplementeerd.\""
+        },
+        "attribute": "L",
+        "check": 8,
+        "response": {
+          "who": "Responsable Achats",
+          "emoji": "👔",
+          "text": {
+            "fr": "Intéressant. Comment gérez-vous la pression des deadlines ?",
+            "en": "Interesting. How do you handle deadline pressure?",
+            "cn": "有趣。你如何处理截止日期的压力？",
+            "jp": "興味深いです。期限のプレッシャーにどう対処しますか？",
+            "nl": "Interessant. Hoe gaat u om met deadlinedruk?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Votre leadership et votre gestion du stress convainquent. Vous êtes retenu.",
+            "en": "Your leadership and stress management are convincing. You are selected.",
+            "cn": "你的领导力和压力管理令人信服。你被选中了。",
+            "jp": "あなたのリーダーシップとストレス管理は説得力があります。採用されました。",
+            "nl": "Uw leiderschap en stressmanagement zijn overtuigend. U wordt geselecteerd."
+          },
+          "xp": 35,
+          "impact": { "Budget": "+5%", "Reputation": "+20", "Temps": "=", "Qualité": "+10", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Votre réponse manque de concret. Ils prennent un autre candidat.",
+            "en": "Your answer lacks concrete examples. They take another candidate.",
+            "cn": "你的回答缺乏具体例子。他们选择了另一位候选人。",
+            "jp": "回答に具体性が欠けています。別の候補者が選ばれました。",
+            "nl": "Uw antwoord mist concrete voorbeelden. Ze nemen een andere kandidaat."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-2%", "Reputation": "-5", "Temps": "-1 sem", "Qualité": "=", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:9]</strong> \"J'ai utilisé SiemensGPT pour créer des modèles de prévision de coûts sur 40 ans, ce qui a aidé à remporter un contrat de 4,4B€.\"",
+          "en": "<strong>[I:9]</strong> \"I used SiemensGPT to create 40-year cost forecasting models, which helped win a €4.4B contract.\"",
+          "cn": "<strong>[智力:9]</strong> “我使用SiemensGPT创建了40年成本预测模型，这帮助赢得了44亿欧元的合同。”",
+          "jp": "<strong>[知性:9]</strong> 「SiemensGPTを使用して40年間のコスト予測モデルを作成し、44億ユーロの契約獲得に貢献しました。」",
+          "nl": "<strong>[I:9]</strong> \"Ik gebruikte SiemensGPT om 40-jarige kostenvoorspellingsmodellen te maken, wat hielp een €4,4B contract te winnen.\""
+        },
+        "attribute": "I",
+        "check": 9,
+        "response": {
+          "who": "Responsable Achats",
+          "emoji": "👔",
+          "text": {
+            "fr": "C'est très innovant. Expliquez-moi le principe.",
+            "en": "That's very innovative. Explain the principle to me.",
+            "cn": "这非常创新。给我解释一下原理。",
+            "jp": "それは非常に革新的です。原理を説明してください。",
+            "nl": "Dat is zeer innovatief. Leg me het principe uit."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Votre expertise technique et votre créativité font la différence. Vous êtes embauché.",
+            "en": "Your technical expertise and creativity make the difference. You are hired.",
+            "cn": "你的技术专长和创造力与众不同。你被录用了。",
+            "jp": "あなたの技術的専門知識と創造性が決め手です。採用されました。",
+            "nl": "Uw technische expertise en creativiteit maken het verschil. U wordt aangenomen."
+          },
+          "xp": 40,
+          "impact": { "Budget": "+8%", "Reputation": "+25", "Temps": "-1 sem", "Qualité": "+15", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ils ne comprennent pas bien votre explication. Dommage.",
+            "en": "They don't quite understand your explanation. Too bad.",
+            "cn": "他们不太理解你的解释。可惜。",
+            "jp": "彼らはあなたの説明をよく理解できませんでした。残念。",
+            "nl": "Ze begrijpen uw uitleg niet goed. Jammer."
+          },
+          "xp": 10,
+          "impact": { "Budget": "=", "Reputation": "-5", "Temps": "=", "Qualité": "-5", "Moral": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "REC07",
+    "roles": ["Ingénieur", "HR"],
+    "theme": "hr",
+    "image": "⚙️",
+    "title": {
+      "fr": "Entretien - Ingénieur en automatisation",
+      "en": "Interview - Automation Engineer",
+      "cn": "面试 - 自动化工程师",
+      "jp": "面接 - 自動化エンジニア",
+      "nl": "Interview - Automatiseringsingenieur"
+    },
+    "dialogue": [
+      {
+        "who": "Responsable Technique",
+        "emoji": "🔧",
+        "text": {
+          "fr": "François, vous avez un background en automation. Parlez-nous de votre projet le plus technique.",
+          "en": "François, you have an automation background. Tell us about your most technical project.",
+          "cn": "弗朗索瓦，你有自动化背景。告诉我们你最技术性的项目。",
+          "jp": "フランソワ、あなたは自動化のバックグラウンドがあります。最も技術的なプロジェクトについて教えてください。",
+          "nl": "François, u heeft een achtergrond in automatisering. Vertel ons over uw meest technische project."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Chez Aisin, j'ai participé à la conception et au sourcing de composants pour le VVT, avec des tolérances très serrées.",
+          "en": "At Aisin, I participated in the design and sourcing of components for VVT, with very tight tolerances.",
+          "cn": "在爱信，我参与了VVT组件的设计和采购，公差非常严格。",
+          "jp": "アイシンでは、非常に厳しい公差のVVTコンポーネントの設計と調達に参加しました。",
+          "nl": "Bij Aisin heb ik deelgenomen aan het ontwerp en de inkoop van componenten voor VVT, met zeer nauwe toleranties."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[I:8]</strong> \"J'ai également géré des projets d'optimisation de coûts en analysant les données de production.\"",
+          "en": "<strong>[I:8]</strong> \"I also managed cost optimization projects by analyzing production data.\"",
+          "cn": "<strong>[智力:8]</strong> “我还通过分析生产数据管理了成本优化项目。”",
+          "jp": "<strong>[知性:8]</strong> 「生産データを分析してコスト最適化プロジェクトも管理しました。」",
+          "nl": "<strong>[I:8]</strong> \"Ik heb ook kostenoptimalisatieprojecten beheerd door productiegegevens te analyseren.\""
+        },
+        "attribute": "I",
+        "check": 8,
+        "response": {
+          "who": "Responsable Technique",
+          "emoji": "🔧",
+          "text": {
+            "fr": "Pouvez-vous nous donner un exemple chiffré ?",
+            "en": "Can you give us a quantified example?",
+            "cn": "你能给我们一个量化的例子吗？",
+            "jp": "数値的な例を挙げていただけますか？",
+            "nl": "Kunt u ons een gekwantificeerd voorbeeld geven?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Votre approche data-driven impressionne. Vous êtes retenu.",
+            "en": "Your data-driven approach impresses. You are selected.",
+            "cn": "你数据驱动的方法令人印象深刻。你被选中了。",
+            "jp": "あなたのデータ駆動型アプローチは印象的です。採用されました。",
+            "nl": "Uw datagestuurde aanpak maakt indruk. U wordt geselecteerd."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+5%", "Reputation": "+15", "Temps": "=", "Qualité": "+10", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "L'exemple est trop vague.",
+            "en": "The example is too vague.",
+            "cn": "例子太模糊了。",
+            "jp": "例が漠然としすぎています。",
+            "nl": "Het voorbeeld is te vaag."
+          },
+          "xp": 5,
+          "impact": { "Budget": "=", "Reputation": "-5", "Temps": "=", "Qualité": "-5", "Moral": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "REC08",
+    "roles": ["Commercial", "HR"],
+    "theme": "hr",
+    "image": "💼",
+    "title": {
+      "fr": "Entretien - Commercial technique",
+      "en": "Interview - Technical Sales",
+      "cn": "面试 - 技术销售",
+      "jp": "面接 - 技術営業",
+      "nl": "Interview - Technische verkoop"
+    },
+    "dialogue": [
+      {
+        "who": "Directeur Commercial",
+        "emoji": "💼",
+        "text": {
+          "fr": "François, vous avez une double compétence technique et commerciale. Comment vendez-vous un produit complexe ?",
+          "en": "François, you have dual technical and commercial skills. How do you sell a complex product?",
+          "cn": "弗朗索瓦，你拥有技术和商业双重技能。你如何销售复杂产品？",
+          "jp": "フランソワ、あなたは技術と営業の両方のスキルを持っています。複雑な製品をどのように販売しますか？",
+          "nl": "François, u heeft dubbele technische en commerciële vaardigheden. Hoe verkoopt u een complex product?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je commence par comprendre les besoins techniques du client, puis je traduis les caractéristiques en bénéfices économiques.",
+          "en": "I start by understanding the customer's technical needs, then I translate features into economic benefits.",
+          "cn": "我首先了解客户的技术需求，然后将特性转化为经济效益。",
+          "jp": "まず顧客の技術的ニーズを理解し、次に機能を経済的利益に変換します。",
+          "nl": "Ik begin met het begrijpen van de technische behoeften van de klant, dan vertaal ik kenmerken in economische voordelen."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:8]</strong> \"Chez Aisin, j'ai soutenu l'équipe commerciale pour gagner un contrat VW en expliquant les avantages techniques de nos composants.\"",
+          "en": "<strong>[C:8]</strong> \"At Aisin, I supported the sales team to win a VW contract by explaining the technical advantages of our components.\"",
+          "cn": "<strong>[魅力:8]</strong> “在爱信，我通过解释我们组件的技术优势，支持销售团队赢得了大众合同。”",
+          "jp": "<strong>[カリスマ:8]</strong> 「アイシンでは、当社コンポーネントの技術的優位性を説明することで、営業チームがVWの契約を獲得するのを支援しました。」",
+          "nl": "<strong>[C:8]</strong> \"Bij Aisin heb ik het verkoopteam ondersteund om een VW-contract te winnen door de technische voordelen van onze componenten uit te leggen.\""
+        },
+        "attribute": "C",
+        "check": 8,
+        "response": {
+          "who": "Directeur Commercial",
+          "emoji": "💼",
+          "text": {
+            "fr": "Excellent. Et comment gérez-vous les objections ?",
+            "en": "Excellent. And how do you handle objections?",
+            "cn": "优秀。那你如何处理异议？",
+            "jp": "素晴らしい。では、異議にはどう対処しますか？",
+            "nl": "Uitstekend. En hoe gaat u om met bezwaren?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Votre approche convainc. Vous êtes embauché.",
+            "en": "Your approach convinces. You are hired.",
+            "cn": "你的方法令人信服。你被录用了。",
+            "jp": "あなたのアプローチは説得力があります。採用されました。",
+            "nl": "Uw aanpak overtuigt. U wordt aangenomen."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+5%", "Reputation": "+15", "Temps": "=", "Qualité": "+5", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Votre réponse est trop technique. Ils cherchent un profil plus commercial.",
+            "en": "Your answer is too technical. They are looking for a more sales-oriented profile.",
+            "cn": "你的回答太技术性了。他们在寻找更偏向销售的 profile。",
+            "jp": "回答が技術的すぎます。彼らはより営業志向のプロフィールを探しています。",
+            "nl": "Uw antwoord is te technisch. Ze zoeken een meer verkoopgericht profiel."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-2%", "Reputation": "-10", "Temps": "-1 sem", "Qualité": "=", "Moral": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "REC09",
+    "roles": ["Qualité", "HR"],
+    "theme": "hr",
+    "image": "🔍",
+    "title": {
+      "fr": "Entretien - Responsable Qualité Fournisseurs",
+      "en": "Interview - Supplier Quality Manager",
+      "cn": "面试 - 供应商质量经理",
+      "jp": "面接 - サプライヤー品質管理責任者",
+      "nl": "Interview - Leverancierskwaliteitsmanager"
+    },
+    "dialogue": [
+      {
+        "who": "Directeur Qualité",
+        "emoji": "🔍",
+        "text": {
+          "fr": "François, comment assurez-vous la qualité chez des fournisseurs étrangers, notamment asiatiques ?",
+          "en": "François, how do you ensure quality with foreign suppliers, especially Asian ones?",
+          "cn": "弗朗索瓦，你如何确保外国供应商的质量，尤其是亚洲供应商？",
+          "jp": "フランソワ、海外のサプライヤー、特にアジアのサプライヤーの品質をどのように確保しますか？",
+          "nl": "François, hoe zorgt u voor kwaliteit bij buitenlandse leveranciers, vooral Aziatische?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je m'appuie sur des audits réguliers, des spécifications très claires, et une communication fréquente. Je parle japonais, ce qui aide beaucoup.",
+          "en": "I rely on regular audits, very clear specifications, and frequent communication. I speak Japanese, which helps a lot.",
+          "cn": "我依靠定期审核、非常清晰的规范和频繁的沟通。我会说日语，这很有帮助。",
+          "jp": "定期的な監査、非常に明確な仕様書、頻繁なコミュニケーションに頼っています。日本語を話せるので、大いに役立ちます。",
+          "nl": "Ik vertrouw op regelmatige audits, zeer duidelijke specificaties en frequente communicatie. Ik spreek Japans, wat veel helpt."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[P:8]</strong> \"Chez Aisin, j'ai mis en place un système de contrôle renforcé sur les pièces critiques, ce qui a réduit les défauts de 30%.\"",
+          "en": "<strong>[P:8]</strong> \"At Aisin, I set up an enhanced control system on critical parts, which reduced defects by 30%.\"",
+          "cn": "<strong>[洞察:8]</strong> “在爱信，我在关键部件上建立了强化控制系统，将缺陷减少了30%。”",
+          "jp": "<strong>[知覚:8]</strong> 「アイシンでは、重要な部品に強化された管理システムを構築し、不良品を30%削減しました。」",
+          "nl": "<strong>[P:8]</strong> \"Bij Aisin heb ik een verbeterd controlesysteem op kritieke onderdelen opgezet, wat defecten met 30% verminderde.\""
+        },
+        "attribute": "P",
+        "check": 8,
+        "response": {
+          "who": "Directeur Qualité",
+          "emoji": "🔍",
+          "text": {
+            "fr": "Impressionnant. Comment avez-vous impliqué les fournisseurs ?",
+            "en": "Impressive. How did you involve suppliers?",
+            "cn": "令人印象深刻。你是如何让供应商参与的？",
+            "jp": "印象的です。どのようにサプライヤーを関与させましたか？",
+            "nl": "Indrukwekkend. Hoe heeft u leveranciers betrokken?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Votre approche proactive est appréciée. Vous êtes retenu.",
+            "en": "Your proactive approach is appreciated. You are selected.",
+            "cn": "你积极主动的方法受到赞赏。你被选中了。",
+            "jp": "あなたの積極的なアプローチは評価されます。採用されました。",
+            "nl": "Uw proactieve aanpak wordt gewaardeerd. U wordt geselecteerd."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+5%", "Reputation": "+15", "Temps": "=", "Qualité": "+15", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ils trouvent que vous manquez d'exemples concrets.",
+            "en": "They think you lack concrete examples.",
+            "cn": "他们认为你缺乏具体例子。",
+            "jp": "彼らはあなたに具体的な例が欠けていると考えています。",
+            "nl": "Ze vinden dat u concrete voorbeelden mist."
+          },
+          "xp": 5,
+          "impact": { "Budget": "=", "Reputation": "-5", "Temps": "=", "Qualité": "-5", "Moral": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "REC10",
+    "roles": ["Manager", "HR"],
+    "theme": "hr",
+    "image": "📊",
+    "title": {
+      "fr": "Entretien - Directeur Achats",
+      "en": "Interview - Purchasing Director",
+      "cn": "面试 - 采购总监",
+      "jp": "面接 - 購買部長",
+      "nl": "Interview - Inkoopdirecteur"
+    },
+    "dialogue": [
+      {
+        "who": "DG",
+        "emoji": "👔",
+        "text": {
+          "fr": "François, vous avez une expérience de management. Comment motivez-vous votre équipe ?",
+          "en": "François, you have management experience. How do you motivate your team?",
+          "cn": "弗朗索瓦，你有管理经验。你如何激励你的团队？",
+          "jp": "フランソワ、あなたにはマネジメント経験があります。どのようにチームを動機付けますか？",
+          "nl": "François, u heeft managementervaring. Hoe motiveert u uw team?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je fixe des objectifs clairs, je donne de l'autonomie, et je reconnais les succès. J'organise aussi des formations pour monter en compétences.",
+          "en": "I set clear goals, give autonomy, and recognize successes. I also organize training to upskill.",
+          "cn": "我设定明确的目标，给予自主权，并认可成功。我还组织培训以提高技能。",
+          "jp": "明確な目標を設定し、自律性を与え、成功を認識します。また、スキルアップのためのトレーニングを企画します。",
+          "nl": "Ik stel duidelijke doelen, geef autonomie en erken successen. Ik organiseer ook trainingen om vaardigheden te verbeteren."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:9]</strong> \"Chez Siemens, j'ai restructuré le département achats et augmenté la productivité de 20% en un an.\"",
+          "en": "<strong>[C:9]</strong> \"At Siemens, I restructured the purchasing department and increased productivity by 20% in one year.\"",
+          "cn": "<strong>[魅力:9]</strong> “在西门子，我重组了采购部门，并在一年内将生产力提高了20%。”",
+          "jp": "<strong>[カリスマ:9]</strong> 「シーメンスでは、購買部門を再編し、1年間で生産性を20%向上させました。」",
+          "nl": "<strong>[C:9]</strong> \"Bij Siemens heb ik de inkoopafdeling geherstructureerd en de productiviteit in één jaar met 20% verhoogd.\""
+        },
+        "attribute": "C",
+        "check": 9,
+        "response": {
+          "who": "DG",
+          "emoji": "👔",
+          "text": {
+            "fr": "C'est un beau résultat. Comment avez-vous géré les résistances ?",
+            "en": "That's a great result. How did you handle resistance?",
+            "cn": "这是个好结果。你如何处理阻力？",
+            "jp": "素晴らしい結果です。抵抗にはどう対処しましたか？",
+            "nl": "Dat is een mooi resultaat. Hoe ging u om met weerstand?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Votre leadership est solide. Vous êtes embauché.",
+            "en": "Your leadership is solid. You are hired.",
+            "cn": "你的领导力很扎实。你被录用了。",
+            "jp": "あなたのリーダーシップは確かです。採用されました。",
+            "nl": "Uw leiderschap is solide. U wordt aangenomen."
+          },
+          "xp": 35,
+          "impact": { "Budget": "+8%", "Reputation": "+20", "Temps": "=", "Qualité": "+10", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ils pensent que vous êtes trop directif.",
+            "en": "They think you are too directive.",
+            "cn": "他们认为你太指令性了。",
+            "jp": "彼らはあなたが指示的すぎると思っています。",
+            "nl": "Ze denken dat u te directief bent."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-2%", "Reputation": "-10", "Temps": "-1 sem", "Qualité": "=", "Moral": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CHA01",
+    "roles": ["Acheteur", "Ingénieur"],
+    "theme": "innovation",
+    "image": "💡",
+    "title": {
+      "fr": "Défi : Réduction de coûts sur pièces mécaniques",
+      "en": "Challenge: Cost Reduction on Mechanical Parts",
+      "cn": "挑战：机械零件成本降低",
+      "jp": "挑戦：機械部品のコスト削減",
+      "nl": "Uitdaging: Kostenreductie op mechanische onderdelen"
+    },
+    "dialogue": [
+      {
+        "who": "Directeur Technique",
+        "emoji": "⚙️",
+        "text": {
+          "fr": "François, nous devons réduire le coût de nos pompes à eau de 20% pour rester compétitifs. Que proposez-vous ?",
+          "en": "François, we need to reduce the cost of our water pumps by 20% to remain competitive. What do you propose?",
+          "cn": "弗朗索瓦，我们需要将水泵成本降低20%以保持竞争力。你有什么建议？",
+          "jp": "フランソワ、競争力を維持するためにウォーターポンプのコストを20%削減する必要があります。何を提案しますか？",
+          "nl": "François, we moeten de kosten van onze waterpompen met 20% verlagen om concurrerend te blijven. Wat stelt u voor?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je vais analyser la conception avec l'équipe R&D et lancer une consultation chez des fournisseurs alternatifs.",
+          "en": "I'll analyze the design with the R&D team and launch a consultation with alternative suppliers.",
+          "cn": "我将与研发团队分析设计，并向替代供应商发起咨询。",
+          "jp": "R&Dチームと設計を分析し、代替サプライヤーにコンサルテーションを実施します。",
+          "nl": "Ik zal het ontwerp analyseren met het R&D-team en een raadpleging starten bij alternatieve leveranciers."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[I:9]</strong> \"Je propose de changer le matériau de l'acier vers de la fonte ductile, ce qui pourrait réduire les coûts de 25% sans perte de performance.\"",
+          "en": "<strong>[I:9]</strong> \"I propose to change the material from steel to ductile iron, which could reduce costs by 25% without loss of performance.\"",
+          "cn": "<strong>[智力:9]</strong> “我建议将材料从钢改为球墨铸铁，这可以在不损失性能的情况下将成本降低25%。”",
+          "jp": "<strong>[知性:9]</strong> 「材料を鋼からダクタイル鋳鉄に変更することを提案します。性能を損なわずにコストを25%削減できる可能性があります。」",
+          "nl": "<strong>[I:9]</strong> \"Ik stel voor om het materiaal te veranderen van staal naar nodulair gietijzer, wat de kosten met 25% kan verlagen zonder prestatieverlies.\""
+        },
+        "attribute": "I",
+        "check": 9,
+        "response": {
+          "who": "Directeur Technique",
+          "emoji": "⚙️",
+          "text": {
+            "fr": "Intéressant. Faisons des essais en laboratoire.",
+            "en": "Interesting. Let's do lab tests.",
+            "cn": "有趣。我们做实验室测试。",
+            "jp": "興味深いですね。ラボテストをしましょう。",
+            "nl": "Interessant. Laten we labtests doen."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Les tests sont concluants. Économie de 25%.",
+            "en": "Tests are conclusive. 25% saving.",
+            "cn": "测试结果令人信服。节省25%。",
+            "jp": "テストは決定的。25%の節約。",
+            "nl": "Tests zijn overtuigend. 25% besparing."
+          },
+          "xp": 40,
+          "impact": { "Budget": "+25%", "Reputation": "+25", "Temps": "-2 mois", "Qualité": "=", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le matériau ne résiste pas à la fatigue. Retour à la case départ.",
+            "en": "The material fails under fatigue. Back to square one.",
+            "cn": "材料抗疲劳失败。回到起点。",
+            "jp": "材料が疲労に耐えられない。振り出しに戻る。",
+            "nl": "Het materiaal bezwijkt onder vermoeiing. Terug naar af."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-3%", "Reputation": "-5", "Temps": "-2 mois", "Qualité": "-5", "Moral": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CHI_REST01",
+    "roles": ["Acheteur", "Commercial", "Professeur"],
+    "theme": "hr",
+    "image": "🍜",
+    "title": {
+      "fr": "Au restaurant avec des collègues chinois",
+      "en": "At the restaurant with Chinese colleagues",
+      "cn": "和中国同事在餐厅",
+      "jp": "中国人の同僚とレストランで",
+      "nl": "In een restaurant met Chinese collega's"
+    },
+    "dialogue": [
+      {
+        "who": "Collègue",
+        "emoji": "👩‍💼",
+        "text": {
+          "fr": "Voici le menu. Que veux-tu manger ?",
+          "en": "Here is the menu. What do you want to eat?",
+          "cn": "这是菜单。你想吃什么？",
+          "jp": "メニューです。何を食べたいですか？",
+          "nl": "Hier is het menu. Wat wil je eten?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je n'ai jamais mangé de plat sichuanais. Que recommandez-vous ?",
+          "en": "I've never eaten Sichuan food. What do you recommend?",
+          "cn": "我没吃过四川菜。你推荐什么？",
+          "jp": "四川料理を食べたことがありません。何をお勧めしますか？",
+          "nl": "Ik heb nog nooit Sichuanese gerechten gegeten. Wat raad je aan?"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:7]</strong> « Je vais prendre ce plat épicé, comme vous. »",
+          "en": "<strong>[C:7]</strong> 'I'll take this spicy dish, like you.'",
+          "cn": "<strong>[魅力:7]</strong> “我和你一样，点这个辣的。”",
+          "jp": "<strong>[カリスマ:7]</strong> 「あなたと同じで、この辛い料理にします。」",
+          "nl": "<strong>[C:7]</strong> 'Ik neem dit pittige gerecht, net als jij.'"
+        },
+        "attribute": "C",
+        "check": 7,
+        "response": {
+          "who": "Collègue",
+          "emoji": "👩‍💼",
+          "text": {
+            "fr": "Super ! Tu aimes les plats épicés ?",
+            "en": "Great! Do you like spicy food?",
+            "cn": "太好了！你喜欢吃辣的吗？",
+            "jp": "素晴らしい！辛い料理は好きですか？",
+            "nl": "Geweldig! Hou je van pittig eten?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu te fais apprécier par tes collègues et la conversation est très agréable.",
+            "en": "Your colleagues appreciate you and the conversation is very pleasant.",
+            "cn": "你受到同事的欣赏，谈话非常愉快。",
+            "jp": "同僚に好かれ、会話はとても楽しい。",
+            "nl": "Je wordt gewaardeerd door je collega's en het gesprek is erg aangenaam."
+          },
+          "xp": 30,
+          "impact": { "Reputation": "+15", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu trouves le plat trop épicé et tu as du mal à suivre la conversation.",
+            "en": "You find the dish too spicy and struggle to follow the conversation.",
+            "cn": "你觉得菜太辣了，跟不上谈话。",
+            "jp": "料理が辛すぎて、会話についていくのが大変だ。",
+            "nl": "Je vindt het gerecht te pittig en kunt het gesprek moeilijk volgen."
+          },
+          "xp": 5,
+          "impact": { "Reputation": "-5", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:8]</strong> « Je voudrais un plat typique, pas trop épicé. Pouvez-vous me conseiller ? »",
+          "en": "<strong>[I:8]</strong> 'I'd like a typical dish, not too spicy. Can you advise me?'",
+          "cn": "<strong>[智力:8]</strong> “我想点一个典型的菜，不要太辣。你能给我建议吗？”",
+          "jp": "<strong>[知性:8]</strong> 「典型的な料理で、辛すぎないものが欲しいです。アドバイスしてもらえますか？」",
+          "nl": "<strong>[I:8]</strong> 'Ik wil graag een typisch gerecht, niet te pittig. Kun je me adviseren?'"
+        },
+        "attribute": "I",
+        "check": 8,
+        "response": {
+          "who": "Collègue",
+          "emoji": "👩‍💼",
+          "text": {
+            "fr": "Bien sûr ! Le canard laqué de Pékin est un excellent choix.",
+            "en": "Of course! Peking duck is an excellent choice.",
+            "cn": "当然！北京烤鸭是一个很好的选择。",
+            "jp": "もちろん！北京ダックは素晴らしい選択です。",
+            "nl": "Natuurlijk! Pekingeend is een uitstekende keuze."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu montres de l'intérêt pour la culture culinaire locale, tes collègues sont impressionnés.",
+            "en": "You show interest in the local culinary culture, your colleagues are impressed.",
+            "cn": "你对当地饮食文化表现出兴趣，你的同事印象深刻。",
+            "jp": "現地の食文化に関心を示し、同僚は感心している。",
+            "nl": "Je toont interesse in de lokale culinaire cultuur, je collega's zijn onder de indruk."
+          },
+          "xp": 35,
+          "impact": { "Reputation": "+20", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ta question est un peu vague et ils ne savent pas quoi te conseiller.",
+            "en": "Your question is a bit vague and they don't know what to advise.",
+            "cn": "你的问题有点模糊，他们不知道该建议什么。",
+            "jp": "質問がやや曖昧で、何を勧めていいかわからない。",
+            "nl": "Je vraag is een beetje vaag en ze weten niet wat ze moeten adviseren."
+          },
+          "xp": 5,
+          "impact": { "Reputation": "-5", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[P:9]</strong> « Je vois que beaucoup de plats contiennent des arachides. Je suis allergique, puis-je avoir un plat sans ? »",
+          "en": "<strong>[P:9]</strong> 'I see that many dishes contain peanuts. I'm allergic, can I have a dish without?'",
+          "cn": "<strong>[洞察:9]</strong> “我看到很多菜都含有花生。我对花生过敏，能点一个没有花生的菜吗？”",
+          "jp": "<strong>[知覚:9]</strong> 「多くの料理にピーナッツが含まれていることに気づきました。アレルギーなので、入っていない料理を頼めますか？」",
+          "nl": "<strong>[P:9]</strong> 'Ik zie dat veel gerechten pinda's bevatten. Ik ben allergisch, kan ik een gerecht zonder krijgen?'"
+        },
+        "attribute": "P",
+        "check": 9,
+        "response": {
+          "who": "Collègue",
+          "emoji": "👩‍💼",
+          "text": {
+            "fr": "Oh, merci de l'avoir remarqué ! Nous demanderons au chef de faire attention.",
+            "en": "Oh, thank you for noticing! We'll ask the chef to be careful.",
+            "cn": "哦，谢谢你注意到！我们会让厨师注意的。",
+            "jp": "ああ、気づいてくれてありがとう！シェフに注意するよう伝えます。",
+            "nl": "Oh, bedankt dat je het opmerkt! We zullen de chef vragen voorzichtig te zijn."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu évites un incident et gagnes le respect de tes collègues pour ta vigilance.",
+            "en": "You avoid an incident and earn your colleagues' respect for your vigilance.",
+            "cn": "你避免了一次事故，并因你的警觉赢得了同事的尊重。",
+            "jp": "事故を避け、警戒心によって同僚の尊敬を得る。",
+            "nl": "Je voorkomt een incident en wint het respect van je collega's voor je waakzaamheid."
+          },
+          "xp": 40,
+          "impact": { "Reputation": "+25", "Moral": "+20" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu ne remarques pas que le plat contient des arachides et tu te sens mal après le repas.",
+            "en": "You don't notice that the dish contains peanuts and you feel unwell after the meal.",
+            "cn": "你没有注意到菜里有花生，饭后你感觉不舒服。",
+            "jp": "料理にピーナッツが含まれていることに気づかず、食後に気分が悪くなる。",
+            "nl": "Je merkt niet dat het gerecht pinda's bevat en je voelt je na de maaltijd onwel."
+          },
+          "xp": -10,
+          "impact": { "Reputation": "-10", "Moral": "-15" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CHI_JOB01",
+    "roles": ["Acheteur", "Commercial", "Ingénieur", "Professeur"],
+    "theme": "hr",
+    "image": "💼",
+    "title": {
+      "fr": "Entretien d'embauche en chinois",
+      "en": "Job interview in Chinese",
+      "cn": "中文面试",
+      "jp": "中国語での就職面接",
+      "nl": "Sollicitatiegesprek in het Chinees"
+    },
+    "dialogue": [
+      {
+        "who": "Responsable RH",
+        "emoji": "👔",
+        "text": {
+          "fr": "Bonjour, pouvez-vous vous présenter en chinois ?",
+          "en": "Hello, can you introduce yourself in Chinese?",
+          "cn": "你好，你能用中文介绍一下自己吗？",
+          "jp": "こんにちは、中国語で自己紹介していただけますか？",
+          "nl": "Hallo, kunt u zich in het Chinees voorstellen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "您好，我叫[Votre prénom]，我是比利时人。我学习汉语两年了。",
+          "en": "Hello, my name is [Your name], I am Belgian. I have been studying Chinese for two years.",
+          "cn": "您好，我叫[你的名字]，我是比利时人。我学习汉语两年了。",
+          "jp": "こんにちは、[あなたの名前]と申します。ベルギー人です。中国語を2年間勉強しています。",
+          "nl": "Hallo, mijn naam is [Uw naam], ik ben Belg. Ik studeer al twee jaar Chinees."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:8]</strong> « J'ai une expérience internationale et je parle quatre langues. »",
+          "en": "<strong>[C:8]</strong> 'I have international experience and speak four languages.'",
+          "cn": "<strong>[魅力:8]</strong> “我有国际经验，会说四种语言。”",
+          "jp": "<strong>[カリスマ:8]</strong> 「国際的な経験があり、4か国語を話します。」",
+          "nl": "<strong>[C:8]</strong> 'Ik heb internationale ervaring en spreek vier talen.'"
+        },
+        "attribute": "C",
+        "check": 8,
+        "response": {
+          "who": "Responsable RH",
+          "emoji": "👔",
+          "text": {
+            "fr": "Impressionnant ! Quelles langues parlez-vous ?",
+            "en": "Impressive! What languages do you speak?",
+            "cn": "太棒了！你会说什么语言？",
+            "jp": "印象的です！何語を話せますか？",
+            "nl": "Indrukwekkend! Welke talen spreekt u?"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Le recruteur est séduit par votre aisance et votre ouverture d'esprit.",
+            "en": "The recruiter is impressed by your ease and open-mindedness.",
+            "cn": "招聘人员对你的自如和开放心态印象深刻。",
+            "jp": "採用担当者はあなたの余裕と寛容さに感銘を受けている。",
+            "nl": "De recruiter is onder de indruk van je gemak en openheid."
+          },
+          "xp": 30,
+          "impact": { "Reputation": "+15", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu sembles trop vaniteux, cela déplaît au recruteur.",
+            "en": "You seem too vain, which displeases the recruiter.",
+            "cn": "你似乎太自负了，这让招聘人员不高兴。",
+            "jp": "あまりにもうぬぼれているように見え、採用担当者の気分を害する。",
+            "nl": "Je lijkt te ijdel, wat de recruiter niet bevalt."
+          },
+          "xp": 5,
+          "impact": { "Reputation": "-5", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:9]</strong> « J'ai travaillé chez Siemens Mobility sur des projets ferroviaires. »",
+          "en": "<strong>[I:9]</strong> 'I worked at Siemens Mobility on railway projects.'",
+          "cn": "<strong>[智力:9]</strong> “我在西门子交通工作过，参与铁路项目。”",
+          "jp": "<strong>[知性:9]</strong> 「シーメンス・モビリティで鉄道プロジェクトに携わりました。」",
+          "nl": "<strong>[I:9]</strong> 'Ik werkte bij Siemens Mobility aan spoorwegprojecten.'"
+        },
+        "attribute": "I",
+        "check": 9,
+        "response": {
+          "who": "Responsable RH",
+          "emoji": "👔",
+          "text": {
+            "fr": "C'est très pertinent pour notre poste. Parlez-moi de votre rôle.",
+            "en": "That's very relevant for our position. Tell me about your role.",
+            "cn": "这对我们的职位非常相关。请谈谈你的角色。",
+            "jp": "それは私たちのポジションに非常に関連しています。あなたの役割について教えてください。",
+            "nl": "Dat is zeer relevant voor onze functie. Vertel me over uw rol."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Ton expertise technique fait la différence, tu es rappelé pour un second entretien.",
+            "en": "Your technical expertise makes the difference, you are called back for a second interview.",
+            "cn": "你的技术专长与众不同，你被通知参加第二轮面试。",
+            "jp": "あなたの技術的専門知識が決め手となり、二次面接に呼ばれる。",
+            "nl": "Uw technische expertise maakt het verschil, u wordt teruggeroepen voor een tweede gesprek."
+          },
+          "xp": 35,
+          "impact": { "Reputation": "+20", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu n'arrives pas à expliquer clairement ton rôle, le recruteur est perplexe.",
+            "en": "You fail to explain your role clearly, the recruiter is puzzled.",
+            "cn": "你没能清楚地解释你的角色，招聘人员感到困惑。",
+            "jp": "自分の役割を明確に説明できず、採用担当者は困惑している。",
+            "nl": "Je slaagt er niet in je rol duidelijk uit te leggen, de recruiter is in de war."
+          },
+          "xp": 5,
+          "impact": { "Reputation": "-5", "Moral": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CHI_TRAVEL01",
+    "roles": ["Acheteur", "Manager", "Professeur"],
+    "theme": "logistics",
+    "image": "✈️",
+    "title": {
+      "fr": "Organiser un voyage d'affaires à Taïwan",
+      "en": "Organizing a business trip to Taiwan",
+      "cn": "组织去台湾的商务旅行",
+      "jp": "台湾への出張を計画する",
+      "nl": "Een zakenreis naar Taiwan organiseren"
+    },
+    "dialogue": [
+      {
+        "who": "Assistante",
+        "emoji": "👩‍💼",
+        "text": {
+          "fr": "Monsieur, pour votre voyage à Taïwan, quel jour préférez-vous partir ?",
+          "en": "Sir, for your trip to Taiwan, which day do you prefer to leave?",
+          "cn": "先生，您去台湾的旅行，您想哪天出发？",
+          "jp": "台湾への旅行は、何日出発をご希望ですか？",
+          "nl": "Meneer, voor uw reis naar Taiwan, welke dag wilt u vertrekken?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "Je voudrais partir le 8 juin et rester deux semaines.",
+          "en": "I would like to leave on June 8th and stay for two weeks.",
+          "cn": "我想6月8号出发，待两个星期。",
+          "jp": "6月8日に出発し、2週間滞在したいです。",
+          "nl": "Ik wil graag op 8 juni vertrekken en twee weken blijven."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[L:8]</strong> « Réservez-moi un vol direct et un hôtel d'affaires, s'il vous plaît. »",
+          "en": "<strong>[L:8]</strong> 'Book me a direct flight and a business hotel, please.'",
+          "cn": "<strong>[领导力:8]</strong> “请给我订直飞航班和商务酒店。”",
+          "jp": "<strong>[リーダーシップ:8]</strong> 「直行便とビジネスホテルを予約してください。」",
+          "nl": "<strong>[L:8]</strong> 'Boek alstublieft een directe vlucht en een zakenhotel voor mij.'"
+        },
+        "attribute": "L",
+        "check": 8,
+        "response": {
+          "who": "Assistante",
+          "emoji": "👩‍💼",
+          "text": {
+            "fr": "Bien reçu. Je vous envoie les options par email.",
+            "en": "Received. I'll send you the options by email.",
+            "cn": "收到。我会把选项发邮件给您。",
+            "jp": "承知しました。選択肢をメールでお送りします。",
+            "nl": "Ontvangen. Ik stuur u de opties per e-mail."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Le voyage est bien organisé, tu arrives détendu et prêt pour tes rendez-vous.",
+            "en": "The trip is well organized, you arrive relaxed and ready for your appointments.",
+            "cn": "旅行组织得很好，你到达时很放松，准备好赴约。",
+            "jp": "旅行はうまく計画され、リラックスして到着し、アポイントの準備ができている。",
+            "nl": "De reis is goed georganiseerd, je komt ontspannen aan en klaar voor je afspraken."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+5%", "Temps": "+2 jours", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu n'as pas précisé tes préférences, l'assistante réserve un hôtel mal situé.",
+            "en": "You didn't specify your preferences, the assistant books a poorly located hotel.",
+            "cn": "你没有说明你的偏好，助理订了一家位置不好的酒店。",
+            "jp": "希望を伝えなかったため、アシスタントが場所の悪いホテルを予約する。",
+            "nl": "Je hebt je voorkeuren niet aangegeven, de assistent boekt een hotel op een slechte locatie."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-3%", "Reputation": "-5", "Temps": "-1 jour", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[A:7]</strong> « Je préfère prendre l'avion tôt le matin pour arriver dans l'après-midi. »",
+          "en": "<strong>[A:7]</strong> 'I prefer to take an early morning flight to arrive in the afternoon.'",
+          "cn": "<strong>[敏捷:7]</strong> “我更喜欢坐早上的航班，下午到达。”",
+          "jp": "<strong>[敏捷性:7]</strong> 「午後の到着のために早朝の便を希望します。」",
+          "nl": "<strong>[A:7]</strong> 'Ik neem liever een vroege ochtendvlucht om in de middag aan te komen.'"
+        },
+        "attribute": "A",
+        "check": 7,
+        "response": {
+          "who": "Assistante",
+          "emoji": "👩‍💼",
+          "text": {
+            "fr": "D'accord, je vérifie les horaires.",
+            "en": "Okay, I'll check the schedules.",
+            "cn": "好的，我查一下时间表。",
+            "jp": "わかりました。スケジュールを確認します。",
+            "nl": "Oké, ik zal de schema's controleren."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu arrives tôt et peux déjà visiter un fournisseur l'après-midi même.",
+            "en": "You arrive early and can already visit a supplier that same afternoon.",
+            "cn": "你到得早，当天下午就可以参观供应商。",
+            "jp": "早く到着し、その日の午後にサプライヤーを訪問できる。",
+            "nl": "Je komt vroeg aan en kunt diezelfde middag nog een leverancier bezoeken."
+          },
+          "xp": 25,
+          "impact": { "Budget": "=", "Temps": "+1 jour", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Ton vol est retardé et tu arrives trop tard pour ton premier rendez-vous.",
+            "en": "Your flight is delayed and you arrive too late for your first appointment.",
+            "cn": "你的航班延误了，你到达时已经太晚，错过了第一个约会。",
+            "jp": "便が遅れ、最初のアポイントに間に合わない。",
+            "nl": "Je vlucht is vertraagd en je komt te laat aan voor je eerste afspraak."
+          },
+          "xp": -5,
+          "impact": { "Budget": "-5%", "Reputation": "-10", "Temps": "-1 jour" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CHI_SHOP01",
+    "roles": ["Acheteur", "Professeur"],
+    "theme": "negotiation",
+    "image": "🛍️",
+    "title": {
+      "fr": "Acheter un vêtement au marché",
+      "en": "Buying clothes at the market",
+      "cn": "在市场买衣服",
+      "jp": "市場で服を買う",
+      "nl": "Kleding kopen op de markt"
+    },
+    "dialogue": [
+      {
+        "who": "Vendeur",
+        "emoji": "🧑‍🌾",
+        "text": {
+          "fr": "Cette veste vous va très bien ! 300 yuans seulement.",
+          "en": "This jacket looks great on you! Only 300 yuan.",
+          "cn": "这件夹克很适合您！只要300元。",
+          "jp": "このジャケット、とてもお似合いです！たったの300元です。",
+          "nl": "Dit jasje staat u erg goed! Slechts 300 yuan."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "C'est trop cher. Pouvez-vous faire un prix ?",
+          "en": "That's too expensive. Can you give me a discount?",
+          "cn": "太贵了。能便宜一点吗？",
+          "jp": "高すぎます。値引きしてもらえますか？",
+          "nl": "Dat is te duur. Kunt u mij een prijs maken?"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:8]</strong> « 200 yuans, je la prends tout de suite. »",
+          "en": "<strong>[C:8]</strong> '200 yuan, I'll take it right away.'",
+          "cn": "<strong>[魅力:8]</strong> “200元，我马上买。”",
+          "jp": "<strong>[カリスマ:8]</strong> 「200元なら、すぐに買います。」",
+          "nl": "<strong>[C:8]</strong> '200 yuan, ik neem het meteen.'"
+        },
+        "attribute": "C",
+        "check": 8,
+        "response": {
+          "who": "Vendeur",
+          "emoji": "🧑‍🌾",
+          "text": {
+            "fr": "D'accord, 200 yuans, mais c'est vraiment un bon prix !",
+            "en": "Okay, 200 yuan, but it's really a good price!",
+            "cn": "好吧，200元，但这真的是个好价钱！",
+            "jp": "わかりました、200元で。でも本当にいい値段ですよ！",
+            "nl": "Oké, 200 yuan, maar het is echt een goede prijs!"
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu obtiens une réduction et repars avec ta veste, satisfait.",
+            "en": "You get a discount and leave with your jacket, satisfied.",
+            "cn": "你得到了折扣，满意地带着夹克离开。",
+            "jp": "値引きしてもらい、満足してジャケットを持って帰る。",
+            "nl": "Je krijgt korting en vertrekt tevreden met je jas."
+          },
+          "xp": 25,
+          "impact": { "Budget": "+50元", "Reputation": "=", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le vendeur refuse et te tourne le dos. Tu repars sans rien.",
+            "en": "The vendor refuses and turns his back on you. You leave empty-handed.",
+            "cn": "卖家拒绝并转身不理你。你空手而归。",
+            "jp": "売り手は拒否し、背を向ける。何も買わずに去る。",
+            "nl": "De verkoper weigert en keert je de rug toe. Je vertrekt met lege handen."
+          },
+          "xp": 0,
+          "impact": { "Budget": "=", "Reputation": "-5", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:7]</strong> « Je vois une petite tache ici. 150 yuans ? »",
+          "en": "<strong>[I:7]</strong> 'I see a small stain here. 150 yuan?'",
+          "cn": "<strong>[智力:7]</strong> “我看到这里有个小污点。150元？”",
+          "jp": "<strong>[知性:7]</strong> 「ここに小さなシミがありますね。150元は？」",
+          "nl": "<strong>[I:7]</strong> 'Ik zie hier een kleine vlek. 150 yuan?'"
+        },
+        "attribute": "I",
+        "check": 7,
+        "response": {
+          "who": "Vendeur",
+          "emoji": "🧑‍🌾",
+          "text": {
+            "fr": "Ah, vous avez l'œil ! 180 yuans, dernier prix.",
+            "en": "Ah, you have a good eye! 180 yuan, final price.",
+            "cn": "啊，您眼力真好！180元，最低价。",
+            "jp": "あら、目がいいですね！180元、最終価格です。",
+            "nl": "Ah, u heeft een goede kijk! 180 yuan, laatste prijs."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu obtiens une belle réduction grâce à ton sens de l'observation.",
+            "en": "You get a nice discount thanks to your observation skills.",
+            "cn": "你凭借观察力获得了不错的折扣。",
+            "jp": "観察力のおかげで良い値引きを得る。",
+            "nl": "Je krijgt een mooie korting dankzij je observatievermogen."
+          },
+          "xp": 30,
+          "impact": { "Budget": "+120元", "Reputation": "=", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Le vendeur te dit que la tache part au lavage et maintient son prix.",
+            "en": "The vendor tells you the stain comes out in the wash and sticks to his price.",
+            "cn": "卖家告诉你污点洗得掉，坚持原价。",
+            "jp": "売り手はシミは洗濯で落ちると言い、価格を維持する。",
+            "nl": "De verkoper zegt dat de vlek eruit gaat met wassen en houdt vast aan zijn prijs."
+          },
+          "xp": 5,
+          "impact": { "Budget": "-50元", "Reputation": "=", "Moral": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CHI_DIR01",
+    "roles": ["Manager", "Professeur"],
+    "theme": "management",
+    "image": "🗺️",
+    "title": {
+      "fr": "Demander son chemin à Taipei",
+      "en": "Asking for directions in Taipei",
+      "cn": "在台北问路",
+      "jp": "台北で道を尋ねる",
+      "nl": "De weg vragen in Taipei"
+    },
+    "dialogue": [
+      {
+        "who": "Passant",
+        "emoji": "🧑‍🦱",
+        "text": {
+          "fr": "您需要帮忙吗？",
+          "en": "Do you need help?",
+          "cn": "您需要帮忙吗？",
+          "jp": "お手伝いしましょうか？",
+          "nl": "Heeft u hulp nodig?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "fr": "请问，去台北101怎么走？",
+          "en": "Excuse me, how do I get to Taipei 101?",
+          "cn": "请问，去台北101怎么走？",
+          "jp": "すみません、台北101へはどう行きますか？",
+          "nl": "Pardon, hoe kom ik bij Taipei 101?"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "fr": "<strong>[C:7]</strong> « 谢谢！您真好。 »",
+          "en": "<strong>[C:7]</strong> 'Thank you! You are very kind.'",
+          "cn": "<strong>[魅力:7]</strong> “谢谢！您真好。”",
+          "jp": "<strong>[カリスマ:7]</strong> 「ありがとうございます！親切ですね。」",
+          "nl": "<strong>[C:7]</strong> 'Dank u! U bent erg aardig.'"
+        },
+        "attribute": "C",
+        "check": 7,
+        "response": {
+          "who": "Passant",
+          "emoji": "🧑‍🦱",
+          "text": {
+            "fr": "不客气。一直走，然后左转。",
+            "en": "You're welcome. Go straight, then turn left.",
+            "cn": "不客气。一直走，然后左转。",
+            "jp": "どういたしまして。まっすぐ行って、左に曲がってください。",
+            "nl": "Graag gedaan. Ga rechtdoor, dan linksaf."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu suis les indications et arrives sans encombre à Taipei 101.",
+            "en": "You follow the directions and arrive without trouble at Taipei 101.",
+            "cn": "你按照指示走，顺利到达台北101。",
+            "jp": "指示に従い、無事に台北101に到着。",
+            "nl": "Je volgt de aanwijzingen en komt zonder problemen aan bij Taipei 101."
+          },
+          "xp": 20,
+          "impact": { "Temps": "+30 min", "Moral": "+5" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu es tellement content d'avoir été aimable que tu oublies les directions.",
+            "en": "You are so happy to have been kind that you forget the directions.",
+            "cn": "你因为友好而太高兴，忘记了路线。",
+            "jp": "親切にしてもらった喜びで、道順を忘れてしまう。",
+            "nl": "Je bent zo blij dat je aardig bent geweest dat je de aanwijzingen vergeet."
+          },
+          "xp": 0,
+          "impact": { "Temps": "-1 heure", "Moral": "-5" }
+        }
+      },
+      {
+        "text": {
+          "fr": "<strong>[I:8]</strong> « 是坐地铁方便吗？»",
+          "en": "<strong>[I:8]</strong> 'Is it convenient to take the subway?'",
+          "cn": "<strong>[智力:8]</strong> “是坐地铁方便吗？”",
+          "jp": "<strong>[知性:8]</strong> 「地下鉄が便利ですか？」",
+          "nl": "<strong>[I:8]</strong> 'Is het handig om de metro te nemen?'"
+        },
+        "attribute": "I",
+        "check": 8,
+        "response": {
+          "who": "Passant",
+          "emoji": "🧑‍🦱",
+          "text": {
+            "fr": "对，坐红线到台北101站下车。",
+            "en": "Yes, take the red line to Taipei 101 station.",
+            "cn": "对，坐红线到台北101站下车。",
+            "jp": "はい、赤線で台北101駅まで行ってください。",
+            "nl": "Ja, neem de rode lijn naar station Taipei 101."
+          }
+        },
+        "success": {
+          "feedback": {
+            "fr": "Tu prends le métro et arrives rapidement, évitant les embouteillages.",
+            "en": "You take the subway and arrive quickly, avoiding traffic jams.",
+            "cn": "你坐地铁，很快就到了，避免了堵车。",
+            "jp": "地下鉄に乗り、渋滞を避けて早く到着。",
+            "nl": "Je neemt de metro en komt snel aan, files vermijdend."
+          },
+          "xp": 25,
+          "impact": { "Temps": "+1 heure", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "fr": "Tu prends la mauvaise ligne et te perds dans le métro.",
+            "en": "You take the wrong line and get lost in the subway.",
+            "cn": "你坐错了线，在地铁里迷路了。",
+            "jp": "間違った路線に乗り、地下鉄で迷子になる。",
+            "nl": "Je neemt de verkeerde lijn en verdwaalt in de metro."
+          },
+          "xp": -5,
+          "impact": { "Temps": "-2 heures", "Moral": "-10" }
+        }
+      }
+    ]
+  }
+]

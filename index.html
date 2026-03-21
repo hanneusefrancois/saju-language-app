@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pip-Boy Training Hub – Fallout Edition v12.1b1 – Saju Srl</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js" defer></script>
+<style>
+/* ====== Style Fallout modifié – fond noir ====== */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Share Tech Mono',monospace;
+  background:#0a0a0a;
+  color:#2ecc71;
+  line-height:1.5;
+  padding:12px;
+  min-height:100vh;
+  background-image:radial-gradient(circle at 50% 50%, #1a2a22, #000000);
+  position:relative
+}
+body::before{
+  content:'';
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:repeating-linear-gradient(0deg, rgba(0,255,0,0.05) 0px, rgba(0,255,0,0.05) 1px, transparent 1px, transparent 3px);
+  pointer-events:none;
+  z-index:9999
+}
+.container{
+  max-width:820px;
+  margin:0 auto;
+  background:rgba(10,10,10,0.9);
+  border:3px solid #2ecc71;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 20px #2ecc71
+}
+.hidden{display:none!important}
+.login-page{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:90vh;
+  padding:20px
+}
+.login-logo{font-size:5rem;margin-bottom:10px;animation:lf 3s ease-in-out infinite}
+@keyframes lf{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.login-title{
+  font-size:2rem;
+  font-weight:900;
+  color:#f1c40f;
+  margin-bottom:5px;
+  text-align:center;
+  text-shadow:0 0 10px #f1c40f
+}
+.login-subtitle{font-size:1rem;color:#7f8c8d;margin-bottom:30px;text-align:center}
+.users-grid{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;margin-bottom:30px;max-width:600px}
+.user-card{
+  background:#1a1a1a;
+  border-radius:24px;
+  padding:20px;
+  width:160px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(46,204,113,.3);
+  transition:.3s;
+  border:3px solid #2ecc71;
+  position:relative;
+  color:#ecf0f1
+}
+.user-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 30px rgba(46,204,113,.6);
+  border-color:#f1c40f
+}
+.user-card-avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  color:#000;
+  font-weight:700;
+  margin:0 auto 10px;
+  background:linear-gradient(135deg,#2ecc71,#27ae60);
+  box-shadow:0 4px 12px rgba(0,0,0,.5)
+}
+.user-card-name{font-weight:700;font-size:1.1rem;color:#f1c40f;margin-bottom:4px}
+.user-card-level{font-size:.8rem;color:#bdc3c7;background:#1e2b3c;padding:2px 10px;border-radius:20px;display:inline-block;margin-bottom:2px}
+.user-card-role{font-size:.7rem;color:#fff;padding:2px 8px;border-radius:20px;display:inline-block;background:#8e44ad}
+.user-card-delete{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:#e74c3c;
+  color:#fff;
+  border:none;
+  border-radius:50%;
+  width:24px;
+  height:24px;
+  font-size:.7rem;
+  cursor:pointer;
+  opacity:0;
+  transition:.2s;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.user-card:hover .user-card-delete{opacity:1}
+.add-user-card{
+  background:rgba(26,26,26,0.6);
+  border:3px dashed #2ecc71;
+  border-radius:24px;
+  padding:20px;
+  width:160px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s
+}
+.add-user-card:hover{
+  background:rgba(26,26,26,0.9);
+  border-color:#f1c40f;
+  transform:translateY(-5px)
+}
+.add-user-icon{font-size:3rem;color:#2ecc71;margin-bottom:8px}
+.add-user-text{color:#bdc3c7;font-weight:600}
+.new-user-form{
+  background:#1a1a1a;
+  border-radius:28px;
+  padding:25px;
+  max-width:500px;
+  width:100%;
+  box-shadow:0 10px 30px rgba(46,204,113,.3);
+  border:2px solid #2ecc71;
+  display:none
+}
+.new-user-form.visible{display:block}
+.new-user-form h3{margin-bottom:15px;text-align:center;color:#f1c40f}
+.new-user-form label{display:block;margin:10px 0 5px;font-weight:600;color:#ecf0f1}
+.new-user-form input,.new-user-form select{
+  width:100%;
+  padding:10px 15px;
+  border-radius:16px;
+  border:2px solid #2ecc71;
+  background:#000;
+  color:#2ecc71;
+  font-size:1rem;
+  font-family:inherit
+}
+.new-user-form input:focus,.new-user-form select:focus{border-color:#f1c40f;outline:none}
+.avatar-picker{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:10px 0
+}
+.avatar-option{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  cursor:pointer;
+  border:3px solid transparent;
+  transition:.2s;
+  background:#000;
+  color:#2ecc71
+}
+.avatar-option:hover,.avatar-option.selected{border-color:#f1c40f;transform:scale(1.1)}
+.color-picker{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:10px 0
+}
+.color-option{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  cursor:pointer;
+  border:3px solid transparent;
+  transition:.2s
+}
+.color-option:hover,.color-option.selected{border-color:#f1c40f;transform:scale(1.15)}
+.form-buttons{display:flex;gap:10px;justify-content:center;margin-top:15px}
+.form-btn{
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer
+}
+.form-btn-primary{background:#2ecc71;color:#000}
+.form-btn-cancel{background:#7f8c8d;color:#ecf0f1}
+.sp-alloc{
+  background:#000;
+  border-radius:16px;
+  padding:15px;
+  margin-top:10px;
+  border:1px solid #2ecc71
+}
+.sp-alloc h4{text-align:center;margin-bottom:8px;color:#f1c40f}
+.sp-alloc-pts{text-align:center;font-weight:700;font-size:1.1rem;color:#f1c40f;margin-bottom:10px}
+.sp-alloc-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.9rem}
+.sp-alloc-name{min-width:100px;font-weight:600;color:#ecf0f1}
+.sp-alloc-bar{flex:1;height:10px;background:#333;border-radius:10px;overflow:hidden}
+.sp-alloc-fill{height:100%;background:#3498db;border-radius:10px;transition:width .2s}
+.sp-alloc-val{min-width:25px;text-align:center;font-weight:700;color:#3498db}
+.sp-alloc-btn{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:2px solid #2ecc71;
+  background:#000;
+  cursor:pointer;
+  font-weight:700;
+  font-size:1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.2s;
+  color:#2ecc71
+}
+.sp-alloc-btn:hover{background:#2ecc71;color:#000;border-color:#f1c40f}
+.sp-alloc-btn:disabled{opacity:.3;cursor:default}
+.app-page{display:none}.app-page.visible{display:block}
+.header-gamified{
+  background:#1a1a1a;
+  border-radius:32px;
+  padding:15px 20px;
+  margin-bottom:20px;
+  box-shadow:0 8px 20px rgba(46,204,113,.3);
+  border:2px solid #2ecc71;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  color:#ecf0f1
+}
+.user-info{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#000;
+  font-weight:700;
+  font-size:1.4rem;
+  background:linear-gradient(135deg,#2ecc71,#27ae60);
+  box-shadow:0 4px 10px rgba(0,0,0,.5)
+}
+.level-badge{background:#2ecc71;color:#000;padding:5px 12px;border-radius:40px;font-weight:700;font-size:.9rem}
+.logout-btn{
+  background:none;
+  border:2px solid #2ecc71;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+  font-size:1.1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.2s;
+  color:#2ecc71
+}
+.logout-btn:hover{background:#e74c3c;color:#fff;border-color:#e74c3c}
+.xp-bar{flex:2;min-width:200px}
+.xp-label{display:flex;justify-content:space-between;font-size:.85rem;color:#2ecc71;margin-bottom:4px}
+.xp-progress{height:12px;background:#333;border-radius:20px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,#2ecc71,#27ae60);width:0%;transition:width .5s}
+.badges{display:flex;gap:8px}
+.badge{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#333;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  opacity:1;
+  transition:.2s;
+  color:#2ecc71
+}
+.badge.unlocked{background:#2ecc71;color:#000;opacity:1}
+.daily-goal{
+  background:#1a1a1a;
+  border-radius:20px;
+  padding:12px 18px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  box-shadow:0 4px 12px rgba(46,204,113,.2);
+  border:1px solid #2ecc71
+}
+.goal-icon{font-size:2rem;color:#2ecc71}
+.goal-text{flex:1;color:#ecf0f1}
+.goal-progress{height:8px;background:#333;border-radius:20px;width:100%;margin-top:5px}
+.goal-fill{height:100%;background:#2ecc71;width:0%;border-radius:20px;transition:width .5s}
+.mode-selector{display:flex;gap:8px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.mode-btn{
+  padding:8px 18px;
+  border-radius:30px;
+  border:3px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.9rem;
+  transition:.3s
+}
+.mode-btn:hover{background:rgba(46,204,113,0.2)}
+.mode-btn.active-flash{background:#2ecc71;color:#000;border-color:#f1c40f}
+.mode-btn.active-special{background:#f39c12;color:#000;border-color:#f1c40f}
+.voice-controls{
+  background:#1a1a1a;
+  padding:12px 15px;
+  border-radius:40px;
+  margin-bottom:20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #2ecc71
+}
+.voice-controls select,.voice-controls input[type="range"]{
+  padding:5px 8px;
+  border-radius:20px;
+  border:2px solid #2ecc71;
+  background:#000;
+  color:#2ecc71;
+  font-size:.9rem
+}
+.ctrl-btn{
+  background:#2ecc71;
+  color:#000;
+  border:none;
+  padding:6px 14px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:.9rem;
+  transition:.2s
+}
+.ctrl-btn:disabled{background:#333;color:#666}
+.ctrl-btn.green{background:#2ecc71}
+.ctrl-btn.purple{background:#9b59b6;margin-left:auto}
+.stats-panel{
+  background:#1a1a1a;
+  border-radius:24px;
+  padding:18px;
+  margin-bottom:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);
+  border:1px solid #2ecc71;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:space-between
+}
+.stats-box{
+  flex:1;
+  min-width:75px;
+  background:#000;
+  border-radius:18px;
+  padding:12px 5px;
+  text-align:center
+}
+.stats-box h3{font-size:.7rem;color:#bdc3c7;margin-bottom:4px;text-transform:uppercase}
+.stats-box .number{font-size:1.4rem;font-weight:700;color:#2ecc71}
+.advanced-stats{
+  background:#1a1a1a;
+  border-radius:24px;
+  padding:18px;
+  margin-bottom:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);
+  border:1px solid #2ecc71;
+  display:none;
+  color:#ecf0f1
+}
+.advanced-stats.visible{display:block}
+.stats-row{display:flex;justify-content:space-between;margin:6px 0;font-size:.9rem}
+.stats-label{font-weight:600;color:#2ecc71}
+.stats-value{color:#f1c40f;font-weight:600}
+.weak-areas{margin-top:12px;padding:10px;background:#000;border-radius:16px}
+.weak-item{padding:4px;border-bottom:1px dashed #7f8c8d;font-size:.85rem}
+.theme-stats-area{margin-top:12px;padding:10px;background:#000;border-radius:16px}
+.theme-stat-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #2ecc71;font-size:.85rem}
+.theme-stat-bar{flex:1;height:8px;background:#333;border-radius:8px;overflow:hidden}
+.theme-stat-fill{height:100%;border-radius:8px;transition:width .5s}
+.chart-container{position:relative;height:200px;width:100%;margin-top:15px}
+.filter-panel{display:flex;gap:6px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.filter-btn{
+  padding:6px 14px;
+  border-radius:30px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.85rem
+}
+.filter-btn.active{background:#2ecc71;color:#000;border-color:#f1c40f}
+.deck-selector{display:flex;gap:6px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.deck-btn{
+  padding:6px 14px;
+  border-radius:30px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.85rem
+}
+.deck-btn.active{background:#2ecc71;color:#000}
+.flashcard-area{
+  background:#000;
+  border-radius:32px;
+  padding:25px 15px;
+  box-shadow:0 15px 30px rgba(46,204,113,.3);
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+  border:2px solid #2ecc71
+}
+.card{
+  text-align:center;
+  min-height:200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  user-select:none;
+  background:#000;
+  border-radius:28px;
+  padding:15px;
+  position:relative;
+  border:1px solid #2ecc71
+}
+.card-emoji{font-size:5rem;margin-bottom:8px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));color:#2ecc71}
+.card-img-ctn{width:100%;display:flex;justify-content:center;margin-bottom:12px}
+.card-img{
+  width:320px;
+  height:200px;
+  object-fit:cover;
+  border-radius:24px;
+  box-shadow:0 8px 25px rgba(0,0,0,.5);
+  transition:opacity .5s;
+  opacity:0;
+  background:linear-gradient(135deg,#2c3e50,#1a2a22)
+}
+.card-img.loaded{opacity:1}
+.furigana-container{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;line-height:1;padding:8px 10px}
+.furigana-pair{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  z-index:1;
+  transition:transform .2s;
+  padding:2px 3px;
+  margin:1px;
+  border-radius:8px
+}
+.furigana-pair:hover{transform:scale(1.12)}
+.furigana-reading{font-size:.6rem;font-weight:600;line-height:1;margin-bottom:1px;white-space:nowrap;color:#f1c40f}
+.furigana-char{font-weight:700;line-height:1.2}
+.tone-arrow{font-size:.45rem;opacity:.5;line-height:1;margin-top:-1px}
+.furigana-large .furigana-char{font-size:2rem}
+.furigana-large .furigana-reading{font-size:.65rem}
+.furigana-medium .furigana-char{font-size:1.5rem}
+.furigana-medium .furigana-reading{font-size:.55rem}
+.furigana-punct{display:inline-flex;align-items:flex-end;color:#7f8c8d;font-size:1.8rem;padding:0 1px}
+.furigana-medium .furigana-punct{font-size:1.4rem}
+.furigana-space{width:8px}
+.tone-1{color:#e74c3c !important}
+.tone-2{color:#27ae60 !important}
+.tone-3{color:#2980b9 !important}
+.tone-4{color:#e67e22 !important}
+.tone-5{color:#95a5a6 !important}
+.know-0{background:#000}.know-1{background:#000;box-shadow:0 3px 6px rgba(39,174,96,.18);border-bottom:2px solid rgba(39,174,96,.35)}.know-2{background:linear-gradient(135deg,rgba(241,196,15,.1),rgba(243,156,18,.08));box-shadow:0 5px 12px rgba(241,196,15,.3);border-bottom:3px solid #f1c40f}
+.staff-offset .furigana-pair.staff-t1{transform:translateY(-14px)}.staff-offset .furigana-pair.staff-t2{transform:translateY(-6px)}.staff-offset .furigana-pair.staff-t3{transform:translateY(6px)}.staff-offset .furigana-pair.staff-t4{transform:translateY(14px)}.staff-offset .furigana-pair.staff-t5{transform:translateY(10px)}
+.pinyin-display{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-style:italic;font-size:1rem;padding:4px 10px;color:#bdc3c7}
+.pinyin-syllable{font-weight:600;cursor:default;transition:transform .2s}.pinyin-syllable:hover{transform:scale(1.12)}
+.pinyin-punct{color:#7f8c8d}
+.tone-legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:.7rem;font-weight:600}
+.tone-legend-item{display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;background:#000;border:1px solid #2ecc71;color:#ecf0f1}
+.tone-legend-dot{width:8px;height:8px;border-radius:50%}
+.depth-legend{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0;font-size:.65rem;font-weight:600}
+.depth-legend-item{display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;border:1px solid #2ecc71;color:#ecf0f1}
+.depth-flat{background:#000}.depth-mid{background:rgba(46,204,113,.12)}.depth-high{background:rgba(241,196,15,.15);border-bottom:2px solid #f1c40f}
+.card-divider{width:50%;height:1px;background:linear-gradient(90deg,transparent,#2ecc71,transparent);margin:4px auto}
+.card-french{
+  font-size:1.3rem;
+  color:#f1c40f;
+  background:#1a3a2a;
+  padding:8px 20px;
+  border-radius:50px;
+  display:inline-block;
+  margin:5px auto 0;
+  border:1px solid #2ecc71
+}
+.card-english{font-size:1rem;color:#bdc3c7;margin-top:4px;font-style:italic}
+.card-badges{text-align:center;margin-top:4px}
+.card-theme-badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:20px;color:#000;font-weight:600;margin:2px;background:#2ecc71}
+.card-level-badge{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:20px;background:#34495e;color:#ecf0f1;font-weight:700;margin:2px}
+.review-counter{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:#2ecc71;
+  color:#000;
+  font-size:.8rem;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:20px
+}
+.audio-row{display:flex;justify-content:center;gap:8px;margin:15px 0;align-items:center;flex-wrap:wrap}
+.abtn,.rbtn,.prbtn,.nbtn,.ibtn,.tbtn{
+  background:#2ecc71;
+  color:#000;
+  border:none;
+  border-radius:50px;
+  padding:10px 18px;
+  font-size:.95rem;
+  cursor:pointer;
+  transition:.2s;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  box-shadow:0 4px 10px rgba(0,0,0,.5)
+}
+.rbtn{background:#e67e22}.rbtn.recording{background:#c0392b;animation:pu 1s infinite}
+.prbtn{background:#9b59b6}.nbtn{background:#2c3e50;color:#2ecc71}.ibtn{background:#7f8c8d}.tbtn{background:#8e44ad}
+@keyframes pu{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+.pron-feedback{
+  margin:15px 0;
+  text-align:center;
+  background:#000;
+  padding:15px;
+  border-radius:24px;
+  border:1px solid #2ecc71
+}
+.score-badge{font-size:1.2rem;font-weight:700;padding:5px 15px;border-radius:40px;display:inline-block;margin-bottom:10px;color:#000}
+.char-feedback{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 8px;font-size:1.6rem;line-height:2}
+.char-good{color:#27ae60}.char-bad{color:#e74c3c}.char-neutral{color:#ecf0f1}
+.recognized-text{font-size:1.1rem;color:#bdc3c7;margin-top:10px;padding:8px;background:#1a1a1a;border-radius:40px}
+.translation-feedback{
+  font-size:1.1rem;
+  color:#f1c40f;
+  margin-top:8px;
+  padding:8px 16px;
+  background:#000;
+  border-radius:40px;
+  font-weight:600;
+  border:1px solid #2ecc71
+}
+.button-group{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.btn{
+  padding:11px 14px;
+  border:none;
+  border-radius:50px;
+  font-size:.95rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .15s;
+  box-shadow:0 4px 8px rgba(0,0,0,.5);
+  flex:1 1 auto;
+  min-width:70px;
+  color:#000
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-learning{background:#f39c12}
+.btn-mastered{background:#2ecc71}
+.btn-acquired{background:#9b59b6}
+.btn-forgot{background:#e74c3c}
+.btn-shuffle{background:#3498db}
+.btn-random{background:#e91e63}
+.progress-info{text-align:center;margin-top:12px;font-size:.95rem;color:#bdc3c7}
+.reset-btn{
+  background:#333;
+  color:#2ecc71;
+  border:1px solid #2ecc71;
+  padding:8px 18px;
+  border-radius:50px;
+  cursor:pointer;
+  margin-top:15px;
+  font-size:.9rem
+}
+.card-list{
+  margin-top:20px;
+  max-height:250px;
+  overflow-y:auto;
+  border:2px solid #2ecc71;
+  border-radius:24px;
+  padding:10px;
+  background:#000
+}
+.card-list-item{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 12px;
+  border-bottom:1px solid #2ecc71;
+  font-size:.9rem;
+  cursor:pointer;
+  transition:background .2s;
+  color:#ecf0f1
+}
+.card-list-item:hover{background:#1a3a2a}
+.import-panel,.add-forms,.manage-panel{
+  background:#1a1a1a;
+  border-radius:24px;
+  padding:18px;
+  margin-top:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);
+  border:2px solid #2ecc71;
+  display:none
+}
+.import-panel.visible,.add-forms.visible,.manage-panel.visible{display:block}
+.import-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.import-tab{
+  padding:6px 14px;
+  border-radius:20px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.85rem
+}
+.import-tab.active{background:#2ecc71;color:#000;border-color:#f1c40f}
+.import-tab-content{display:none}.import-tab-content.visible{display:block}
+.import-zone{
+  border:3px dashed #2ecc71;
+  border-radius:20px;
+  padding:30px 20px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+  margin:10px 0;
+  position:relative
+}
+.import-zone:hover{border-color:#f1c40f;background:rgba(46,204,113,.1)}
+.import-zone input[type="file"]{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.import-zone-icon{font-size:3rem;margin-bottom:8px;color:#2ecc71}
+.import-zone-text{color:#bdc3c7;font-weight:600}
+.import-preview{
+  margin-top:12px;
+  padding:12px;
+  background:#000;
+  border-radius:16px;
+  max-height:250px;
+  overflow-y:auto;
+  display:none
+}
+.import-preview.visible{display:block}
+.import-actions{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.import-btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  font-size:.95rem;
+  font-weight:600;
+  cursor:pointer
+}
+.import-btn-primary{background:#2ecc71;color:#000}
+.import-btn-cancel{background:#7f8c8d;color:#ecf0f1}
+.import-status{text-align:center;padding:10px;font-size:.9rem;border-radius:16px;margin-top:10px}
+.import-status.success{background:#27ae60;color:#000}
+.import-status.error{background:#c0392b;color:#fff}
+.import-status.loading{background:#2980b9;color:#fff}
+.field-mapper{margin:12px 0;padding:12px;background:#000;border-radius:16px}
+.field-mapper label{display:block;margin:6px 0 3px;font-weight:600;font-size:.85rem;color:#ecf0f1}
+.field-mapper select{
+  width:100%;
+  padding:6px 10px;
+  border-radius:12px;
+  border:2px solid #2ecc71;
+  background:#000;
+  color:#2ecc71;
+  font-size:.9rem
+}
+.export-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.export-btn{
+  padding:8px 16px;
+  border:none;
+  border-radius:30px;
+  font-size:.85rem;
+  font-weight:600;
+  cursor:pointer;
+  color:#000;
+  transition:.2s
+}
+#expAnki{background:#235aff}
+#expCsv{background:#2ecc71}
+#expJson{background:#e67e22}
+#expFull{background:#9b59b6}
+.add-forms label{display:block;margin:8px 0 4px;font-weight:700;font-size:.9rem;color:#ecf0f1}
+.add-forms input[type="text"],.add-forms textarea,.add-forms select{
+  width:100%;
+  padding:8px 12px;
+  border-radius:16px;
+  border:2px solid #2ecc71;
+  background:#000;
+  color:#2ecc71;
+  font-size:.95rem;
+  font-family:inherit
+}
+.add-forms textarea{min-height:80px;resize:vertical}
+.add-forms button{background:#3498db;color:#000;border:none;border-radius:30px;padding:8px 20px;cursor:pointer;margin-top:8px;font-size:.9rem}
+.tab-buttons{display:flex;gap:6px;margin-bottom:12px}
+.tab-btn{
+  padding:6px 14px;
+  border-radius:20px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.85rem
+}
+.tab-btn.active{background:#2ecc71;color:#000;border-color:#f1c40f}
+.tab-content{display:none}.tab-content.visible{display:block}
+.manage-table{width:100%;border-collapse:collapse;font-size:.75rem}
+.manage-table th{background:#2ecc71;color:#000;padding:5px;text-align:left}
+.manage-table td{padding:4px;border-bottom:1px solid #2ecc71;color:#ecf0f1}
+.manage-table .action-btn{color:#fff;border:none;border-radius:20px;padding:3px 7px;cursor:pointer;margin-right:2px;font-size:.7rem}
+.manage-table .edit-btn{background:#3498db}.manage-table .delete-btn{background:#e74c3c}
+.manage-table-container{max-height:300px;overflow-y:auto}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center}
+.modal.visible{display:flex}
+.modal-content{
+  background:#000;
+  border-radius:32px;
+  padding:25px;
+  max-width:500px;
+  width:90%;
+  max-height:80vh;
+  overflow-y:auto;
+  border:3px solid #2ecc71;
+  box-shadow:0 0 30px #2ecc71;
+  color:#ecf0f1
+}
+.modal-content h3{margin-bottom:15px;color:#f1c40f}
+.modal-content label{display:block;margin:10px 0 5px;font-weight:700}
+.modal-content input[type="text"],.modal-content select{
+  width:100%;
+  padding:8px;
+  border-radius:20px;
+  border:2px solid #2ecc71;
+  background:#1a1a1a;
+  color:#2ecc71;
+  font-size:.95rem
+}
+.modal-content button{background:#3498db;color:#000;border:none;border-radius:30px;padding:8px 20px;cursor:pointer;margin-top:10px;margin-right:10px}
+.modal-content .cancel-btn{background:#7f8c8d;color:#ecf0f1}
+.lang-selector{display:flex;gap:6px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.lang-btn{
+  padding:6px 14px;
+  border-radius:30px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.85rem
+}
+.lang-btn.active{background:#2ecc71;color:#000;border-color:#f1c40f}
+.emoji-picker-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.8);
+  z-index:2000;
+  display:none;
+  justify-content:center;
+  align-items:center
+}
+.emoji-picker-overlay.visible{display:flex}
+.emoji-picker{
+  background:#000;
+  border-radius:28px;
+  padding:20px;
+  max-width:420px;
+  width:95%;
+  max-height:70vh;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 15px 40px rgba(0,0,0,.5);
+  border:2px solid #2ecc71
+}
+.emoji-picker-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.emoji-picker-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#2ecc71}
+.emoji-search{
+  width:100%;
+  padding:8px 14px;
+  border-radius:20px;
+  border:2px solid #2ecc71;
+  background:#1a1a1a;
+  color:#2ecc71;
+  font-size:.95rem;
+  margin-bottom:10px
+}
+.emoji-categories{display:flex;gap:4px;margin-bottom:10px;overflow-x:auto;padding-bottom:5px}
+.emoji-cat-btn{
+  padding:5px 10px;
+  border-radius:16px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-size:1.1rem;
+  transition:.2s;
+  flex-shrink:0
+}
+.emoji-cat-btn.active{background:#2ecc71;color:#000;border-color:#f1c40f}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;overflow-y:auto;flex:1;padding:5px}
+.emoji-item{
+  width:100%;
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  cursor:pointer;
+  border-radius:12px;
+  transition:.15s;
+  border:2px solid transparent;
+  color:#2ecc71
+}
+.emoji-item:hover{background:#1a3a2a;border-color:#f1c40f;transform:scale(1.15)}
+.emoji-or-image{display:flex;gap:8px;align-items:center;margin:8px 0}
+.emoji-preview{
+  width:45px;
+  height:45px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+  background:#1a1a1a;
+  border:2px solid #2ecc71;
+  cursor:pointer;
+  overflow:hidden;
+  flex-shrink:0
+}
+.emoji-pick-btn{background:#3498db;color:#000;border:none;border-radius:20px;padding:5px 12px;cursor:pointer;font-size:.8rem;font-weight:600}
+.image-upload-btn{
+  background:#9b59b6;
+  color:#000;
+  border:none;
+  border-radius:20px;
+  padding:5px 12px;
+  cursor:pointer;
+  font-size:.8rem;
+  font-weight:600;
+  position:relative;
+  overflow:hidden
+}
+.image-upload-btn input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.emoji-remove-btn{background:#e74c3c;color:#000;border:none;border-radius:20px;padding:5px 10px;cursor:pointer;font-size:.75rem}
+.tile-wall-panel{
+  background:#000;
+  border-radius:24px;
+  padding:18px;
+  margin-top:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);
+  border:2px solid #2ecc71;
+  display:none
+}
+.tile-wall-panel.visible{display:block}
+.tile-wall-panel h4{text-align:center;margin-bottom:12px;color:#f1c40f}
+.tw-search{
+  width:100%;
+  max-width:300px;
+  margin:0 auto 12px;
+  display:block;
+  padding:6px 14px;
+  border-radius:20px;
+  border:2px solid #2ecc71;
+  background:#000;
+  color:#2ecc71;
+  font-size:.9rem
+}
+.tw-view-toggle,.tw-filters{display:flex;gap:6px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.tw-view-btn,.tw-filter{
+  padding:4px 10px;
+  border-radius:16px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-size:.8rem;
+  font-weight:700;
+  transition:.2s
+}
+.tw-view-btn.active{background:#e67e22;color:#000;border-color:#f1c40f}
+.tw-filter.active{background:#3498db;color:#000;border-color:#f1c40f}
+.theme-selector{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.theme-btn{
+  padding:4px 10px;
+  border-radius:16px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-size:.75rem;
+  font-weight:600;
+  transition:.2s
+}
+.tile-wall{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(52px,1fr));
+  gap:5px;
+  padding:8px;
+  max-height:500px;
+  overflow-y:auto
+}
+.tile{
+  border-radius:10px;
+  padding:3px 2px 5px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .25s ease;
+  position:relative;
+  min-height:62px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  border:1px solid #2ecc71;
+  color:#2ecc71
+}
+.tile:hover{z-index:5;transform:scale(1.15)!important;box-shadow:0 4px 12px rgba(46,204,113,.5)!important}
+.tile .tile-tooltip{
+  display:none;
+  position:absolute;
+  bottom:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  color:#ecf0f1;
+  padding:5px 10px;
+  border-radius:12px;
+  font-size:.75rem;
+  white-space:nowrap;
+  z-index:10;
+  border:1px solid #f1c40f
+}
+.tile:hover .tile-tooltip{display:block}
+.tile-char{font-weight:700;line-height:1.15}
+.tile-char-other{font-size:.7rem;word-break:break-all}
+.tile.k0{background:#000}
+.tile.k1{background:#000;border-bottom:3px solid #2ecc71}
+.tile.k2{background:#000;border-bottom:4px solid #f1c40f}
+.tile-wall-stats{
+  text-align:center;
+  font-size:.85rem;
+  margin-top:10px;
+  color:#2ecc71;
+  padding:8px;
+  background:#000;
+  border-radius:16px
+}
+.tile-wall-stats span{font-weight:700;color:#f1c40f;margin:0 3px}
+.theme-wall-section{margin:12px 0;padding:10px;background:#000;border-radius:16px}
+.theme-wall-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700;font-size:.9rem;color:#ecf0f1}
+.theme-wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px}
+.theme-stats-bar{height:6px;border-radius:6px;background:#000;margin-top:4px;overflow:hidden}
+.theme-stats-fill{height:100%;border-radius:6px;transition:width .5s}
+.jp-furigana-container{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;padding:8px 10px}
+.jp-pair{display:inline-flex;flex-direction:column;align-items:center;padding:2px;transition:transform .2s}
+.jp-pair:hover{transform:scale(1.1)}
+.jp-reading{font-size:.55rem;color:#f1c40f;font-weight:600;line-height:1;margin-bottom:1px;white-space:nowrap}
+.jp-char{font-size:2rem;font-weight:700;color:#2ecc71;line-height:1.2}
+.jp-kana{display:inline-flex;align-items:flex-end;font-size:2rem;color:#2ecc71;padding:0 1px;font-weight:700}
+.jp-punct{display:inline-flex;align-items:flex-end;font-size:2rem;color:#7f8c8d;padding:0 1px}
+.jp-space{width:8px}
+.hero-container{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+  max-width:240px
+}
+.hero-bubble{
+  background:#000;
+  border-radius:20px;
+  padding:12px 16px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#f1c40f;
+  box-shadow:0 6px 25px rgba(46,204,113,.5);
+  margin-bottom:8px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(10px) scale(.9);
+  transition:opacity .4s,transform .4s;
+  border:2px solid #2ecc71;
+  border-top-color:#f1c40f
+}
+.hero-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+.hero-character{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:#000;
+  border:3px solid #f1c40f;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3rem;
+  box-shadow:0 6px 20px rgba(46,204,113,.6),0 0 0 3px #1a2a22;
+  cursor:pointer;
+  pointer-events:auto;
+  animation:hf 3s ease-in-out infinite;
+  position:relative;
+  color:#f1c40f
+}
+@keyframes hf{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero-character.celebrate{animation:hce 1s}@keyframes hce{0%{transform:scale(1)}25%{transform:translateY(-20px) scale(1.2)}100%{transform:scale(1)}}
+.hero-character.encourage{animation:hen .8s}@keyframes hen{0%{transform:scale(1)}30%{transform:scale(1.15)}100%{transform:scale(1)}}
+.hero-character.super{animation:hsu 1.5s}@keyframes hsu{0%{transform:scale(1)}40%{transform:scale(1.4) translateY(-30px)}100%{transform:scale(1)}}
+.hero-character.sad{animation:hsd 1s}@keyframes hsd{0%{transform:translateY(0)}50%{transform:translateY(5px) rotate(-5deg)}100%{transform:translateY(0)}}
+.hero-outfit{position:absolute;bottom:-2px;right:-2px;font-size:1.2rem}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti{position:absolute;animation:cfall linear forwards;color:#f1c40f}
+@keyframes cfall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.xp-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:2.5rem;
+  font-weight:900;
+  color:#f1c40f;
+  text-shadow:0 3px 10px rgba(0,0,0,.5);
+  pointer-events:none;
+  z-index:9998;
+  animation:xpop 1.5s ease-out forwards
+}
+@keyframes xpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-60%) scale(1.4);opacity:1}100%{transform:translate(-50%,-150%) scale(1);opacity:0}}
+.card-enter{animation:cein .4s ease-out}@keyframes cein{0%{transform:translateX(60px);opacity:0}100%{transform:translateX(0);opacity:1}}
+.streak-flame{display:inline-block;animation:sfl .5s ease-in-out infinite alternate}
+@keyframes sfl{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(1.15) rotate(3deg)}}
+#specialView{display:none}
+#specialView.visible{display:block}
+
+/* Nouveaux styles pour l'affichage en bulles de BD */
+.sp-panel{
+  background:#000;
+  border:3px solid #2ecc71;
+  border-radius:24px;
+  padding:25px;
+  box-shadow:0 0 30px rgba(46,204,113,.2);
+  position:relative;
+  overflow:hidden;
+  font-family:'Share Tech Mono',monospace;
+  color:#2ecc71
+}
+.sp-panel::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:repeating-linear-gradient(0deg,rgba(46,204,113,.1),rgba(46,204,113,.1) 1px,transparent 1px,transparent 3px);
+  pointer-events:none;
+  z-index:0;
+  animation:scanl 8s linear infinite
+}
+@keyframes scanl{0%{background-position:0 0}100%{background-position:0 40px}}
+.sp-panel>*{position:relative;z-index:1}
+.sp-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid rgba(46,204,113,.4);
+  padding-bottom:15px;
+  margin-bottom:15px;
+  flex-wrap:wrap;
+  gap:10px
+}
+.sp-header h2{font-size:1.3rem;text-shadow:0 0 8px rgba(46,204,113,.5);color:#f1c40f}
+.sp-header h2 span{color:#2ecc71}
+.sp-back-btn{
+  background:rgba(46,204,113,.2);
+  color:#2ecc71;
+  border:2px solid #2ecc71;
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:700;
+  transition:.2s;
+  font-size:.85rem
+}
+.sp-back-btn:hover{background:#2ecc71;color:#000}
+.sp-filters{display:flex;gap:6px;justify-content:center;margin-bottom:15px;flex-wrap:wrap}
+.sp-filter-btn{
+  padding:5px 12px;
+  border-radius:16px;
+  border:2px solid rgba(46,204,113,.3);
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.8rem;
+  font-weight:700;
+  transition:.2s
+}
+.sp-filter-btn:hover,.sp-filter-btn.active{background:rgba(46,204,113,.2);border-color:#2ecc71}
+.sp-role-selector{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.sp-role-btn{
+  padding:5px 12px;
+  border-radius:16px;
+  border:2px solid rgba(241,196,15,.3);
+  background:transparent;
+  color:#f1c40f;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.8rem;
+  font-weight:700;
+  transition:.2s
+}
+.sp-role-btn:hover,.sp-role-btn.active{background:rgba(241,196,15,.2);border-color:#f1c40f}
+.sp-lang-selector{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.sp-lang-btn{
+  padding:5px 12px;
+  border-radius:16px;
+  border:2px solid rgba(52,152,219,.3);
+  background:transparent;
+  color:#b3e5fc;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.8rem;
+  font-weight:700;
+  transition:.2s
+}
+.sp-lang-btn:hover,.sp-lang-btn.active{background:rgba(52,152,219,.2);border-color:#3498db}
+.sp-content{display:flex;gap:20px}
+.sp-scenario{flex:2;min-width:0}
+.sp-image{font-size:4rem;text-align:center;margin-bottom:10px;filter:drop-shadow(0 0 15px rgba(46,204,113,.4));animation:spglow 2s ease-in-out infinite alternate}
+@keyframes spglow{0%{filter:drop-shadow(0 0 10px rgba(46,204,113,.3))}100%{filter:drop-shadow(0 0 25px rgba(46,204,113,.6))}}
+.sp-title{color:#f1c40f;font-size:1.2rem;margin-bottom:8px}
+
+/* Style bande dessinée pour les dialogues */
+.comic-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.comic-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 80%;
+}
+.comic-msg.you {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.comic-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #000;
+  border: 2px solid #f1c40f;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+}
+.comic-bubble {
+  position: relative;
+  background: #1a3a2a;
+  border: 2px solid #2ecc71;
+  border-radius: 20px 20px 20px 5px;
+  padding: 12px 16px;
+  color: #ecf0f1;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  box-shadow: 4px 4px 0 rgba(46,204,113,0.3);
+  max-width: 400px;
+}
+.comic-msg.you .comic-bubble {
+  background: #2c3e50;
+  border-color: #f1c40f;
+  border-radius: 20px 20px 5px 20px;
+}
+.comic-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 20px;
+  border-width: 10px 10px 0 0;
+  border-style: solid;
+  border-color: #2ecc71 transparent transparent transparent;
+  filter: drop-shadow(2px 2px 0 rgba(46,204,113,0.3));
+}
+.comic-msg.you .comic-bubble::before {
+  left: auto;
+  right: 20px;
+  border-width: 10px 0 0 10px;
+  border-color: #f1c40f transparent transparent transparent;
+}
+.comic-name {
+  font-weight: 700;
+  color: #f1c40f;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+.comic-text {
+  line-height: 1.4;
+}
+.comic-text .pinyin-staff {
+  margin-bottom: 4px;
+}
+.comic-english {
+  font-size: 0.8rem;
+  color: #bdc3c7;
+  font-style: italic;
+  margin-top: 4px;
+  border-top: 1px dashed #2ecc71;
+  padding-top: 2px;
+}
+.comic-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+.comic-choice-btn {
+  background: rgba(46,204,113,0.1);
+  border: 2px solid #2ecc71;
+  border-radius: 16px;
+  padding: 12px 16px;
+  color: #b3e5fc;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 2px 2px 0 rgba(46,204,113,0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.comic-choice-btn:hover {
+  background: rgba(46,204,113,0.3);
+  border-color: #f1c40f;
+  transform: translateX(5px);
+}
+.comic-choice-btn strong {
+  color: #f1c40f;
+  font-family: 'Share Tech Mono', monospace;
+}
+.comic-choice-icon {
+  font-size: 1.2rem;
+}
+.comic-choice-english {
+  font-size: 0.75rem;
+  color: #7f8c8d;
+  margin-left: 8px;
+  font-style: italic;
+}
+
+/* Écran de résultats façon EU4 */
+.result-panel {
+  background: rgba(0,0,0,0.9);
+  border: 2px solid #f1c40f;
+  border-radius: 24px;
+  padding: 20px;
+  margin-top: 20px;
+  animation: fadeIn 0.5s;
+}
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #2ecc71;
+  padding-bottom: 10px;
+}
+.result-icon {
+  font-size: 3rem;
+}
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1c40f;
+}
+.result-feedback {
+  background: #1a3a2a;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 15px;
+  color: #ecf0f1;
+  font-family: 'Segoe UI', sans-serif;
+  border: 1px solid #2ecc71;
+}
+.result-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 15px 0;
+}
+.impact-card {
+  background: #000;
+  border: 1px solid #2ecc71;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+.impact-name {
+  font-size: 0.8rem;
+  color: #b3e5fc;
+  margin-bottom: 4px;
+}
+.impact-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.impact-value.pos { color: #2ecc71; }
+.impact-value.neg { color: #e74c3c; }
+.impact-value.neu { color: #f1c40f; }
+.result-xp {
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 15px 0 10px;
+  padding: 8px;
+  background: #1a3a2a;
+  border-radius: 30px;
+}
+.result-next-btn {
+  background: #2ecc71;
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.2s;
+}
+.result-next-btn:hover {
+  background: #f1c40f;
+}
+
+.sp-stats{
+  flex:1;
+  min-width:200px;
+  padding:15px;
+  background:rgba(0,0,0,.5);
+  border:2px solid rgba(46,204,113,.2);
+  border-radius:16px;
+  max-height:700px;
+  overflow-y:auto
+}
+.sp-stats h3{text-align:center;margin-bottom:12px;color:#f1c40f;font-size:1.1rem}
+.sp-stat{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:.85rem}
+.sp-stat .sp-name{min-width:80px;font-weight:600;color:#ecf0f1}
+.sp-stat-bar{flex:1;height:8px;background:#333;border-radius:10px;overflow:hidden}
+.sp-stat-fill{height:100%;background:#2ecc71;border-radius:10px;transition:width .3s}
+.sp-stat .sp-val{min-width:20px;text-align:right;font-weight:700;color:#f1c40f;font-size:.9rem}
+.sp-role-badge{
+  display:inline-block;
+  background:#f1c40f;
+  color:#000;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.8rem;
+  font-weight:700;
+  margin-top:8px
+}
+.sp-scenario-count{
+  text-align:center;
+  margin-top:10px;
+  font-size:.75rem;
+  color:#2ecc71;
+  padding:6px;
+  background:rgba(0,0,0,.2);
+  border-radius:10px
+}
+.sp-kpi{margin-top:12px;padding:10px;background:rgba(0,0,0,.2);border-radius:12px}
+.sp-kpi h4{text-align:center;margin-bottom:8px;font-size:.85rem;color:#f1c40f}
+.sp-kpi-row{display:flex;justify-content:space-between;padding:4px 0;font-size:.8rem;border-bottom:1px solid rgba(46,204,113,.1)}
+.sp-kpi-row span:first-child{color:#b3e5fc}.sp-kpi-row span:last-child{font-weight:700}
+.sp-history{margin-top:12px;padding:10px;background:rgba(0,0,0,.2);border-radius:12px;max-height:150px;overflow-y:auto}
+.sp-history h4{text-align:center;margin-bottom:8px;font-size:.85rem;color:#f1c40f}
+.sp-history-item{display:flex;justify-content:space-between;padding:3px 0;font-size:.75rem;border-bottom:1px solid rgba(46,204,113,.1);color:#b3e5fc}
+.sp-history-item .hi-result{font-weight:700}
+.sp-history-item .hi-ok{color:#2ecc71}.sp-history-item .hi-fail{color:#e74c3c}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.sp-content{flex-direction:column}}
+.toast-container{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:10000;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  pointer-events:none
+}
+.toast{
+  background:#000;
+  color:#ecf0f1;
+  padding:12px 20px;
+  border-radius:30px;
+  box-shadow:0 5px 15px rgba(0,0,0,.5);
+  font-size:.9rem;
+  font-weight:600;
+  transform:translateX(400px);
+  opacity:0;
+  transition:all 0.4s ease;
+  max-width:300px;
+  pointer-events:auto;
+  border:2px solid #2ecc71
+}
+.toast.show{transform:translateX(0);opacity:1}
+.toast.success{background:#27ae60;color:#000;border-color:#f1c40f}
+.toast.error{background:#c0392b;color:#000}
+.toast.info{background:#2980b9;color:#000}
+.file-buttons-extra{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.file-btn-extra{
+  padding:8px 16px;
+  border-radius:30px;
+  border:2px solid #2ecc71;
+  background:transparent;
+  color:#2ecc71;
+  cursor:pointer;
+  font-weight:600;
+  font-size:.9rem
+}
+.file-btn-extra:hover{background:#2ecc71;color:#000;border-color:#f1c40f}
+
+/* Bandeau société – version compacte Fallout */
+.company-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.7);
+  border-radius: 16px;
+  padding: 8px 16px;
+  margin-bottom: 15px;
+  border: 2px solid #2ecc71;
+  box-shadow: 0 0 15px rgba(46,204,113,0.5);
+}
+.company-logo {
+  display: flex;
+  flex-direction: column;
+}
+.logo-glow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2ecc71;
+  text-shadow: 0 0 5px #2ecc71, 0 0 10px #2ecc71, 0 0 20px #0f0;
+  letter-spacing: 2px;
+}
+.chinese {
+  font-size: 0.8rem;
+  color: #f1c40f;
+  text-shadow: 0 0 3px #f1c40f;
+}
+.version-badge {
+  background: #f1c40f;
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Footer avec coordonnées */
+.main-footer {
+  margin-top: 30px;
+  padding: 15px;
+  border-top: 2px solid #2ecc71;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #bdc3c7;
+}
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+.footer-contact a {
+  color: #f1c40f;
+  text-decoration: none;
+}
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+.footer-copy {
+  color: #2ecc71;
+}
+</style>
+</head>
+<body>
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+<div class="container">
+<!-- Bandeau société – version compacte -->
+<div class="company-header">
+  <div class="company-logo">
+    <span class="logo-glow">Saju Srl</span>
+    <span class="chinese">茶寿有限公司</span>
+  </div>
+  <div class="version-badge">v12.1b1</div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div class="login-page" id="loginPage">
+  <div class="login-logo">☢️</div>
+  <div class="login-title">Pip-Boy Training Hub</div>
+  <div class="login-subtitle">Fallout Edition – Multilingual Flashcards & S.P.E.C.I.A.L.</div>
+  <div class="users-grid" id="usersGrid"></div>
+  <div class="new-user-form" id="newUserForm">
+    <h3>✨ Nouveau Profil</h3>
+    <label>Prénom :</label><input type="text" id="newUserName" placeholder="Votre prénom" maxlength="20">
+    <label>Poste :</label>
+    <select id="newUserRole">
+      <option value="Acheteur">🛒 Acheteur</option>
+      <option value="Commercial">💼 Commercial</option>
+      <option value="Qualité">🔍 Qualité</option>
+      <option value="Ingénieur">⚙️ Ingénieur</option>
+      <option value="Legal">⚖️ Legal</option>
+      <option value="Manager">📊 Manager</option>
+      <option value="HR">👥 HR</option>
+      <option value="Professeur">🧑‍🏫 Professeur</option>
+    </select>
+    <label>Avatar :</label><div class="avatar-picker" id="avatarPicker"></div>
+    <label>Couleur :</label><div class="color-picker" id="colorPicker"></div>
+    <div class="sp-alloc" id="spAlloc">
+      <h4>☢️ Répartissez vos points S.P.E.C.I.A.L.</h4>
+      <div class="sp-alloc-pts">Points restants : <span id="spAllocPts">5</span></div>
+      <div id="spAllocRows"></div>
+    </div>
+    <div class="form-buttons">
+      <button class="form-btn form-btn-primary" id="createUserBtn">✅ Créer</button>
+      <button class="form-btn form-btn-cancel" id="cancelUserBtn">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP PAGE ===== -->
+<div class="app-page" id="appPage">
+  <div class="header-gamified">
+    <div class="user-info">
+      <div class="avatar" id="userAvatar">H</div>
+      <div>
+        <div style="font-weight:700;font-size:1.1rem" id="userName">User</div>
+        <div class="level-badge" id="levelDisplay">Niv. 1</div>
+      </div>
+    </div>
+    <div class="xp-bar">
+      <div class="xp-label"><span>XP</span><span id="xpDisplay">0/100</span></div>
+      <div class="xp-progress"><div class="xp-fill" id="xpFill"></div></div>
+    </div>
+    <div class="badges">
+      <div class="badge" id="badge1">🏅</div>
+      <div class="badge" id="badge2">🥈</div>
+      <div class="badge" id="badge3">🥇</div>
+    </div>
+    <button class="logout-btn" id="logoutBtn">🚪</button>
+  </div>
+
+  <div class="daily-goal">
+    <div class="goal-icon"><span class="streak-flame">🎯</span></div>
+    <div class="goal-text">
+      <div style="display:flex;justify-content:space-between"><span>Objectif</span><span id="goalCount">0/20</span></div>
+      <div class="goal-progress"><div class="goal-fill" id="goalFill"></div></div>
+    </div>
+  </div>
+
+  <div class="mode-selector">
+    <button class="mode-btn active-flash" id="modeFlashBtn">🗂️ Flashcards</button>
+    <button class="mode-btn" id="modeSpecialBtn">☢️ S.P.E.C.I.A.L.</button>
+  </div>
+
+  <!-- Boutons de chargement externe -->
+  <div class="file-buttons-extra">
+    <label class="file-btn-extra" for="loadFlashcards">📂 Charger flashcards (JSON)</label>
+    <input type="file" id="loadFlashcards" accept=".json" style="display:none">
+    <label class="file-btn-extra" for="loadScenarios">📂 Charger scénarios (JSON)</label>
+    <input type="file" id="loadScenarios" accept=".json" style="display:none">
+    <button class="file-btn-extra" id="exportFlashcards">📥 Exporter flashcards</button>
+    <button class="file-btn-extra" id="exportScenarios">📥 Exporter scénarios</button>
+    <button class="file-btn-extra" id="loadDefaultFlashcards">📋 Charger ex flashcards</button>
+    <button class="file-btn-extra" id="loadDefaultScenarios">📋 Charger ex scénarios</button>
+  </div>
+
+  <!-- ===== FLASHCARD VIEW ===== -->
+  <div id="flashcardView">
+    <div class="lang-selector">
+      <button class="lang-btn active" data-lang="cn">🇨🇳 Chinois</button>
+      <button class="lang-btn" data-lang="jp">🇯🇵 Japonais</button>
+      <button class="lang-btn" data-lang="nl">🇳🇱 Néerlandais</button>
+      <button class="lang-btn" data-lang="fr">🇫🇷 Français</button>
+      <button class="lang-btn" data-lang="en">🇬🇧 Anglais</button>
+    </div>
+
+    <div class="voice-controls">
+      <div style="display:flex;align-items:center;gap:5px"><label>Voix:</label><select id="voiceSelect"></select></div>
+      <div style="display:flex;align-items:center;gap:5px"><label>Vit:</label><input type="range" id="rateSlider" min="0.5" max="2" step="0.1" value="0.9" style="width:70px"><span id="rateValue">0.9</span></div>
+      <button class="ctrl-btn green" id="testVoiceBtn">🔊</button>
+      <button class="ctrl-btn" id="repeatBtn" disabled>🔁</button>
+      <button class="ctrl-btn purple" id="toggleStatsBtn">📊</button>
+    </div>
+
+    <div class="stats-panel">
+      <div class="stats-box"><h3>📘</h3><div class="number" id="sLearning">0</div></div>
+      <div class="stats-box"><h3>✅</h3><div class="number" id="sMastered">0</div></div>
+      <div class="stats-box"><h3>🎓</h3><div class="number" id="sAcquired">0</div></div>
+      <div class="stats-box"><h3>🔄</h3><div class="number" id="sForgotten">0</div></div>
+    </div>
+
+    <div class="advanced-stats" id="advancedStats">
+      <h3>📈 Statistiques</h3>
+      <div class="stats-row"><span class="stats-label">Total :</span><span class="stats-value" id="stTotal">0</span></div>
+      <div class="stats-row"><span class="stats-label">Rétention :</span><span class="stats-value" id="stRet">0%</span></div>
+      <div class="stats-row"><span class="stats-label">Aujourd'hui :</span><span class="stats-value" id="stToday">0</span></div>
+      <div class="stats-row"><span class="stats-label">Pron. :</span><span class="stats-value" id="stPron">0%</span></div>
+      <div class="stats-row"><span class="stats-label">Mots maîtrisés :</span><span class="stats-value" id="stWords">0</span></div>
+      <div class="weak-areas"><strong>🔍 Faibles :</strong><div id="weakList"></div></div>
+      <div class="theme-stats-area"><strong>🏷️ Par thème :</strong><div id="themeStatsList"></div></div>
+      <div class="chart-container"><canvas id="distChart"></canvas></div>
+    </div>
+
+    <div class="filter-panel">
+      <button class="filter-btn active" data-filter="all">📋</button>
+      <button class="filter-btn" data-filter="learning">📘</button>
+      <button class="filter-btn" data-filter="mastered">✅</button>
+      <button class="filter-btn" data-filter="acquired">🎓</button>
+      <button class="filter-btn" data-filter="forgotten">🔄</button>
+      <button class="filter-btn" data-filter="ignored">⏭️</button>
+    </div>
+
+    <div class="deck-selector" id="deckSelector"></div>
+
+    <div class="tone-legend" id="toneLegend">
+      <div class="tone-legend-item"><div class="tone-legend-dot" style="background:#e74c3c"></div>T1</div>
+      <div class="tone-legend-item"><div class="tone-legend-dot" style="background:#27ae60"></div>T2</div>
+      <div class="tone-legend-item"><div class="tone-legend-dot" style="background:#2980b9"></div>T3</div>
+      <div class="tone-legend-item"><div class="tone-legend-dot" style="background:#e67e22"></div>T4</div>
+      <div class="tone-legend-item"><div class="tone-legend-dot" style="background:#95a5a6"></div>·</div>
+    </div>
+
+    <div class="depth-legend" id="depthLegend">
+      <div class="depth-legend-item depth-flat">📘</div>
+      <div class="depth-legend-item depth-mid">✅</div>
+      <div class="depth-legend-item depth-high">🎓</div>
+    </div>
+
+    <div class="flashcard-area">
+      <div class="card" id="flashcard">
+        <div class="card-emoji" id="cardEmoji"></div>
+        <div class="card-img-ctn" id="cardImgCtn" style="display:none"><img class="card-img" id="cardImg" alt=""></div>
+        <div id="cardSimp"></div>
+        <div class="card-divider" id="cardDiv"></div>
+        <div id="cardTrad"></div>
+        <div id="cardPron"></div>
+        <div class="card-french hidden" id="cardFr"></div>
+        <div class="card-english" id="cardEn"></div>
+        <div class="card-badges" id="cardBadges"></div>
+        <div class="review-counter" id="revCount">0</div>
+      </div>
+      <div class="audio-row">
+        <button class="nbtn" id="prevBtn">◀</button>
+        <button class="abtn" id="playBtn">🔊</button>
+        <button class="rbtn" id="recBtn">🎤</button>
+        <button class="prbtn" id="playRecBtn" disabled>▶</button>
+        <button class="nbtn" id="nextBtn">▶</button>
+        <button class="ibtn" id="ignoreBtn">⏭️</button>
+        <button class="tbtn" id="togTradBtn">简/繁</button>
+      </div>
+      <div class="pron-feedback" id="pronFB"></div>
+      <div class="button-group">
+        <button class="btn btn-learning" id="btnL">📘</button>
+        <button class="btn btn-mastered" id="btnM">✅</button>
+        <button class="btn btn-acquired" id="btnA">🎓</button>
+        <button class="btn btn-forgot" id="btnF">🔄</button>
+        <button class="btn btn-shuffle" id="btnSh">🎲</button>
+        <button class="btn btn-random" id="btnRand">🎰</button>
+      </div>
+      <div class="progress-info">Carte <span id="curPos">1</span>/<span id="totCards">0</span></div>
+    </div>
+
+    <div class="card-list" id="cardList"></div>
+
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+      <button class="reset-btn" id="resetBtn">🔄 Reset</button>
+      <button class="reset-btn" id="togAddBtn">➕ Ajouter</button>
+      <button class="reset-btn" id="togManBtn">📋 Gérer</button>
+      <button class="reset-btn" id="togImpBtn" style="background:#235aff">📦 Import</button>
+      <button class="reset-btn" id="togWallBtn" style="background:#e67e22">🧱 Mur</button>
+    </div>
+
+    <div class="tile-wall-panel" id="tileWallPanel">
+      <h4>🧱 Mur</h4>
+      <input type="text" class="tw-search" id="twSearch" placeholder="🔍">
+      <div class="tw-view-toggle">
+        <button class="tw-view-btn active" data-twv="chars">字</button>
+        <button class="tw-view-btn" data-twv="words">詞</button>
+        <button class="tw-view-btn" data-twv="themes">🏷️</button>
+      </div>
+      <div class="tw-filters">
+        <button class="tw-filter active" data-twf="all">Tous</button>
+        <button class="tw-filter" data-twf="0">📘</button>
+        <button class="tw-filter" data-twf="1">✅</button>
+        <button class="tw-filter" data-twf="2">🎓</button>
+      </div>
+      <div class="theme-selector" id="themeSelector"></div>
+      <div class="tile-wall" id="tileWall"></div>
+      <div class="tile-wall-stats" id="tileWallStats"></div>
+    </div>
+
+    <div class="import-panel" id="importPanel">
+      <h4>📦 Import / Export</h4>
+      <div class="import-tabs">
+        <button class="import-tab active" data-itab="anki">🗃️ .apkg</button>
+        <button class="import-tab" data-itab="csv">📄 CSV</button>
+        <button class="import-tab" data-itab="json">📋 JSON</button>
+        <button class="import-tab" data-itab="export">📤 Export</button>
+      </div>
+      <div class="import-tab-content visible" id="itabAnki">
+        <div class="import-zone"><input type="file" id="ankiFile" accept=".apkg,.colpkg"><div class="import-zone-icon">🗃️</div><div class="import-zone-text">.apkg</div></div>
+        <div class="import-status" id="ankiSt" style="display:none"></div>
+        <div class="field-mapper" id="ankiFM" style="display:none">
+          <label>Recto:</label><select id="mapF"></select>
+          <label>Verso:</label><select id="mapB"></select>
+          <label>Pinyin:</label><select id="mapP"></select>
+          <label>Trad:</label><select id="mapT"></select>
+        </div>
+        <div class="import-preview" id="ankiPrev"></div>
+        <div class="import-actions" id="ankiAct" style="display:none">
+          <button class="import-btn import-btn-primary" id="ankiImpBtn">✅</button>
+          <button class="import-btn import-btn-cancel" id="ankiCanBtn">❌</button>
+        </div>
+      </div>
+      <div class="import-tab-content" id="itabCsv">
+        <div class="import-zone"><input type="file" id="csvFile" accept=".csv,.tsv,.txt"><div class="import-zone-icon">📄</div><div class="import-zone-text">CSV</div></div>
+        <div class="import-status" id="csvSt" style="display:none"></div>
+        <div class="field-mapper" id="csvFM" style="display:none">
+          <label>Recto:</label><select id="csvMF"></select>
+          <label>Verso:</label><select id="csvMB"></select>
+          <label>Pinyin:</label><select id="csvMP"></select>
+        </div>
+        <div class="import-preview" id="csvPrev"></div>
+        <div class="import-actions" id="csvAct" style="display:none">
+          <button class="import-btn import-btn-primary" id="csvImpBtn">✅</button>
+          <button class="import-btn import-btn-cancel" id="csvCanBtn">❌</button>
+        </div>
+      </div>
+      <div class="import-tab-content" id="itabJson">
+        <div class="import-zone"><input type="file" id="jsonFile" accept=".json"><div class="import-zone-icon">📋</div><div class="import-zone-text">JSON</div></div>
+        <div class="import-status" id="jsonSt" style="display:none"></div>
+        <div class="import-preview" id="jsonPrev"></div>
+        <div class="import-actions" id="jsonAct" style="display:none">
+          <button class="import-btn import-btn-primary" id="jsonImpBtn">✅</button>
+        </div>
+      </div>
+      <div class="import-tab-content" id="itabExport">
+        <h5>📤 Exporter</h5>
+        <div class="export-btns">
+          <button class="export-btn" style="background:#235aff" id="expAnki">🗃️ Anki</button>
+          <button class="export-btn" style="background:#2ecc71" id="expCsv">📄 CSV</button>
+          <button class="export-btn" style="background:#e67e22" id="expJson">📋 JSON</button>
+          <button class="export-btn" style="background:#9b59b6" id="expFull">💾 Backup</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-forms" id="addForms">
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="manual">✏️</button>
+        <button class="tab-btn" data-tab="smart">🤖</button>
+      </div>
+      <div class="tab-content visible" id="tabManual">
+        <h4>Ajout</h4>
+        <div class="emoji-or-image">
+          <div class="emoji-preview" id="addEP">📝</div>
+          <div>
+            <button class="emoji-pick-btn" id="addEB">🎨</button>
+            <label class="image-upload-btn">📷<input type="file" id="addIU" accept="image/*"></label>
+          </div>
+        </div>
+        <input type="hidden" id="addEV"><input type="hidden" id="addIV">
+        <label>Texte :</label><input type="text" id="manualText">
+        <label>Traduction :</label><input type="text" id="manualFrench">
+        <label>English :</label><input type="text" id="manualEnglish">
+        <label>Pinyin :</label><input type="text" id="manualPron">
+        <label>Thème :</label><select id="manualTheme"><option value="">Auto</option></select>
+        <label>Niveau :</label><select id="manualLevel"><option value="0">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+        <button id="addManBtn">➕</button>
+      </div>
+      <div class="tab-content" id="tabSmart">
+        <h4>🤖 Intelligent</h4>
+        <label>Texte :</label><textarea id="smartText"></textarea>
+        <label>Traduction :</label><textarea id="smartTrans"></textarea>
+        <label>Pinyin :</label><textarea id="smartPinyin"></textarea>
+        <button id="smartBtn">🤖</button>
+        <div class="smart-result" id="smartResult" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="manage-panel" id="managePanel">
+      <h4>📋 Gestion</h4>
+      <div class="manage-table-container">
+        <table class="manage-table">
+          <thead><tr><th>Texte</th><th>FR</th><th>EN</th><th>🏷️</th><th>Lv</th><th>B</th><th>Act.</th></tr></thead>
+          <tbody id="manTB"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SPECIAL VIEW (nouveau style bande dessinée) ===== -->
+  <div id="specialView">
+    <div class="sp-panel">
+      <div class="sp-header">
+        <h2>☢️ <span>S.P.E.C.I.A.L.</span></h2>
+        <button class="sp-back-btn" id="spBackBtn">◀ Retour</button>
+      </div>
+      <div class="sp-role-selector" id="spRoleSelector"></div>
+      <div class="sp-lang-selector" id="spLangSelector"></div>
+      <div class="sp-filters" id="spFilters"></div>
+      <div class="sp-content">
+        <div class="sp-scenario">
+          <div class="sp-image" id="spImage"></div>
+          <h3 class="sp-title" id="spTitle"></h3>
+          <!-- Zone de dialogue en style BD -->
+          <div id="spDialogue" class="comic-dialogue"></div>
+          <!-- Zone des choix -->
+          <div id="spChoices" class="comic-choices"></div>
+          <!-- Zone de résultat façon EU4 -->
+          <div class="result-panel hidden" id="spResult">
+            <div class="result-header">
+              <div class="result-icon" id="spResultIcon">🎭</div>
+              <div class="result-title" id="spResultTitle"></div>
+            </div>
+            <div class="result-feedback" id="spResultFB"></div>
+            <div class="result-dialogue" id="spResultDialogue"></div>
+            <div class="result-impact-grid" id="spImpact"></div>
+            <div class="result-xp" id="spXpGain"></div>
+            <button class="result-next-btn" id="spNextBtn">▶ Suivant</button>
+          </div>
+        </div>
+        <aside class="sp-stats">
+          <h3>S.P.E.C.I.A.L.</h3>
+          <div id="spStatsDisplay"></div>
+          <div class="sp-role-badge" id="spRoleBadge"></div>
+          <div class="sp-kpi" id="spKPI"><h4>📊 KPI Dashboard</h4><div id="spKPIRows"></div></div>
+          <div class="sp-history" id="spHistory"><h4>📜 Historique</h4><div id="spHistoryList"></div></div>
+          <div class="sp-scenario-count" id="spScenarioCount"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h3>✏️ Modifier</h3>
+      <label>Texte :</label><input type="text" id="edText">
+      <label>Pinyin :</label><input type="text" id="edPron">
+      <label>Français :</label><input type="text" id="edFr">
+      <label>English :</label><input type="text" id="edEn">
+      <label>Thème :</label><select id="edTheme"></select>
+      <label>Niveau :</label><select id="edLevel"><option value="0">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+      <div style="margin-top:15px"><button id="saveEdBtn">💾</button><button class="cancel-btn" id="canEdBtn">❌</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Emoji picker -->
+<div class="emoji-picker-overlay" id="epOverlay">
+  <div class="emoji-picker">
+    <div class="emoji-picker-header"><h3>🎨 Emoji</h3><button class="emoji-picker-close" id="epClose">✕</button></div>
+    <input type="text" class="emoji-search" id="epSearch" placeholder="🔍">
+    <div class="emoji-categories" id="epCats"></div>
+    <div class="emoji-grid" id="epGrid"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">
+      <label class="image-upload-btn">📷<input type="file" id="epImgUp" accept="image/*"></label>
+      <button class="emoji-remove-btn" id="epRemove">🗑️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hero container -->
+<div class="hero-container" id="heroCtn" style="display:none">
+  <div class="hero-bubble" id="heroBubble"></div>
+  <div class="hero-character" id="heroChar">📟<span class="hero-outfit" id="heroOutfit"></span></div>
+</div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confCtn"></div>
+
+<!-- Footer avec coordonnées -->
+<footer class="main-footer">
+  <div class="footer-contact">
+    <span>Hanneuse François (韩文信)</span>
+    <span>📞 +32 483 37 98 18</span>
+    <span>✉️ <a href="mailto:fh@saju.be">fh@saju.be</a></span>
+  </div>
+  <div class="footer-copy">Pip-Boy Training Hub – Fallout Edition – Saju Srl</div>
+</footer>
+</div>
+
+<script>
+// ====== CODE JAVASCRIPT COMPLET (repris de la version 12 stable) ======
+(function(){'use strict';
+var G=function(id){return document.getElementById(id);};
+
+// Toast system
+function showToast(message, type = 'info', duration = 4000) {
+  var container = G('toastContainer');
+  var toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(function() { toast.classList.add('show'); }, 10);
+  setTimeout(function() {
+    toast.classList.remove('show');
+    setTimeout(function() { toast.remove(); }, 500);
+  }, duration);
+}
+
+// ====== DONNÉES MODULAIRES ======
+var dataSets = {};
+var spScenarios = [];
+
+// Codes de langue par défaut
+var defaultLangCodes = {
+  cn: 'zh-CN',
+  jp: 'ja-JP',
+  nl: 'nl-NL',
+  fr: 'fr-FR',
+  en: 'en-US'
+};
+var defaultRecLangs = {
+  cn: 'cmn-Hans-CN',
+  jp: 'ja-JP',
+  nl: 'nl-NL',
+  fr: 'fr-FR',
+  en: 'en-US'
+};
+
+// ====== FONCTIONS DE CHARGEMENT ======
+function loadJSON(url, callback, errorCallback) {
+  fetch(url)
+    .then(response => {
+      if (!response.ok) throw new Error('Fichier non trouvé');
+      return response.json();
+    })
+    .then(data => callback(data))
+    .catch(err => {
+      console.warn('Impossible de charger', url, err);
+      if (errorCallback) errorCallback(err);
+    });
+}
+
+// Chargement initial (fichiers v11)
+loadJSON('VadorFlash11.json', function(data) {
+  dataSets = data;
+  var totalCards = 0;
+  for (var lang in dataSets) {
+    if (dataSets[lang].cards) totalCards += dataSets[lang].cards.length;
+  }
+  showToast('Flashcards chargées : ' + totalCards + ' cartes au total', 'success');
+  if (currentUserId) {
+    cards = loadLangCards(currentLang);
+    cards = loadProgress();
+    refreshDecks();
+    displayCard();
+    updateStats();
+  }
+}, function() { showToast('Aucun fichier VadorFlash11.json trouvé, données par défaut', 'info'); });
+
+loadJSON('VadorScenario11.json', function(data) {
+  spScenarios = data;
+  showToast('Scénarios chargés : ' + spScenarios.length + ' scénarios', 'success');
+  if (currentUserId && G('specialView').classList.contains('visible')) {
+    buildSPFilters();
+    loadSPScenario();
+  }
+}, function() { showToast('Aucun fichier VadorScenario11.json trouvé', 'info'); });
+
+// Gestionnaires de fichiers
+G('loadFlashcards').addEventListener('change', function(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      var data = JSON.parse(ev.target.result);
+      dataSets = data;
+      var totalCards = 0;
+      for (var lang in dataSets) {
+        if (dataSets[lang].cards) totalCards += dataSets[lang].cards.length;
+      }
+      showToast('Flashcards chargées : ' + totalCards + ' cartes', 'success');
+      if (currentUserId) {
+        cards = loadLangCards(currentLang);
+        cards = loadProgress();
+        refreshDecks();
+        displayCard();
+        updateStats();
+      }
+    } catch (ex) {
+      showToast('Erreur de parsing JSON : ' + ex.message, 'error');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+});
+
+G('loadScenarios').addEventListener('change', function(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      var data = JSON.parse(ev.target.result);
+      spScenarios = data;
+      showToast('Scénarios chargés : ' + spScenarios.length + ' scénarios', 'success');
+      if (currentUserId && G('specialView').classList.contains('visible')) {
+        buildSPFilters();
+        loadSPScenario();
+      }
+    } catch (ex) {
+      showToast('Erreur de parsing JSON : ' + ex.message, 'error');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+});
+
+G('exportFlashcards').addEventListener('click', function() {
+  var dataStr = JSON.stringify(dataSets, null, 2);
+  var blob = new Blob([dataStr], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  var total = 0;
+  for (var lang in dataSets) if (dataSets[lang].cards) total += dataSets[lang].cards.length;
+  a.download = 'flashcards.json';
+  a.click();
+  showToast('Export flashcards réussi (' + total + ' cartes)', 'success');
+});
+
+G('exportScenarios').addEventListener('click', function() {
+  var dataStr = JSON.stringify(spScenarios, null, 2);
+  var blob = new Blob([dataStr], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'scenarios.json';
+  a.click();
+  showToast('Export scénarios réussi (' + spScenarios.length + ' scénarios)', 'success');
+});
+
+G('loadDefaultFlashcards').addEventListener('click', function() {
+  loadJSON('VadorFlash11.json', function(data) {
+    dataSets = data;
+    var totalCards = 0;
+    for (var lang in dataSets) if (dataSets[lang].cards) totalCards += dataSets[lang].cards.length;
+    showToast('Exemple flashcards chargé : ' + totalCards + ' cartes', 'success');
+    if (currentUserId) {
+      cards = loadLangCards(currentLang);
+      cards = loadProgress();
+      refreshDecks();
+      displayCard();
+      updateStats();
+    }
+  }, function() { showToast('Fichier VadorFlash11.json non trouvé', 'error'); });
+});
+
+G('loadDefaultScenarios').addEventListener('click', function() {
+  loadJSON('VadorScenario11.json', function(data) {
+    spScenarios = data;
+    showToast('Exemple scénarios chargé : ' + spScenarios.length + ' scénarios', 'success');
+    if (currentUserId && G('specialView').classList.contains('visible')) {
+      buildSPFilters();
+      loadSPScenario();
+    }
+  }, function() { showToast('Fichier VadorScenario11.json non trouvé', 'error'); });
+});
+
+// ====== SYNTHÈSE VOCALE ======
+function getLangCode(lang) {
+  return (dataSets[lang] && dataSets[lang].langCode) || defaultLangCodes[lang] || 'fr-FR';
+}
+function getRecLang(lang) {
+  return (dataSets[lang] && dataSets[lang].recLang) || defaultRecLangs[lang] || 'fr-FR';
+}
+
+function populateVoices(){
+  if(!window.speechSynthesis) return;
+  var v = speechSynthesis.getVoices();
+  var lp = getLangCode(currentLang).split('-')[0];
+  G('voiceSelect').innerHTML = '';
+  v.filter(x => x.lang.indexOf(lp) === 0).forEach(x => {
+    var o = document.createElement('option');
+    o.value = x.voiceURI;
+    o.textContent = x.name;
+    G('voiceSelect').appendChild(o);
+  });
+}
+if(window.speechSynthesis){
+  if(speechSynthesis.getVoices().length) populateVoices();
+  else speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+// Variables pour les voix (deux voix différentes)
+var voiceYou = null;
+var voiceOther = null;
+
+function initVoices() {
+  if (!window.speechSynthesis) return;
+  var voices = speechSynthesis.getVoices();
+  var chineseVoices = voices.filter(v => v.lang.startsWith('zh'));
+  if (chineseVoices.length >= 2) {
+    voiceYou = chineseVoices[0];
+    voiceOther = chineseVoices[1];
+  } else if (chineseVoices.length === 1) {
+    voiceYou = chineseVoices[0];
+    voiceOther = chineseVoices[0];
+  } else {
+    voiceYou = voices[0] || null;
+    voiceOther = voices[1] || voices[0] || null;
+  }
+}
+if(window.speechSynthesis){
+  if(speechSynthesis.getVoices().length) initVoices();
+  else speechSynthesis.onvoiceschanged = initVoices;
+}
+
+function speakText(tt, isYou) {
+  if(!tt || !window.speechSynthesis) return;
+  lastSpoken = tt;
+  G('repeatBtn').disabled = false;
+  var u = new SpeechSynthesisUtterance(tt);
+  u.lang = getLangCode(currentLang);
+  u.rate = speechRate;
+  if (isYou && voiceYou) u.voice = voiceYou;
+  else if (!isYou && voiceOther) u.voice = voiceOther;
+  else {
+    var s = G('voiceSelect');
+    if(s.selectedIndex >= 0){
+      var v = speechSynthesis.getVoices().find(x => x.voiceURI === s.value);
+      if(v) u.voice = v;
+    }
+  }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+// ====== RECONNAISSANCE VOCALE ======
+function initRecognition(){
+  try{
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ G('recBtn').disabled = true; return; }
+    recognition = new SR();
+    recognition.lang = getRecLang(currentLang);
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onresult = e => { finalTranscript = e.results[0][0].transcript; };
+    recognition.onerror = () => { finalTranscript = ''; };
+    recognition.onend = () => { if(isRecording){ isRecording = false; showRecResult(); } };
+  } catch(e){ G('recBtn').disabled = true; }
+}
+initRecognition();
+
+// ====== HÉROS (Pip-Boy / Dark Vador) ======
+var heroCharacters = {
+  'Pip-Boy': { emoji: '📟', bg: '#f1c40f,#e67e22' },
+  'Dark Vador': { emoji: '🌌', bg: '#2c3e50,#1a2a22' }
+};
+var currentHero = 'Pip-Boy';
+
+function setHero(heroName) {
+  if (heroCharacters[heroName]) {
+    currentHero = heroName;
+    G('heroChar').childNodes[0].textContent = heroCharacters[heroName].emoji;
+    G('heroChar').style.background = 'linear-gradient(135deg,' + heroCharacters[heroName].bg + ')';
+  }
+}
+G('heroChar').addEventListener('click', function() {
+  if (currentHero === 'Pip-Boy') setHero('Dark Vador');
+  else setHero('Pip-Boy');
+  showHero('idle');
+});
+
+var heroMsgs = {
+  welcome: [
+    { t: "Salut l'habitant ! ☢️", a: 'celebrate' },
+    { t: "Que la Force soit avec toi !", a: 'celebrate' }
+  ],
+  learning: [
+    { t: "Continue, wasteland !", a: 'encourage' },
+    { t: "Je suis ton père... continue !", a: 'encourage' }
+  ],
+  mastered: [
+    { t: "Maîtrisé ! 💥", a: 'celebrate' },
+    { t: "Impressionnant !", a: 'celebrate' }
+  ],
+  acquired: [
+    { t: "LÉGENDAIRE !", a: 'super' },
+    { t: "Tu as bien travaillé, mon fils.", a: 'super' }
+  ],
+  forgot: [
+    { t: "On recommence, vault dweller !", a: 'sad' },
+    { t: "Non... ça ne suffit pas.", a: 'sad' }
+  ],
+  pron_good: [
+    { t: "Super prononciation !", a: 'super' },
+    { t: "Exactement !", a: 'super' }
+  ],
+  pron_bad: [
+    { t: "Réessaie !", a: 'encourage' },
+    { t: "Concentre-toi !", a: 'encourage' }
+  ],
+  idle: [
+    { t: "En avant !", a: 'encourage' },
+    { t: "Que faire maintenant ?", a: 'encourage' }
+  ],
+  levelup: [
+    { t: "LEVEL UP !", a: 'super' },
+    { t: "Ton pouvoir grandit !", a: 'super' }
+  ],
+  import_ok: [
+    { t: "Importé !", a: 'celebrate' },
+    { t: "Données chargées.", a: 'celebrate' }
+  ],
+  random: [
+    { t: "Surprise !", a: 'celebrate' },
+    { t: "Le destin en décide.", a: 'celebrate' }
+  ]
+};
+
+var heroBubble = G('heroBubble');
+var heroCharEl = G('heroChar');
+var heroTO = null;
+var idleTO = null;
+
+function showHero(cat) {
+  if (!heroBubble) return;
+  var ms = heroMsgs[cat];
+  if (!ms) return;
+  var idx = (currentHero === 'Dark Vador') ? 1 : 0;
+  var m = ms[idx % ms.length];
+  heroBubble.textContent = m.t;
+  heroBubble.classList.add('show');
+  heroCharEl.className = 'hero-character';
+  void heroCharEl.offsetWidth;
+  heroCharEl.classList.add(m.a);
+  if (heroTO) clearTimeout(heroTO);
+  heroTO = setTimeout(function() {
+    heroBubble.classList.remove('show');
+    heroCharEl.className = 'hero-character';
+  }, 4000);
+  resetIdle();
+}
+function resetIdle() {
+  if (idleTO) clearTimeout(idleTO);
+  idleTO = setTimeout(function() { showHero('idle'); }, 25000);
+}
+
+function launchConfetti(n) {
+  var c = G('confCtn');
+  var cols = ['#f1c40f','#e74c3c','#3498db','#2ecc71','#9b59b6'];
+  for (var i = 0; i < (n || 40); i++) {
+    var e = document.createElement('div');
+    e.classList.add('confetti');
+    e.textContent = ['★','●','♦'][Math.floor(Math.random()*3)];
+    e.style.left = Math.random()*100 + '%';
+    e.style.color = cols[Math.floor(Math.random()*cols.length)];
+    e.style.fontSize = (Math.random()*14+8) + 'px';
+    e.style.animationDuration = (Math.random()*2+2) + 's';
+    e.style.animationDelay = Math.random()*.5 + 's';
+    c.appendChild(e);
+    setTimeout(function(el){ el.remove(); }, 5000, e);
+  }
+}
+function showXPPopup(a) {
+  var p = document.createElement('div');
+  p.classList.add('xp-popup');
+  p.textContent = (a>0?'+':'') + a + ' XP';
+  if (a<0) p.style.color = '#e74c3c';
+  document.body.appendChild(p);
+  setTimeout(function(){ p.remove(); }, 1600);
+}
+
+// ====== S.P.E.C.I.A.L. MULTILINGUE ======
+var roleMascots = {
+  Acheteur: '🛒',
+  Commercial: '💼',
+  Qualité: '🔍',
+  Ingénieur: '⚙️',
+  Legal: '⚖️',
+  Manager: '📊',
+  HR: '👥',
+  Professeur: '🧑‍🏫'
+};
+var roleBuilds = {
+  Acheteur: {S:7,P:5,E:5,C:6,I:7,A:4,L:6},
+  Commercial: {S:5,P:6,E:5,C:8,I:5,A:6,L:7},
+  Qualité: {S:4,P:8,E:6,I:7,C:3,A:5,L:4},
+  Ingénieur: {S:5,P:7,E:7,C:3,I:8,A:4,L:3},
+  Legal: {S:6,P:8,E:5,C:4,I:8,A:3,L:6},
+  Manager: {S:6,P:6,E:6,C:7,I:6,A:7,L:5},
+  HR: {S:5,P:7,E:5,C:8,I:7,A:5,L:6},
+  Professeur: {S:5,P:8,E:6,C:9,I:8,A:5,L:5}
+};
+var allRoleKeys = ['Acheteur','Commercial','Qualité','Ingénieur','Legal','Manager','HR','Professeur'];
+
+var langOutfits = {cn:'🇨🇳',jp:'🇯🇵',nl:'🇳🇱',fr:'🇫🇷',en:'🇬🇧'};
+function updateMascot(role,lang){
+  var m = roleMascots[role] || '📟';
+  G('heroChar').childNodes[0].textContent = m;
+  G('heroOutfit').textContent = langOutfits[lang] || '🌐';
+  var bg = {
+    Acheteur: '#e67e22,#f39c12',
+    Commercial: '#3498db,#2980b9',
+    Qualité: '#27ae60,#2ecc71',
+    Ingénieur: '#34495e,#2c3e50',
+    Legal: '#9b59b6,#8e44ad',
+    Manager: '#1abc9c,#16a085',
+    HR: '#8e44ad,#9b59b6',
+    Professeur: '#9b59b6,#f1c40f'
+  };
+  G('heroChar').style.background = 'linear-gradient(135deg,' + (bg[role] || '#3498db,#2ecc71') + ')';
+}
+
+var spDefs = {S:'Stratégie',P:'Perspicacité',E:'Expérience',C:'Charisme',I:'Intelligence',A:'Agilité',L:'Levier'};
+
+var allocBonus = 5, allocStats = {};
+function getRoleFromSelect(){ return G('newUserRole').value; }
+function buildAllocUI(){
+  var role = getRoleFromSelect();
+  var base = roleBuilds[role] || roleBuilds.Manager;
+  allocStats = {}; allocBonus = 5;
+  for (var k in base) allocStats[k] = base[k];
+  renderAllocRows();
+}
+function renderAllocRows(){
+  var c = G('spAllocRows'); c.innerHTML = '';
+  G('spAllocPts').textContent = allocBonus;
+  for (var k in allocStats) {
+    c.innerHTML += '<div class="sp-alloc-row"><span class="sp-alloc-name">'+spDefs[k]+'</span><button class="sp-alloc-btn" data-k="'+k+'" data-d="-1"'+(allocStats[k]<=1?' disabled':'')+'>−</button><div class="sp-alloc-bar"><div class="sp-alloc-fill" style="width:'+(allocStats[k]*10)+'%"></div></div><span class="sp-alloc-val">'+allocStats[k]+'</span><button class="sp-alloc-btn" data-k="'+k+'" data-d="1"'+(allocBonus<=0||allocStats[k]>=10?' disabled':'')+'>+</button></div>';
+  }
+  c.querySelectorAll('.sp-alloc-btn').forEach(function(b){
+    b.onclick = function(){
+      var k = b.dataset.k, d = parseInt(b.dataset.d);
+      var role = getRoleFromSelect();
+      var base = (roleBuilds[role] || roleBuilds.Manager)[k] || 1;
+      if (d===1 && allocBonus>0 && allocStats[k]<10) { allocStats[k]++; allocBonus--; }
+      if (d===-1 && allocStats[k] > Math.min(base, allocStats[k])) { allocStats[k]--; allocBonus++; }
+      renderAllocRows();
+    };
+  });
+}
+G('newUserRole').addEventListener('change', buildAllocUI);
+buildAllocUI();
+
+var spLangs = {fr:{name:'Français',flag:'🇫🇷'},en:{name:'English',flag:'🇬🇧'},cn:{name:'中文',flag:'🇨🇳'},jp:{name:'日本語',flag:'🇯🇵'},nl:{name:'Nederlands',flag:'🇳🇱'}};
+var spLang = 'fr';
+var spI18n = {
+  fr:{success:'✅ SUCCÈS',failure:'❌ ÉCHEC',next:'▶ Suivant',allDone:'Tous les scénarios joués ! Redémarrage...',none:'Aucun scénario pour ce filtre.',kpi:'📊 KPI Dashboard',history:'📜 Historique',back:'◀ Retour',all:'Tous'},
+  en:{success:'✅ SUCCESS',failure:'❌ FAILURE',next:'▶ Next',allDone:'All scenarios played! Restarting...',none:'No scenario for this filter.',kpi:'📊 KPI Dashboard',history:'📜 History',back:'◀ Back',all:'All'},
+  cn:{success:'✅ 成功',failure:'❌ 失败',next:'▶ 下一个',allDone:'所有场景已完成！重新开始...',none:'此筛选无场景。',kpi:'📊 KPI仪表板',history:'📜 历史',back:'◀ 返回',all:'全部'},
+  jp:{success:'✅ 成功',failure:'❌ 失敗',next:'▶ 次へ',allDone:'全シナリオ完了！再開...',none:'該当シナリオなし。',kpi:'📊 KPIダッシュボード',history:'📜 履歴',back:'◀ 戻る',all:'すべて'},
+  nl:{success:'✅ SUCCES',failure:'❌ MISLUKT',next:'▶ Volgende',allDone:'Alle scenario\'s gespeeld! Herstarten...',none:'Geen scenario voor dit filter.',kpi:'📊 KPI Dashboard',history:'📜 Geschiedenis',back:'◀ Terug',all:'Alle'}
+};
+function t(key){ return (spI18n[spLang] || spI18n.fr)[key] || key; }
+
+var spThemes = {
+  negotiation:{name:'Négociation',emoji:'🤝'},
+  quality:{name:'Qualité',emoji:'🔍'},
+  logistics:{name:'Logistique',emoji:'🚢'},
+  legal:{name:'Juridique',emoji:'⚖️'},
+  management:{name:'Management',emoji:'👥'},
+  innovation:{name:'Innovation',emoji:'💡'},
+  ethics:{name:'Éthique',emoji:'⚖️'},
+  crisis:{name:'Crise',emoji:'🔥'},
+  finance:{name:'Finance',emoji:'💰'},
+  digital:{name:'Digital',emoji:'💻'},
+  hr:{name:'Ressources Humaines',emoji:'👥'}
+};
+
+var spUser = {role:'', special:{}, played:[], kpi:{Budget:100,Reputation:50,Temps:100,Qualité:80,Moral:70}, wins:0, losses:0, history:[]};
+var curSP = null, spThemeFilter = 'all';
+
+function switchMode(m){
+  var fv = G('flashcardView'), sv = G('specialView'), fb = G('modeFlashBtn'), sb = G('modeSpecialBtn');
+  if (m==='special') {
+    fv.style.display = 'none';
+    sv.style.display = 'block';
+    sv.classList.add('visible');
+    fb.className = 'mode-btn';
+    sb.className = 'mode-btn active-special';
+    buildSPRoleSelector();
+    buildSPLangSelector();
+    buildSPFilters();
+    loadSPScenario();
+  } else {
+    fv.style.display = '';
+    sv.style.display = 'none';
+    sv.classList.remove('visible');
+    fb.className = 'mode-btn active-flash';
+    sb.className = 'mode-btn';
+  }
+}
+G('modeFlashBtn').onclick = function(){ switchMode('flash'); };
+G('modeSpecialBtn').onclick = function(){ switchMode('special'); };
+G('spBackBtn').onclick = function(){ switchMode('flash'); };
+
+function initSP(role,stats){
+  spUser.role = role;
+  spUser.special = stats ? JSON.parse(JSON.stringify(stats)) : JSON.parse(JSON.stringify(roleBuilds[role] || roleBuilds.Manager));
+  renderSPStats();
+}
+
+function buildSPRoleSelector(){
+  var h = '';
+  allRoleKeys.forEach(function(r){
+    h += '<button class="sp-role-btn'+(spUser.role===r?' active':'')+'" data-spr="'+r+'">'+(roleMascots[r]||'')+' '+r+'</button>';
+  });
+  G('spRoleSelector').innerHTML = h;
+  G('spRoleSelector').querySelectorAll('.sp-role-btn').forEach(function(b){
+    b.onclick = function(){
+      spUser.role = b.dataset.spr;
+      spUser.special = JSON.parse(JSON.stringify(roleBuilds[spUser.role] || roleBuilds.Manager));
+      spUser.played = [];
+      updateMascot(spUser.role, currentLang);
+      buildSPRoleSelector();
+      buildSPFilters();
+      renderSPStats();
+      loadSPScenario();
+      saveProgress();
+    };
+  });
+}
+
+function buildSPLangSelector(){
+  var h = '';
+  for (var k in spLangs) {
+    h += '<button class="sp-lang-btn'+(spLang===k?' active':'')+'" data-spl="'+k+'">'+spLangs[k].flag+' '+spLangs[k].name+'</button>';
+  }
+  G('spLangSelector').innerHTML = h;
+  G('spLangSelector').querySelectorAll('.sp-lang-btn').forEach(function(b){
+    b.onclick = function(){
+      spLang = b.dataset.spl;
+      buildSPLangSelector();
+      buildSPFilters();
+      renderSPStats();
+      G('spBackBtn').textContent = t('back');
+      if (curSP) loadSPScenario();
+    };
+  });
+}
+
+function buildSPFilters(){
+  var h = '<button class="sp-filter-btn'+(spThemeFilter==='all'?' active':'')+'" data-spf="all">'+t('all')+'</button>';
+  for (var k in spThemes) {
+    var avail = spScenarios.filter(function(s){ return s.theme === k && s.roles.indexOf(spUser.role) >= 0; });
+    if (avail.length) {
+      h += '<button class="sp-filter-btn'+(spThemeFilter===k?' active':'')+'" data-spf="'+k+'">'+spThemes[k].emoji+' '+spThemes[k].name+'</button>';
+    }
+  }
+  G('spFilters').innerHTML = h;
+  G('spFilters').querySelectorAll('.sp-filter-btn').forEach(function(b){
+    b.onclick = function(){
+      spThemeFilter = b.dataset.spf;
+      buildSPFilters();
+      loadSPScenario();
+    };
+  });
+}
+
+function renderSPStats(){
+  var d = G('spStatsDisplay'); d.innerHTML = '';
+  for (var k in spUser.special) {
+    var pct = Math.round(spUser.special[k]/10*100);
+    d.innerHTML += '<div class="sp-stat"><span class="sp-name">'+spDefs[k]+'</span><div class="sp-stat-bar"><div class="sp-stat-fill" style="width:'+pct+'%"></div></div><span class="sp-val">'+spUser.special[k]+'</span></div>';
+  }
+  G('spRoleBadge').textContent = (roleMascots[spUser.role] || '') + ' ' + spUser.role;
+  var avail = spScenarios.filter(function(s){ return s.roles.indexOf(spUser.role) >= 0; }).length;
+  G('spScenarioCount').textContent = '✅ '+spUser.wins+' | ❌ '+spUser.losses+' | 📋 '+spUser.played.length+'/'+avail;
+  G('spKPI').querySelector('h4').textContent = t('kpi');
+  var kr = G('spKPIRows'); kr.innerHTML = '';
+  for (var m in spUser.kpi) {
+    var v = spUser.kpi[m], col = v>=80 ? '#2ecc71' : v>=50 ? '#f1c40f' : '#e74c3c';
+    kr.innerHTML += '<div class="sp-kpi-row"><span>'+m+'</span><span style="color:'+col+'">'+v+'</span></div>';
+  }
+  G('spHistory').querySelector('h4').textContent = t('history');
+  var hl = G('spHistoryList'); hl.innerHTML = '';
+  (spUser.history || []).slice(-10).reverse().forEach(function(h){
+    hl.innerHTML += '<div class="sp-history-item"><span>'+h.title+'</span><span class="hi-result '+(h.success?'hi-ok':'hi-fail')+'">'+(h.success?'✅':'❌')+' '+h.xp+'xp</span></div>';
+  });
+}
+
+function startRecognitionForComparison(expected, callback) {
+  if (!recognition) {
+    showToast("Reconnaissance non disponible", "error");
+    return;
+  }
+  recognition.stop();
+  setTimeout(() => {
+    finalTranscript = '';
+    recognition.start();
+    isRecording = true;
+    var timeout = setTimeout(() => {
+      recognition.stop();
+      showToast("Délai dépassé", "error");
+    }, 5000);
+    recognition.onresult = function(e) {
+      finalTranscript = e.results[0][0].transcript;
+    };
+    recognition.onend = function() {
+      clearTimeout(timeout);
+      isRecording = false;
+      var recognized = finalTranscript.toLowerCase().trim();
+      var expectedClean = expected.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+      var recognizedClean = recognized.replace(/[^a-z0-9\s]/g, '');
+      var success = recognizedClean.includes(expectedClean) || expectedClean.includes(recognizedClean);
+      callback(success);
+    };
+  }, 100);
+}
+
+// Fonctions de rendu pour le pinyin
+var TM = {'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+var TB = {'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'v','ǘ':'v','ǚ':'v','ǜ':'v'};
+var TA = {1:'‾',2:'↗',3:'↘↗',4:'↘',5:'·'};
+var VP = 'zhuang chuang shuang xiang qiang niang liang jiang guang kuang huang zhuai chuai shuai zhuan chuan shuan zhong chong xiong qiong jiong zheng cheng sheng xiao qiao niao liao jiao biao diao tiao miao piao xing qing ning ling jing bing ding ting ming ping zhan chan shan zhen chen shen zhun chun shun zhou chou shou zhui chui shui zhua chua shua xian qian nian lian jian bian dian tian mian pian guai kuai huai zong cong song rong dong tong nong long gong kong hong bang dang tang nang lang gang kang hang pang mang fang cang zang sang rang wang yang xue que nue lue jue yue xun qun jun yun xia qia nia lia jia dia duo tuo nuo luo guo kuo huo ruo zuo cuo suo dui tui gui kui hui rui zui cui sui dun tun gun kun hun run zun cun sun dou tou gou kou hou rou zou cou sou fou mou dao tao nao lao gao kao hao rao zao cao sao bao pao mao dai tai nai lai gai kai hai zai cai sai dei nei lei gei hei mei bei pei fei diu niu liu jiu qiu xiu jie qie xie bie die tie nie lie mie pie jin qin xin bin min pin yin wan wen wai wei yao you yan ang eng dan tan nan lan gan kan han ran zan can san fan ban pan man den nen gen ken hen ren zen cen sen zhi chi shi zhe che she zhu chu shu zha cha sha da ta na la ga ka ha za ca sa ra ba pa ma fa wa ya du tu nu lu gu ku hu zu cu su ru bu pu mu fu wu di ti ni li ji qi xi zi ci si ri bi pi mi yi ge ke he re ze ce se de te ne le me bo po mo fo yo lo er an en ai ei ao ou a o e'.split(' ');
+VP = VP.filter(function(v,i,a){ return a.indexOf(v)===i; });
+VP.sort(function(a,b){ return b.length-a.length; });
+function pyBase(s){ var r=''; for(var i=0;i<s.length;i++) r+=TB[s[i]]||s[i]; return r.toLowerCase(); }
+function gTone(s){ if(!s) return 5; for(var i=0;i<s.length;i++) if(TM[s[i]]!==undefined) return TM[s[i]]; return 5; }
+function greedySplit(b){
+  if(!b) return [];
+  var r=[], p=0;
+  while(p<b.length){
+    var f=false;
+    for(var i=0;i<VP.length;i++){
+      var s=VP[i];
+      if(b.substring(p,p+s.length)===s){
+        if(s.length>1 && s[s.length-1]==='n' && p+s.length<b.length && 'aeiouv'.indexOf(b[p+s.length])>=0){
+          var sh=s.substring(0,s.length-1);
+          if(VP.indexOf(sh)>=0){ r.push(sh); p+=sh.length; f=true; break; }
+        }
+        r.push(s); p+=s.length; f=true; break;
+      }
+    }
+    if(!f){ if(r.length) r[r.length-1]+=b[p]; else r.push(b[p]); p++; }
+  }
+  return r;
+}
+function normPY(py){
+  if(!py) return '';
+  var tokens = py.split(/(\s+|[,，.。!！?？;；:：、·]+)/);
+  var res = [];
+  tokens.forEach(function(t){
+    if(!t) return;
+    if(/^[\s]+$/.test(t) || /^[,，.。!！?？;；:：、·]+$/.test(t)){ res.push(t); return; }
+    var tc=0; for(var i=0;i<t.length;i++) if(TM[t[i]]!==undefined) tc++;
+    if(tc<=1){ res.push(t); return; }
+    var b=pyBase(t), syls=greedySplit(b);
+    if(syls && syls.length>1){
+      var p=0, parts=[];
+      syls.forEach(function(s){ parts.push(t.substring(p,p+s.length)); p+=s.length; });
+      res.push(parts.join(' '));
+    } else res.push(t);
+  });
+  return res.join('');
+}
+function parsePY(py){
+  if(!py||!py.trim()) return [];
+  var n=normPY(py), r=[];
+  n.split(/(\s+|[,，.。!！?？;；:：、]+)/).filter(Boolean).forEach(function(t){
+    if(/^[\s]+$/.test(t)) r.push({text:' ',tone:'space'});
+    else if(/^[,，.。!！?？;；:：、]+$/.test(t)) r.push({text:t,tone:'punct'});
+    else r.push({text:t,tone:gTone(t)});
+  });
+  return r;
+}
+function pairCP(text,py){
+  var syl=parsePY(py), pairs=[], si=0;
+  for(var i=0;i<text.length;i++){
+    var ch=text[i];
+    if(/[\s]/.test(ch)) pairs.push({char:ch,pinyin:'',tone:'space'});
+    else if(/[，。！？、；：,\.!\?;:\d]/.test(ch)) pairs.push({char:ch,pinyin:'',tone:'punct'});
+    else{
+      while(si<syl.length && (syl[si].tone==='punct'||syl[si].tone==='space')) si++;
+      if(si<syl.length){ pairs.push({char:ch,pinyin:syl[si].text,tone:syl[si].tone}); si++; }
+      else pairs.push({char:ch,pinyin:'',tone:5});
+    }
+  }
+  return pairs;
+}
+function renderStaff(pairs,box){
+  var kn = 'know-'+(box===2?2:box===1?1:0);
+  var h = '<div class="furigana-container furigana-large furigana-staff staff-offset pinyin-staff">';
+  pairs.forEach(function(p){
+    if(p.tone==='space') h+='<span class="furigana-space"></span>';
+    else if(p.tone==='punct') h+='<span class="furigana-punct">'+p.char+'</span>';
+    else{
+      var tc = 'tone-'+p.tone;
+      h += '<span class="furigana-pair staff-t'+p.tone+' '+kn+'"><span class="furigana-reading '+tc+'">'+p.pinyin+'</span><span class="furigana-char '+tc+'">'+p.char+'</span><span class="tone-arrow '+tc+'">'+(TA[p.tone]||'')+'</span></span>';
+    }
+  });
+  return h + '</div>';
+}
+
+function loadSPScenario(){
+  var avail = spScenarios.filter(s => spUser.played.indexOf(s.id)<0 && s.roles.indexOf(spUser.role)>=0 && (spThemeFilter==='all' || s.theme===spThemeFilter));
+  if (!avail.length) { spUser.played = []; avail = spScenarios.filter(s => s.roles.indexOf(spUser.role)>=0 && (spThemeFilter==='all' || s.theme===spThemeFilter)); }
+  if (!avail.length) {
+    G('spDialogue').innerHTML = '<p style="color:#f1c40f;text-align:center">'+t('none')+'</p>';
+    G('spChoices').innerHTML = '';
+    G('spResult').classList.add('hidden');
+    return;
+  }
+  curSP = avail[Math.floor(Math.random()*avail.length)];
+  
+  var lang = spLang;
+  var title = curSP.title[lang] || curSP.title.fr;
+  var image = curSP.image;
+  var dialogue = curSP.dialogue.map(d => ({
+    who: d.who,
+    emoji: d.emoji,
+    text: d.text[lang] || d.text.fr,
+    pinyin: d.pinyin ? d.pinyin[lang] || d.pinyin.fr : ''
+  }));
+  var choices = curSP.choices.map(c => ({
+    text: c.text[lang] || c.text.fr,
+    attribute: c.attribute,
+    check: c.check,
+    pinyin: c.pinyin ? c.pinyin[lang] || c.pinyin.fr : '',
+    response: c.response ? {
+      who: c.response.who,
+      emoji: c.response.emoji,
+      text: c.response.text[lang] || c.response.text.fr,
+      pinyin: c.response.pinyin ? c.response.pinyin[lang] || c.response.pinyin.fr : ''
+    } : null,
+    success: {
+      feedback: c.success.feedback[lang] || c.success.feedback.fr,
+      xp: c.success.xp,
+      impact: c.success.impact
+    },
+    failure: {
+      feedback: c.failure.feedback[lang] || c.failure.feedback.fr,
+      xp: c.failure.xp,
+      impact: c.failure.impact
+    }
+  }));
+
+  G('spImage').textContent = image;
+  G('spTitle').textContent = title;
+  
+  // Dialogue en style BD avec pinyin et anglais
+  var dh = '';
+  dialogue.forEach((m, idx) => {
+    var youClass = (m.who === 'Vous' || m.who === 'You' || m.who.includes('Vous')) ? ' you' : '';
+    var pinyinHtml = '';
+    if (currentLang === 'cn' && m.pinyin) {
+      var pairs = pairCP(m.text, m.pinyin);
+      pinyinHtml = renderStaff(pairs, 0);
+    } else {
+      pinyinHtml = '<div class="comic-text">'+m.text+'</div>';
+    }
+    dh += '<div class="comic-msg'+youClass+'">' +
+          '<div class="comic-avatar">'+m.emoji+'</div>' +
+          '<div class="comic-bubble">' +
+          '<div class="comic-name">'+m.who+'</div>' +
+          pinyinHtml +
+          '<div class="comic-english">' + m.text + '</div>' +
+          '</div>' +
+          '<button class="sp-speak-btn" data-msg-idx="'+idx+'" data-is-you="'+(youClass?'true':'false')+'" style="margin-left:5px; align-self:center;">🔊</button>' +
+          '</div>';
+  });
+  G('spDialogue').innerHTML = dh;
+  G('spDialogue').querySelectorAll('.sp-speak-btn').forEach(btn => {
+    btn.onclick = function() {
+      var idx = this.dataset.msgIdx;
+      var text = dialogue[idx].text;
+      var isYou = this.dataset.isYou === 'true';
+      speakText(text, isYou);
+    };
+  });
+
+  // Choix en style BD avec pinyin et anglais
+  var ch = G('spChoices');
+  ch.innerHTML = '';
+  choices.forEach((c, i) => {
+    var div = document.createElement('div');
+    div.className = 'comic-choice-btn';
+    var pinyinHtml = '';
+    if (currentLang === 'cn' && c.pinyin) {
+      var pairs = pairCP(c.text.replace(/<[^>]*>/g, ''), c.pinyin);
+      pinyinHtml = renderStaff(pairs, 0);
+    } else {
+      pinyinHtml = '<span>'+c.text+'</span>';
+    }
+    div.innerHTML = '<span class="comic-choice-icon">🔹</span> ' + pinyinHtml + '<span class="comic-choice-english">' + c.text.replace(/<[^>]*>/g, '') + '</span>';
+    div.dataset.idx = i;
+    div.onclick = handleSPChoice;
+    ch.appendChild(div);
+  });
+
+  G('spChoices').style.display = '';
+  G('spResult').classList.add('hidden');
+  renderSPStats();
+}
+
+function handleSPChoice(e){
+  var idx = parseInt(e.currentTarget.dataset.idx);
+  var c = curSP.choices[idx];
+  var lang = spLang;
+  var uv = spUser.special[c.attribute] || 5;
+  var isSuccess = uv >= c.check;
+  var res = isSuccess ? c.success : c.failure;
+  var feedback = res.feedback[lang] || res.feedback.fr;
+  var xp = res.xp;
+  var impact = res.impact;
+  var response = c.response ? {
+    who: c.response.who,
+    emoji: c.response.emoji,
+    text: c.response.text[lang] || c.response.text.fr,
+    pinyin: c.response.pinyin ? c.response.pinyin[lang] || c.response.pinyin.fr : ''
+  } : null;
+
+  G('spResultTitle').textContent = isSuccess ? t('success') : t('failure');
+  G('spResultTitle').style.color = isSuccess ? '#2ecc71' : '#e74c3c';
+  
+  var rdh = '';
+  if(response){
+    var pinyinHtml = '';
+    if (currentLang === 'cn' && response.pinyin) {
+      var pairs = pairCP(response.text, response.pinyin);
+      pinyinHtml = renderStaff(pairs, 0);
+    } else {
+      pinyinHtml = '<div class="comic-text">'+response.text+'</div>';
+    }
+    rdh = '<div class="comic-msg"><div class="comic-avatar">'+response.emoji+'</div><div class="comic-bubble"><div class="comic-name">'+response.who+'</div>'+pinyinHtml+'<div class="comic-english">'+response.text+'</div></div></div>';
+  }
+  G('spResultDialogue').innerHTML = rdh;
+  G('spResultFB').textContent = feedback;
+  G('spXpGain').textContent = (xp>=0?'+':'')+xp+' XP';
+  G('spXpGain').style.color = xp>=0 ? '#2ecc71' : '#e74c3c';
+  
+  if(impact){
+    var ih = '';
+    for(var m in impact){
+      var v = impact[m];
+      var cls = v.indexOf('+')>=0 ? 'pos' : (v.indexOf('-')>=0 ? 'neg' : 'neu');
+      ih += '<div class="impact-card"><div class="impact-name">'+m+'</div><div class="impact-value '+cls+'">'+v+'</div></div>';
+    }
+    G('spImpact').innerHTML = ih;
+    G('spImpact').style.display = 'grid';
+    for(var m in impact){
+      if(spUser.kpi[m]!==undefined){
+        var num = parseInt(impact[m].replace(/[^-\d]/g,''));
+        if(!isNaN(num)) spUser.kpi[m] = Math.max(0, Math.min(200, spUser.kpi[m]+num));
+      }
+    }
+  } else {
+    G('spImpact').style.display = 'none';
+  }
+  
+  addXP(xp);
+  if(xp >= 25) launchConfetti(40);
+  if(isSuccess){ spUser.wins++; if(Math.random()<0.3){ var sk = c.attribute; if(spUser.special[sk]<10) spUser.special[sk]++; } }
+  else spUser.losses++;
+  spUser.played.push(curSP.id);
+  if(!spUser.history) spUser.history = [];
+  spUser.history.push({title: curSP.title[lang] || curSP.title.fr, success: isSuccess, xp: xp, date: Date.now()});
+  
+  G('spChoices').style.display = 'none';
+  G('spResult').classList.remove('hidden');
+  G('spNextBtn').textContent = t('next');
+  showHero(xp>=20 ? 'acquired' : (xp>=0 ? 'mastered' : 'forgot'));
+  renderSPStats();
+  saveProgress();
+}
+G('spNextBtn').onclick = function() {
+  curSP = null;
+  loadSPScenario();
+};
+
+// ========== FLASHCARD ENGINE ==========
+var THEMES = {
+  business:{emoji:'💼',name:'Business',color:'#3498db'},
+  industry:{emoji:'🏭',name:'Industrie',color:'#e67e22'},
+  career:{emoji:'👔',name:'Carrière',color:'#9b59b6'},
+  geography:{emoji:'🌍',name:'Géographie',color:'#2ecc71'},
+  communication:{emoji:'🗣️',name:'Communication',color:'#e74c3c'},
+  management:{emoji:'📊',name:'Management',color:'#1abc9c'},
+  skills:{emoji:'💡',name:'Compétences',color:'#f39c12'},
+  greetings:{emoji:'🤝',name:'Formules',color:'#16a085'},
+  personal:{emoji:'🧠',name:'Personnel',color:'#8e44ad'},
+  general:{emoji:'📝',name:'Général',color:'#95a5a6'},
+  chinese_lesson:{emoji:'🇨🇳',name:'Leçon chinois',color:'#27ae60'},
+  vocabulary:{emoji:'🔤',name:'Vocabulaire',color:'#3498db'},
+  grammar:{emoji:'📏',name:'Grammaire',color:'#9b59b6'},
+  daily:{emoji:'☀️',name:'Quotidien',color:'#f39c12'},
+  interview:{emoji:'💬',name:'Entretien',color:'#e67e22'}
+};
+var TKW = {
+  business:/achat|fourniss|contrat|coût|chaîne|qualité|appel|conformité|kpi|budget|finance|供应|采购|合同|成本|质量|招标|供应链|market|concurr|purchase|supplier|cost|contract/i,
+  industry:/ferrov|pharma|nucléaire|auto|naval|train|énergie|铁路|制药|核能|汽车|船舶|railway|energy/i,
+  career:/directeur|fondateur|ingénieur|manager|经理|创始|工程师|engineer|director/i,
+  geography:/belgique|chine|france|pays|international|国际|中国|法国|比利|germany|china/i,
+  communication:/négoci|communic|coopér|谈判|沟通|合作|negotiat|cooperat/i,
+  management:/gestion|projet|stratégie|leader|équipe|管理|项目|战略|团队|领导|project|strategy|team/i,
+  skills:/innov|analyse|optimis|donnée|创新|分析|优化|数据|innovat|analy|data/i,
+  greetings:/merci|enchanté|hâte|bonjour|谢谢|你好|高兴|期待|thank|hello|please/i,
+  personal:/calme|confiance|succès|défi|expérience|冷静|信任|成功|挑战|经验|双赢|success|challenge|confidence/i,
+  chinese_lesson:/中文|汉语|老师|学生|学习|学汉语|拼音|汉字|教|课|chinois|leçon|professeur|étudiant/i,
+  vocabulary:/词|字|vocabulaire|mot|terme/i,
+  grammar:/语法|grammaire|phrase|structure/i,
+  daily:/今天|明天|昨天|早上|晚上|现在|时间|date|jour|heure|aujourd'hui|demain/i,
+  interview:/工作|职位|经验|compétence|interview|entretien|job|poste/i
+};
+function autoTheme(t,f){ var c=(t||'')+' '+(f||''); for(var k in TKW) if(TKW[k].test(c)) return k; return 'general'; }
+function autoLevel(t,lang){
+  if(lang==='cn'){ var l=t.replace(/[^\u4e00-\u9fff]/g,'').length; return l<=2?2:l<=4?3:l<=6?4:5; }
+  if(lang==='jp'){ var k=(t.match(/[\u4e00-\u9fff]/g)||[]).length; return k===0?5:k<=2?4:k<=4?3:2; }
+  return 0;
+}
+function populateThemeSelect(sel){
+  sel.innerHTML = '<option value="">Auto</option>';
+  Object.keys(THEMES).forEach(function(k){ sel.innerHTML += '<option value="'+k+'">'+THEMES[k].emoji+' '+THEMES[k].name+'</option>'; });
+}
+
+var TM = {'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+var TB = {'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'v','ǘ':'v','ǚ':'v','ǜ':'v'};
+var TA = {1:'‾',2:'↗',3:'↘↗',4:'↘',5:'·'};
+var VP = 'zhuang chuang shuang xiang qiang niang liang jiang guang kuang huang zhuai chuai shuai zhuan chuan shuan zhong chong xiong qiong jiong zheng cheng sheng xiao qiao niao liao jiao biao diao tiao miao piao xing qing ning ling jing bing ding ting ming ping zhan chan shan zhen chen shen zhun chun shun zhou chou shou zhui chui shui zhua chua shua xian qian nian lian jian bian dian tian mian pian guai kuai huai zong cong song rong dong tong nong long gong kong hong bang dang tang nang lang gang kang hang pang mang fang cang zang sang rang wang yang xue que nue lue jue yue xun qun jun yun xia qia nia lia jia dia duo tuo nuo luo guo kuo huo ruo zuo cuo suo dui tui gui kui hui rui zui cui sui dun tun gun kun hun run zun cun sun dou tou gou kou hou rou zou cou sou fou mou dao tao nao lao gao kao hao rao zao cao sao bao pao mao dai tai nai lai gai kai hai zai cai sai dei nei lei gei hei mei bei pei fei diu niu liu jiu qiu xiu jie qie xie bie die tie nie lie mie pie jin qin xin bin min pin yin wan wen wai wei yao you yan ang eng dan tan nan lan gan kan han ran zan can san fan ban pan man den nen gen ken hen ren zen cen sen zhi chi shi zhe che she zhu chu shu zha cha sha da ta na la ga ka ha za ca sa ra ba pa ma fa wa ya du tu nu lu gu ku hu zu cu su ru bu pu mu fu wu di ti ni li ji qi xi zi ci si ri bi pi mi yi ge ke he re ze ce se de te ne le me bo po mo fo yo lo er an en ai ei ao ou a o e'.split(' ');
+VP = VP.filter(function(v,i,a){ return a.indexOf(v)===i; });
+VP.sort(function(a,b){ return b.length-a.length; });
+function pyBase(s){ var r=''; for(var i=0;i<s.length;i++) r+=TB[s[i]]||s[i]; return r.toLowerCase(); }
+function gTone(s){ if(!s) return 5; for(var i=0;i<s.length;i++) if(TM[s[i]]!==undefined) return TM[s[i]]; return 5; }
+function greedySplit(b){
+  if(!b) return [];
+  var r=[], p=0;
+  while(p<b.length){
+    var f=false;
+    for(var i=0;i<VP.length;i++){
+      var s=VP[i];
+      if(b.substring(p,p+s.length)===s){
+        if(s.length>1 && s[s.length-1]==='n' && p+s.length<b.length && 'aeiouv'.indexOf(b[p+s.length])>=0){
+          var sh=s.substring(0,s.length-1);
+          if(VP.indexOf(sh)>=0){ r.push(sh); p+=sh.length; f=true; break; }
+        }
+        r.push(s); p+=s.length; f=true; break;
+      }
+    }
+    if(!f){ if(r.length) r[r.length-1]+=b[p]; else r.push(b[p]); p++; }
+  }
+  return r;
+}
+function normPY(py){
+  if(!py) return '';
+  var tokens = py.split(/(\s+|[,，.。!！?？;；:：、·]+)/);
+  var res = [];
+  tokens.forEach(function(t){
+    if(!t) return;
+    if(/^[\s]+$/.test(t) || /^[,，.。!！?？;；:：、·]+$/.test(t)){ res.push(t); return; }
+    var tc=0; for(var i=0;i<t.length;i++) if(TM[t[i]]!==undefined) tc++;
+    if(tc<=1){ res.push(t); return; }
+    var b=pyBase(t), syls=greedySplit(b);
+    if(syls && syls.length>1){
+      var p=0, parts=[];
+      syls.forEach(function(s){ parts.push(t.substring(p,p+s.length)); p+=s.length; });
+      res.push(parts.join(' '));
+    } else res.push(t);
+  });
+  return res.join('');
+}
+function parsePY(py){
+  if(!py||!py.trim()) return [];
+  var n=normPY(py), r=[];
+  n.split(/(\s+|[,，.。!！?？;；:：、]+)/).filter(Boolean).forEach(function(t){
+    if(/^[\s]+$/.test(t)) r.push({text:' ',tone:'space'});
+    else if(/^[,，.。!！?？;；:：、]+$/.test(t)) r.push({text:t,tone:'punct'});
+    else r.push({text:t,tone:gTone(t)});
+  });
+  return r;
+}
+function pairCP(text,py){
+  var syl=parsePY(py), pairs=[], si=0;
+  for(var i=0;i<text.length;i++){
+    var ch=text[i];
+    if(/[\s]/.test(ch)) pairs.push({char:ch,pinyin:'',tone:'space'});
+    else if(/[，。！？、；：,\.!\?;:\d]/.test(ch)) pairs.push({char:ch,pinyin:'',tone:'punct'});
+    else{
+      while(si<syl.length && (syl[si].tone==='punct'||syl[si].tone==='space')) si++;
+      if(si<syl.length){ pairs.push({char:ch,pinyin:syl[si].text,tone:syl[si].tone}); si++; }
+      else pairs.push({char:ch,pinyin:'',tone:5});
+    }
+  }
+  return pairs;
+}
+function renderStaff(pairs,box){
+  var kn = 'know-'+(box===2?2:box===1?1:0);
+  var h = '<div class="furigana-container furigana-large furigana-staff staff-offset">';
+  pairs.forEach(function(p){
+    if(p.tone==='space') h+='<span class="furigana-space"></span>';
+    else if(p.tone==='punct') h+='<span class="furigana-punct">'+p.char+'</span>';
+    else{
+      var tc = 'tone-'+p.tone;
+      h += '<span class="furigana-pair staff-t'+p.tone+' '+kn+'"><span class="furigana-reading '+tc+'">'+p.pinyin+'</span><span class="furigana-char '+tc+'">'+p.char+'</span><span class="tone-arrow '+tc+'">'+(TA[p.tone]||'')+'</span></span>';
+    }
+  });
+  return h + '</div>';
+}
+function renderFlat(pairs,box){
+  var kn = 'know-'+(box===2?2:box===1?1:0);
+  var h = '<div class="furigana-container furigana-medium">';
+  pairs.forEach(function(p){
+    if(p.tone==='space') h+='<span class="furigana-space"></span>';
+    else if(p.tone==='punct') h+='<span class="furigana-punct">'+p.char+'</span>';
+    else{
+      var tc = 'tone-'+p.tone;
+      h += '<span class="furigana-pair '+kn+'"><span class="furigana-reading '+tc+'">'+p.pinyin+'</span><span class="furigana-char '+tc+'">'+p.char+'</span></span>';
+    }
+  });
+  return h + '</div>';
+}
+function renderPinyin(py){
+  var syl = parsePY(py), h = '<div class="pinyin-display">';
+  syl.forEach(function(s){
+    if(s.tone==='punct') h+='<span class="pinyin-punct">'+s.text+'</span>';
+    else if(s.tone==='space') h+='<span style="width:5px"></span>';
+    else h+='<span class="pinyin-syllable tone-'+s.tone+'">'+s.text+'</span>';
+  });
+  return h + '</div>';
+}
+function isKanji(ch){ var c=ch.charCodeAt(0); return (c>=0x4E00&&c<=0x9FFF)||(c>=0x3400&&c<=0x4DBF); }
+function isKana(ch){ var c=ch.charCodeAt(0); return (c>=0x3040&&c<=0x309F)||(c>=0x30A0&&c<=0x30FF); }
+function pairJP(text,reading){
+  if(!reading||!reading.trim()) return [{chars:text,reading:'',type:'text'}];
+  var tokens=[], chars=Array.from(text), i=0;
+  while(i<chars.length){
+    var ch=chars[i];
+    if(/[\s]/.test(ch)){ tokens.push({chars:ch,type:'space'}); i++; }
+    else if(/[，。！？、；：,\.!\?;:]/.test(ch)){ tokens.push({chars:ch,type:'punct'}); i++; }
+    else if(isKanji(ch)){
+      var g=''; while(i<chars.length&&isKanji(chars[i])){ g+=chars[i]; i++; }
+      tokens.push({chars:g,type:'kanji'});
+    } else if(isKana(ch)){
+      var k=''; while(i<chars.length&&isKana(chars[i])){ k+=chars[i]; i++; }
+      tokens.push({chars:k,type:'kana'});
+    } else {
+      tokens.push({chars:ch,type:'other'}); i++;
+    }
+  }
+  var rc = reading.replace(/[\s\-·.]/g,''), ri=0, result=[];
+  for(var ti=0; ti<tokens.length; ti++){
+    var tok=tokens[ti];
+    if(tok.type==='space'||tok.type==='punct'||tok.type==='other'){ result.push(tok); continue; }
+    if(tok.type==='kana'){ result.push(tok); for(var ki=0;ki<tok.chars.length&&ri<rc.length;ki++) ri++; continue; }
+    if(tok.type==='kanji'){
+      var nk=''; if(ti+1<tokens.length && tokens[ti+1].type==='kana') nk=tokens[ti+1].chars[0];
+      var rf='';
+      if(nk && ri<rc.length){
+        var sf=ri+tok.chars.length, pos=rc.indexOf(nk, sf>ri?sf:ri+1);
+        if(pos>ri){ rf=rc.substring(ri,pos); ri=pos; }
+        else{ var al=Math.max(tok.chars.length, Math.min(tok.chars.length*3, rc.length-ri)); rf=rc.substring(ri,ri+al); ri+=al; }
+      } else {
+        var fk=0; for(var ft=ti+1;ft<tokens.length;ft++) if(tokens[ft].type==='kanji') fk+=tokens[ft].chars.length;
+        if(fk===0){ rf=rc.substring(ri); ri=rc.length; }
+        else{ var a2=Math.max(tok.chars.length, Math.min(tok.chars.length*2, rc.length-ri-fk)); rf=rc.substring(ri,ri+a2); ri+=a2; }
+      }
+      result.push({chars:tok.chars,reading:rf,type:'kanji'});
+    }
+  }
+  return result;
+}
+function renderJPFurigana(text,reading){
+  var tokens = pairJP(text,reading);
+  var h = '<div class="jp-furigana-container">';
+  tokens.forEach(function(tok){
+    if(tok.type==='space') h+='<span class="jp-space"></span>';
+    else if(tok.type==='punct') h+='<span class="jp-punct">'+tok.chars+'</span>';
+    else if(tok.type==='kanji'){
+      var kanjis = Array.from(tok.chars);
+      var rd = Array.from(tok.reading||'');
+      if(kanjis.length<=1 || rd.length===0){
+        h += '<span class="jp-pair"><span class="jp-reading">'+(tok.reading||'')+'</span><span class="jp-char">'+tok.chars+'</span></span>';
+      } else {
+        var perK = Math.max(1, Math.floor(rd.length/kanjis.length)), ri2=0;
+        kanjis.forEach(function(k2,idx){
+          var len = (idx===kanjis.length-1) ? rd.length-ri2 : perK;
+          var krd = rd.slice(ri2, ri2+len).join('');
+          ri2 += len;
+          h += '<span class="jp-pair"><span class="jp-reading">'+krd+'</span><span class="jp-char">'+k2+'</span></span>';
+        });
+      }
+    } else h += '<span class="jp-kana">'+tok.chars+'</span>';
+  });
+  return h + '</div>';
+}
+var emojiMap = {'achats':'🛒','fournisseur':'🏭','risque':'⚠️','négociation':'🤝','stratégie':'♟️','projet':'📊','gestion':'📈','équipe':'👥','succès':'🏆','défi':'💪','budget':'💳','merci':'🙏','purchase':'🛒','supplier':'🏭','risk':'⚠️'};
+function getCardEmoji(c){ if(c.customImage) return null; if(c.customEmoji) return c.customEmoji; var f=(c.french||'').toLowerCase(); for(var k in emojiMap) if(f.indexOf(k)>=0) return emojiMap[k]; return c.text.length>15?'💬':'📝'; }
+var emojiLib = {'😀':['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','😊','😇','🥰','😍','🤩','😎','🤓'],'👋':['👋','✋','👌','✌️','🤞','🤘','👍','👎','✊','👊','👏','🙌','🤝','🙏','💪','👀'],'💼':['💼','📊','📈','📋','🔒','🛠️','⚙️','💰','💳','📧','📦','📝','📚','💡','📱','💻','🔍','🎯']};
+var epCallback = null, curECat = Object.keys(emojiLib)[0];
+function openEP(cb){ epCallback=cb; G('epOverlay').classList.add('visible'); G('epSearch').value=''; renderECats(); renderEGrid(); }
+function closeEP(){ G('epOverlay').classList.remove('visible'); }
+function renderECats(){
+  var c=G('epCats'); c.innerHTML='';
+  Object.keys(emojiLib).forEach(function(cat){
+    var b=document.createElement('button'); b.classList.add('emoji-cat-btn'); if(cat===curECat) b.classList.add('active');
+    b.textContent=cat; b.onclick=function(){ curECat=cat; renderECats(); renderEGrid(); }; c.appendChild(b);
+  });
+}
+function renderEGrid(filter){
+  var g=G('epGrid'); g.innerHTML='';
+  var emojis = filter ? [] : emojiLib[curECat] || [];
+  if(filter){
+    Object.keys(emojiLib).forEach(function(k){ emojiLib[k].forEach(function(e){ if(e.indexOf(filter)>=0) emojis.push(e); }); });
+  }
+  emojis.forEach(function(e){
+    var d=document.createElement('div'); d.classList.add('emoji-item'); d.textContent=e;
+    d.onclick=function(){ if(epCallback) epCallback({type:'emoji',value:e}); closeEP(); };
+    g.appendChild(d);
+  });
+}
+G('epSearch').oninput = function(){ renderEGrid(this.value.trim()); };
+G('epClose').onclick = closeEP;
+G('epOverlay').onclick = function(e){ if(e.target===G('epOverlay')) closeEP(); };
+G('epRemove').onclick = function(){ if(epCallback) epCallback({type:'none'}); closeEP(); };
+G('epImgUp').onchange = function(){
+  var f = this.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(ev){ if(epCallback) epCallback({type:'image',value:ev.target.result}); closeEP(); };
+  r.readAsDataURL(f);
+  this.value = '';
+};
+function setEPrev(el, emoji, img){ if(img) el.innerHTML = '<img src="'+img+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px">'; else el.textContent = emoji||'📝'; }
+function f2b64(file,cb){ var r=new FileReader(); r.onload=function(e){ cb(e.target.result); }; r.readAsDataURL(file); }
+
+// Multi-users
+var USERS_KEY = 'pipboy_training_hub_v13';
+var currentUserId = null;
+var selectedAvatar = '🧑‍💼';
+var selectedColor = '#3498db';
+var avatarEmojis = ['🧑‍💼','👩‍💼','🧑‍🎓','🦸','🐼','🐱','🐰','🐻','🦊','🐸','🦉','🐲','🦁','🐯','👨‍🚀','🧟','🤖','👽'];
+var avatarColors = ['#3498db','#e74c3c','#2ecc71','#9b59b6','#e67e22','#1abc9c','#34495e','#f39c12','#c0392b','#8e44ad','#16a085','#d35400'];
+
+function getUsers(){ try{ return JSON.parse(localStorage.getItem(USERS_KEY))||[]; } catch(e){ return []; } }
+function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+function renderLoginPage(){
+  var users = getUsers(), grid = G('usersGrid');
+  grid.innerHTML = '';
+  users.forEach(function(u){
+    var c = document.createElement('div');
+    c.classList.add('user-card');
+    c.innerHTML = '<button class="user-card-delete" data-uid="'+u.id+'">✕</button><div class="user-card-avatar" style="background:'+(u.color||'#3498db')+'">'+(u.avatar||'🧑‍💼')+'</div><div class="user-card-name">'+(u.name||'User')+'</div><div class="user-card-level">Niv. '+(u.level||1)+'</div><div class="user-card-role">'+(u.role||'Manager')+'</div>';
+    c.addEventListener('click', function(e){ if(e.target.classList.contains('user-card-delete')) return; loginAsUser(u.id); });
+    grid.appendChild(c);
+  });
+  var ac = document.createElement('div');
+  ac.classList.add('add-user-card');
+  ac.innerHTML = '<div class="add-user-icon">➕</div><div class="add-user-text">Nouveau</div>';
+  ac.addEventListener('click', function(){ G('newUserForm').classList.add('visible'); buildAllocUI(); });
+  grid.appendChild(ac);
+  document.querySelectorAll('.user-card-delete').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(confirm('Supprimer ?')){
+        var u = getUsers().filter(function(x){ return x.id !== e.target.dataset.uid; });
+        saveUsers(u);
+        renderLoginPage();
+      }
+    });
+  });
+}
+
+function initAvatarPicker(){
+  var p = G('avatarPicker'); p.innerHTML = '';
+  avatarEmojis.forEach(function(e){
+    var o = document.createElement('div');
+    o.classList.add('avatar-option');
+    o.textContent = e;
+    if(e === selectedAvatar) o.classList.add('selected');
+    o.onclick = function(){
+      document.querySelectorAll('.avatar-option').forEach(function(x){ x.classList.remove('selected'); });
+      o.classList.add('selected');
+      selectedAvatar = e;
+    };
+    p.appendChild(o);
+  });
+}
+function initColorPicker(){
+  var p = G('colorPicker'); p.innerHTML = '';
+  avatarColors.forEach(function(c){
+    var o = document.createElement('div');
+    o.classList.add('color-option');
+    o.style.background = c;
+    if(c === selectedColor) o.classList.add('selected');
+    o.onclick = function(){
+      document.querySelectorAll('.color-option').forEach(function(x){ x.classList.remove('selected'); });
+      o.classList.add('selected');
+      selectedColor = c;
+    };
+    p.appendChild(o);
+  });
+}
+G('createUserBtn').onclick = function(){
+  var n = G('newUserName').value.trim();
+  if(!n) return alert('Prénom requis');
+  var role = getRoleFromSelect();
+  var u = getUsers();
+  u.push({
+    id: 'u_'+Date.now(),
+    name: n,
+    role: role,
+    avatar: selectedAvatar,
+    color: selectedColor,
+    level: 1,
+    totalReviews: 0,
+    spPlayed: [],
+    spStats: JSON.parse(JSON.stringify(allocStats)),
+    spKPI: {Budget:100, Reputation:50, Temps:100, Qualité:80, Moral:70},
+    spWins: 0,
+    spLosses: 0,
+    spHistory: []
+  });
+  saveUsers(u);
+  G('newUserForm').classList.remove('visible');
+  G('newUserName').value = '';
+  renderLoginPage();
+  loginAsUser(u[u.length-1].id);
+};
+G('cancelUserBtn').onclick = function(){ G('newUserForm').classList.remove('visible'); };
+
+function loginAsUser(uid){
+  currentUserId = uid;
+  var u = getUsers().find(function(x){ return x.id === uid; });
+  if(!u) return;
+  G('loginPage').style.display = 'none';
+  G('appPage').classList.add('visible');
+  G('heroCtn').style.display = 'flex';
+  G('userAvatar').textContent = u.avatar || '🧑‍💼';
+  G('userAvatar').style.background = u.color || '#3498db';
+  G('userName').textContent = u.name || 'User';
+  heroBubble = G('heroBubble');
+  heroCharEl = G('heroChar');
+  G('heroChar').onclick = function(){ showHero('idle'); };
+
+  spUser.played = u.spPlayed || [];
+  spUser.kpi = u.spKPI || {Budget:100, Reputation:50, Temps:100, Qualité:80, Moral:70};
+  spUser.wins = u.spWins || 0;
+  spUser.losses = u.spLosses || 0;
+  spUser.history = u.spHistory || [];
+
+  initSP(u.role || 'Manager', u.spStats);
+  updateMascot(u.role || 'Manager', currentLang);
+  switchMode('flash');
+  initApp();
+  setTimeout(function(){ showHero('welcome'); }, 500);
+}
+G('logoutBtn').onclick = function(){
+  saveProgress();
+  currentUserId = null;
+  G('appPage').classList.remove('visible');
+  G('heroCtn').style.display = 'none';
+  G('loginPage').style.display = 'flex';
+  renderLoginPage();
+};
+function updateUserStats(){
+  if(!currentUserId) return;
+  var u = getUsers();
+  for(var i=0; i<u.length; i++){
+    if(u[i].id === currentUserId){
+      u[i].level = level;
+      u[i].totalReviews = cards.reduce(function(a,c){ return a + c.reviewCount; },0);
+      u[i].spPlayed = spUser.played;
+      u[i].spStats = spUser.special;
+      u[i].spKPI = spUser.kpi;
+      u[i].spWins = spUser.wins;
+      u[i].spLosses = spUser.losses;
+      u[i].spHistory = spUser.history;
+      break;
+    }
+  }
+  saveUsers(u);
+}
+
+// Flashcards engine
+function loadLangCards(l){
+  if(!dataSets[l]) return [];
+  return makeCards(dataSets[l].cards || []);
+}
+var currentLang = 'cn', cards = [], showTrad = false, currentDeck = 0, currentFilter = 'all', currentCardIdx = 0, DECK_SIZE = 100;
+var xp = 0, level = 1, dailyGoal = 20, badges = {firstCard:false, fiftyMastered:false, hundredMastered:false, sevenDayStreak:false};
+var distChart = null, pronChart = null, memChart = null;
+var mediaRec, audioChunks = [], recBlob = null, recUrl = null, audioPlayer = new Audio();
+var recognition = null, finalTranscript = '', isRecording = false, audioStream = null, lastSpoken = '', speechRate = 0.9;
+var filterBtns = document.querySelectorAll('.filter-btn');
+
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tt=a[i]; a[i]=a[j]; a[j]=tt; } return a; }
+function makeCards(base){
+  return shuffle(base.map(function(o,i){
+    return {
+      id: i,
+      text: o.text,
+      traditional: o.traditional || o.text,
+      pronunciation: o.pronunciation || '',
+      french: o.french,
+      english: o.english || o.french,
+      theme: o.theme || autoTheme(o.text, o.french),
+      level: o.level || autoLevel(o.text, currentLang),
+      customEmoji: '',
+      customImage: '',
+      box: 0,
+      reviewCount: 0,
+      forgottenCount: 0,
+      lastReview: null,
+      pronunciationScores: []
+    };
+  }));
+}
+function storageKey(){ return 'fc_'+currentUserId+'_'+currentLang; }
+function loadProgress(){
+  var s = localStorage.getItem(storageKey());
+  if(s){
+    try{
+      var p = JSON.parse(s);
+      if(p && p.length) return p.map(function(c){ return Object.assign({}, c, {
+        traditional: c.traditional || c.text,
+        customEmoji: c.customEmoji || '',
+        customImage: c.customImage || '',
+        pronunciationScores: c.pronunciationScores || [],
+        theme: c.theme || autoTheme(c.text, c.french),
+        level: c.level || 0,
+        english: c.english || c.french
+      }); });
+    } catch(e){}
+  }
+  return cards.map(function(c){ return Object.assign({}, c); });
+}
+function saveProgress(){
+  localStorage.setItem(storageKey(), JSON.stringify(cards));
+  updateStats();
+  renderCardList();
+  updateGamification();
+  updateUserStats();
+  if(G('managePanel').classList.contains('visible')) renderManageTable();
+  if(G('tileWallPanel').classList.contains('visible')) renderTileWall();
+}
+function getFiltered(){
+  var s = currentDeck * DECK_SIZE, e = Math.min(s + DECK_SIZE, cards.length);
+  var d = cards.slice(s, e);
+  if(currentFilter === 'learning') return d.filter(c => c.box === 0);
+  if(currentFilter === 'mastered') return d.filter(c => c.box === 1);
+  if(currentFilter === 'acquired') return d.filter(c => c.box === 2);
+  if(currentFilter === 'forgotten') return d.filter(c => c.box === 0 && c.reviewCount > 0);
+  if(currentFilter === 'ignored') return d.filter(c => c.box === -1);
+  return d.filter(c => c.box !== -1);
+}
+function nextId(){ return cards.length ? Math.max.apply(null, cards.map(c => c.id)) + 1 : 0; }
+function addNewCards(nc){
+  var base = nextId();
+  nc.forEach(function(c,i){
+    var tt = c.text || c.front || '', f = c.french || c.back || c.translation || '';
+    cards.push({
+      id: base + i,
+      text: tt,
+      traditional: c.traditional || tt,
+      pronunciation: c.pronunciation || c.pinyin || '',
+      french: f,
+      english: c.english || f,
+      theme: c.theme || autoTheme(tt, f),
+      level: c.level || autoLevel(tt, currentLang),
+      customEmoji: c.customEmoji || '',
+      customImage: c.customImage || '',
+      box: 0,
+      reviewCount: 0,
+      forgottenCount: 0,
+      lastReview: null,
+      pronunciationScores: []
+    });
+  });
+  refreshDecks();
+  saveProgress();
+  displayCard();
+}
+function addXP(a){
+  var ol = level;
+  xp += a;
+  if(xp < 0) xp = 0;
+  level = Math.floor(xp/100) + 1;
+  var xc = xp % 100;
+  G('xpDisplay').innerText = xc + '/100';
+  G('xpFill').style.width = xc + '%';
+  G('levelDisplay').innerText = 'Niv. ' + level;
+  showXPPopup(a);
+  if(level > ol){ launchConfetti(80); showHero('levelup'); }
+}
+function updateGamification(){
+  var mc = cards.filter(c => c.box >= 1).length;
+  badges.firstCard = (mc >= 1);
+  badges.fiftyMastered = (mc >= 50);
+  badges.hundredMastered = (mc >= 100);
+  G('badge1').classList.toggle('unlocked', badges.firstCard);
+  G('badge2').classList.toggle('unlocked', badges.fiftyMastered);
+  G('badge3').classList.toggle('unlocked', badges.hundredMastered);
+  var ts = new Date().toDateString();
+  var rt = cards.filter(c => c.lastReview && new Date(c.lastReview).toDateString() === ts).length;
+  G('goalCount').innerText = rt + '/' + dailyGoal;
+  G('goalFill').style.width = Math.min(100, (rt/dailyGoal*100)) + '%';
+}
+function initXP(){
+  xp = cards.reduce((a,c) => a + c.reviewCount*2 + (c.box===2?10:c.box===1?5:0), 0);
+  level = Math.floor(xp/100) + 1;
+  var xc = xp % 100;
+  G('xpDisplay').innerText = xc + '/100';
+  G('xpFill').style.width = xc + '%';
+  G('levelDisplay').innerText = 'Niv. ' + level;
+}
+function escAttr(s){ return s.replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function displayCard(){
+  var f = getFiltered();
+  if(!f.length){
+    G('cardSimp').innerHTML = '<div style="font-size:1.5rem;color:#95a5a6;padding:20px">Aucune carte</div>';
+    G('cardTrad').innerHTML = '';
+    G('cardPron').innerHTML = '';
+    G('cardFr').classList.add('hidden');
+    G('cardEn').innerHTML = '';
+    G('cardBadges').innerHTML = '';
+    G('cardEmoji').textContent = '😴';
+    G('cardEmoji').style.display = 'block';
+    G('cardImgCtn').style.display = 'none';
+    G('cardDiv').style.display = 'none';
+    G('revCount').textContent = '0';
+    G('curPos').textContent = '0';
+    G('totCards').textContent = '0';
+    return;
+  }
+  if(currentCardIdx >= f.length) currentCardIdx = 0;
+  var card = f[currentCardIdx];
+  G('flashcard').classList.remove('card-enter');
+  void G('flashcard').offsetWidth;
+  G('flashcard').classList.add('card-enter');
+  if(card.customImage){
+    G('cardEmoji').style.display = 'none';
+    G('cardImgCtn').style.display = 'flex';
+    G('cardImg').classList.remove('loaded');
+    G('cardImg').src = card.customImage;
+    G('cardImg').onload = function(){ G('cardImg').classList.add('loaded'); };
+  } else {
+    G('cardEmoji').style.display = 'block';
+    G('cardEmoji').textContent = getCardEmoji(card);
+    G('cardImgCtn').style.display = 'none';
+  }
+  if(currentLang === 'cn'){
+    G('toneLegend').style.display = 'flex';
+    G('depthLegend').style.display = 'flex';
+    G('cardDiv').style.display = 'block';
+    var py = card.pronunciation || '', mt = showTrad ? card.traditional : card.text, at = showTrad ? card.text : card.traditional;
+    G('cardSimp').innerHTML = renderStaff(pairCP(mt, py), card.box);
+    G('cardTrad').innerHTML = renderFlat(pairCP(at, py), card.box);
+    G('cardPron').innerHTML = renderPinyin(py);
+    G('togTradBtn').style.display = '';
+  } else if(currentLang === 'jp'){
+    G('toneLegend').style.display = 'none';
+    G('depthLegend').style.display = 'none';
+    G('cardDiv').style.display = 'none';
+    G('cardSimp').innerHTML = renderJPFurigana(card.text, card.pronunciation);
+    G('cardTrad').innerHTML = '';
+    G('cardPron').innerHTML = card.pronunciation ? '<div style="font-size:1rem;color:#e67e22;font-style:italic;padding:5px">'+card.pronunciation+'</div>' : '';
+    G('togTradBtn').style.display = 'none';
+  } else {
+    G('toneLegend').style.display = 'none';
+    G('depthLegend').style.display = 'none';
+    G('cardDiv').style.display = 'none';
+    G('cardSimp').innerHTML = '<div style="font-size:2rem;color:#ecf0f1;padding:15px">'+card.text+'</div>';
+    G('cardTrad').innerHTML = '';
+    G('cardPron').innerHTML = card.pronunciation ? '<div style="font-size:1.1rem;color:#e67e22;font-style:italic;padding:5px">'+card.pronunciation+'</div>' : '';
+    G('togTradBtn').style.display = 'none';
+  }
+  G('cardFr').textContent = card.french;
+  G('cardFr').classList.add('hidden');
+  G('cardEn').innerHTML = '🇬🇧 ' + (card.english || card.french);
+  var bh = '';
+  if(card.theme && THEMES[card.theme]){
+    var th = THEMES[card.theme];
+    bh += '<span class="card-theme-badge" style="background:'+th.color+'">'+th.emoji+' '+th.name+'</span>';
+  }
+  if(card.level){
+    var lt = currentLang==='cn'?'HSK '+card.level : currentLang==='jp'?'JLPT N'+card.level : 'Lv.'+card.level;
+    bh += '<span class="card-level-badge">'+lt+'</span>';
+  }
+  G('cardBadges').innerHTML = bh;
+  G('revCount').textContent = card.reviewCount;
+  G('curPos').textContent = currentCardIdx + 1;
+  G('totCards').textContent = f.length;
+  G('pronFB').innerHTML = '';
+  G('playRecBtn').disabled = true;
+  finalTranscript = '';
+}
+function populateVoices(){
+  if(!window.speechSynthesis) return;
+  var v = speechSynthesis.getVoices();
+  var lp = getLangCode(currentLang).split('-')[0];
+  G('voiceSelect').innerHTML = '';
+  v.filter(x => x.lang.indexOf(lp) === 0).forEach(x => {
+    var o = document.createElement('option');
+    o.value = x.voiceURI;
+    o.textContent = x.name;
+    G('voiceSelect').appendChild(o);
+  });
+}
+if(window.speechSynthesis){
+  if(speechSynthesis.getVoices().length) populateVoices();
+  else speechSynthesis.onvoiceschanged = populateVoices;
+}
+G('rateSlider').oninput = function(){ speechRate = parseFloat(this.value); G('rateValue').textContent = speechRate; };
+function speakText(tt){
+  if(!tt || !window.speechSynthesis) return;
+  lastSpoken = tt;
+  G('repeatBtn').disabled = false;
+  var u = new SpeechSynthesisUtterance(tt);
+  u.lang = getLangCode(currentLang);
+  u.rate = speechRate;
+  var s = G('voiceSelect');
+  if(s.selectedIndex >= 0){
+    var v = speechSynthesis.getVoices().find(x => x.voiceURI === s.value);
+    if(v) u.voice = v;
+  }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+G('repeatBtn').onclick = function(){ if(lastSpoken) speakText(lastSpoken); };
+G('testVoiceBtn').onclick = function(){ speakText('Bonjour'); };
+G('playBtn').onclick = function(){ var f = getFiltered(); if(f.length) speakText(f[currentCardIdx].text); };
+function initRecognition(){
+  try{
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ G('recBtn').disabled = true; return; }
+    recognition = new SR();
+    recognition.lang = getRecLang(currentLang);
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onresult = e => { finalTranscript = e.results[0][0].transcript; };
+    recognition.onerror = () => { finalTranscript = ''; };
+    recognition.onend = () => { if(isRecording){ isRecording = false; showRecResult(); } };
+  } catch(e){ G('recBtn').disabled = true; }
+}
+initRecognition();
+G('recBtn').onclick = function(){
+  if(G('recBtn').classList.contains('recording')){
+    if(mediaRec && mediaRec.state === 'recording') mediaRec.stop();
+    if(recognition) try{ recognition.stop(); } catch(e){}
+    G('recBtn').classList.remove('recording');
+    G('recBtn').textContent = '🎤';
+  } else {
+    if(!recognition) return;
+    if(audioStream) startRec(audioStream);
+    else navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      audioStream = s;
+      startRec(s);
+    }).catch(function(){ alert('Micro'); });
+  }
+};
+function startRec(stream){
+  try{
+    if(!mediaRec || mediaRec.state === 'inactive'){
+      mediaRec = new MediaRecorder(stream);
+      mediaRec.ondataavailable = e => audioChunks.push(e.data);
+      mediaRec.onstop = function(){
+        recBlob = new Blob(audioChunks, {type:'audio/webm'});
+        recUrl = URL.createObjectURL(recBlob);
+        G('playRecBtn').disabled = false;
+        audioChunks = [];
+      };
+    }
+    audioChunks = [];
+    finalTranscript = '';
+    mediaRec.start();
+    recognition.start();
+    isRecording = true;
+    G('recBtn').classList.add('recording');
+    G('recBtn').textContent = '⏹';
+    G('playRecBtn').disabled = true;
+    G('pronFB').innerHTML = '';
+  } catch(e){ console.warn('Rec error:', e); }
+}
+G('playRecBtn').onclick = function(){ if(recUrl){ audioPlayer.src = recUrl; audioPlayer.play(); } };
+function showRecResult(){
+  var f = getFiltered();
+  if(!f.length) return;
+  var card = f[currentCardIdx], exp = card.text, rec = finalTranscript || '';
+  var clean = s => s.replace(/[、。？！\s,\.!\?]/g,'');
+  var ce = clean(exp), cr = clean(rec);
+  var cor = 0;
+  for(var i=0;i<Math.min(ce.length,cr.length);i++) if(ce[i]===cr[i]) cor++;
+  var pct = ce.length>0 ? Math.round((cor/ce.length)*100) : 0;
+  if(pct>0){
+    card.pronunciationScores.push(pct);
+    if(pct>80){ addXP(5); showHero('pron_good'); } else showHero('pron_bad');
+    saveProgress();
+  }
+  var h = '<div class="score-badge" style="background:'+(pct>80?'#27ae60':pct>50?'#f39c12':'#e74c3c')+'">'+pct+'%</div><div class="char-feedback">';
+  for(var j=0;j<exp.length;j++){
+    var ec = exp[j], rc2 = j<rec.length ? rec[j] : '', cls = 'char-neutral';
+    if(clean(ec) && clean(rc2)){ if(ec===rc2) cls='char-good'; else cls='char-bad'; }
+    h += '<span class="'+cls+'">'+ec+'</span>';
+  }
+  h += '</div><div class="recognized-text">🔍 '+(rec||'(rien)')+'</div><div class="translation-feedback">🇫🇷 '+card.french+'</div>';
+  G('pronFB').innerHTML = h;
+}
+G('togTradBtn').onclick = function(){ if(currentLang==='cn'){ showTrad = !showTrad; displayCard(); } };
+G('flashcard').onclick = function(){ G('cardFr').classList.toggle('hidden'); };
+G('prevBtn').onclick = function(){ var f = getFiltered(); if(f.length){ currentCardIdx = (currentCardIdx-1+f.length)%f.length; displayCard(); } };
+G('nextBtn').onclick = function(){ var f = getFiltered(); if(f.length){ currentCardIdx = (currentCardIdx+1)%f.length; displayCard(); } };
+function handleAction(fn, xpA, hc){
+  var fb = getFiltered();
+  if(!fb.length) return;
+  var cc = fb[currentCardIdx];
+  var ccId = cc.id;
+  fn(cc);
+  cc.reviewCount++;
+  cc.lastReview = Date.now();
+  addXP(xpA);
+  saveProgress();
+  showHero(hc);
+  if(hc === 'acquired') launchConfetti(60);
+  else if(hc === 'mastered') launchConfetti(20);
+  var fa = getFiltered();
+  if(!fa.length){
+    currentCardIdx = 0;
+  } else {
+    var newIdx = fa.findIndex(c => c.id === ccId);
+    if(newIdx !== -1) currentCardIdx = (newIdx + 1) % fa.length;
+    else if(currentCardIdx >= fa.length) currentCardIdx = 0;
+  }
+  displayCard();
+}
+G('btnL').onclick = function(){ handleAction(c => c.box=0, 5, 'learning'); };
+G('btnM').onclick = function(){ handleAction(c => c.box=1, 10, 'mastered'); };
+G('btnA').onclick = function(){ handleAction(c => c.box=2, 15, 'acquired'); };
+G('btnF').onclick = function(){ handleAction(c => { c.box=0; c.forgottenCount=(c.forgottenCount||0)+1; }, -5, 'forgot'); };
+G('ignoreBtn').onclick = function(){ handleAction(c => c.box=-1, 1, 'learning'); };
+G('btnSh').onclick = function(){
+  var s = currentDeck*DECK_SIZE, e = Math.min(s+DECK_SIZE, cards.length);
+  shuffle(cards.slice(s,e)).forEach((c,i) => { cards[s+i] = c; });
+  saveProgress();
+  currentCardIdx = 0;
+  displayCard();
+  showHero('shuffle');
+};
+G('btnRand').onclick = function(){
+  var valid = cards.filter(c => c.box !== -1);
+  if(!valid.length) return;
+  var rc = valid[Math.floor(Math.random()*valid.length)];
+  var idx = -1;
+  for(var i=0;i<cards.length;i++) if(cards[i].id === rc.id){ idx=i; break; }
+  if(idx>=0){
+    currentDeck = Math.floor(idx/DECK_SIZE);
+    currentFilter = 'all';
+    filterBtns.forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+    var fl = getFiltered();
+    for(var j=0;j<fl.length;j++) if(fl[j].id === rc.id){ currentCardIdx=j; break; }
+    displayCard();
+    updateStats();
+    renderCardList();
+  }
+  showHero('random');
+};
+
+function updateStats(){
+  var dc = cards.slice(currentDeck*DECK_SIZE, Math.min((currentDeck+1)*DECK_SIZE, cards.length)).filter(c => c.box !== -1);
+  G('sLearning').textContent = dc.filter(c => c.box===0).length;
+  G('sMastered').textContent = dc.filter(c => c.box===1).length;
+  G('sAcquired').textContent = dc.filter(c => c.box===2).length;
+  G('sForgotten').textContent = dc.filter(c => c.box===0 && c.reviewCount>0).length;
+}
+function avgPron(cs){
+  if(!cs.length) return 0;
+  return Math.round(cs.reduce((s,c) => s + (c.pronunciationScores.length ? c.pronunciationScores.reduce((a,b)=>a+b,0)/c.pronunciationScores.length : 0), 0)/cs.length);
+}
+function updateAdvStats(){
+  var dc = cards.slice(currentDeck*DECK_SIZE, Math.min((currentDeck+1)*DECK_SIZE, cards.length)).filter(c => c.box !== -1);
+  var tot = dc.length, now = Date.now(), oneDay = 864e5, intervals = [1,3,7];
+  var due = 0, overdue = 0, rt = 0, dt = 0, mastered = dc.filter(c => c.box>=1).length;
+  dc.forEach(c => {
+    if(c.lastReview){
+      var ds = (now - c.lastReview)/oneDay, iv = intervals[c.box] || 1;
+      if(ds >= iv){ due++; if(ds > iv*1.5) overdue++; }
+      if(new Date(c.lastReview).toDateString() === new Date().toDateString()) rt++;
+      if(c.box>0 && (now-c.lastReview)/oneDay+1 >= (intervals[c.box]||1)) dt++;
+    } else due++;
+  });
+  G('stTotal').textContent = tot;
+  G('stRet').textContent = (tot ? Math.round(mastered/tot*100) : 0) + '%';
+  G('stToday').textContent = rt;
+  G('stPron').textContent = avgPron(dc) + '%';
+  G('stWords').textContent = mastered + '/' + tot;
+  var weak = dc.filter(c => c.forgottenCount>2);
+  var wh = ''; weak.slice(0,5).forEach(c => { wh += '<div class="weak-item">'+c.text.substring(0,20)+' (×'+c.forgottenCount+')</div>'; });
+  G('weakList').innerHTML = wh || 'Aucun 🎉';
+  var byTh = {};
+  dc.forEach(c => {
+    var tt = c.theme || 'general';
+    if(!byTh[tt]) byTh[tt] = {total:0, mastered:0};
+    byTh[tt].total++;
+    if(c.box>=1) byTh[tt].mastered++;
+  });
+  var thh = '';
+  Object.keys(THEMES).forEach(k => {
+    if(!byTh[k]) return;
+    var d = byTh[k], pct = Math.round(d.mastered/d.total*100), tm = THEMES[k];
+    thh += '<div class="theme-stat-row"><span>'+tm.emoji+'</span><span style="min-width:60px">'+tm.name+'</span><div class="theme-stat-bar"><div class="theme-stat-fill" style="width:'+pct+'%;background:'+tm.color+'"></div></div><span style="min-width:45px;text-align:right;font-weight:700">'+pct+'%</span></div>';
+  });
+  G('themeStatsList').innerHTML = thh || 'Aucun';
+  try{
+    if(distChart) distChart.destroy();
+    if(typeof Chart !== 'undefined'){
+      distChart = new Chart(G('distChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['📘','✅','🎓','🔄'],
+          datasets: [{
+            data: [dc.filter(c=>c.box===0).length, dc.filter(c=>c.box===1).length, dc.filter(c=>c.box===2).length, dc.filter(c=>c.box===0&&c.reviewCount>0).length],
+            backgroundColor: ['#f39c12','#27ae60','#9b59b6','#e74c3c']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+  } catch(e){}
+}
+G('toggleStatsBtn').onclick = function(){
+  G('advancedStats').classList.toggle('visible');
+  if(G('advancedStats').classList.contains('visible')) setTimeout(updateAdvStats,100);
+};
+function renderManageTable(){
+  var tb = G('manTB'), h = '';
+  cards.forEach(function(c){
+    var bt = {'-1':'⏭️','0':'📘','1':'✅','2':'🎓'}[c.box] || '?';
+    var th = c.theme && THEMES[c.theme] ? THEMES[c.theme].emoji : '';
+    var lv = c.level ? (currentLang==='cn'?'H'+c.level : currentLang==='jp'?'N'+c.level : c.level) : '';
+    h += '<tr><td title="'+escAttr(c.text)+'">'+c.text.substring(0,8)+'</td><td>'+c.french.substring(0,8)+'</td><td>'+(c.english||'').substring(0,8)+'</td><td>'+th+'</td><td>'+lv+'</td><td>'+bt+'</td><td><button class="action-btn edit-btn" data-id="'+c.id+'">✏️</button><button class="action-btn delete-btn" data-id="'+c.id+'">🗑️</button></td></tr>';
+  });
+  tb.innerHTML = h;
+  document.querySelectorAll('.edit-btn').forEach(b => {
+    b.onclick = function(e){
+      var id = parseInt(e.target.dataset.id), card = cards.find(c => c.id === id);
+      if(card){
+        G('edText').value = card.text;
+        G('edPron').value = card.pronunciation || '';
+        G('edFr').value = card.french;
+        G('edEn').value = card.english || card.french;
+        populateThemeSelect(G('edTheme'));
+        G('edTheme').value = card.theme || '';
+        G('edLevel').value = card.level || 0;
+        G('editModal').classList.add('visible');
+        G('editModal').dataset.editId = id;
+      }
+    };
+  });
+  document.querySelectorAll('.manage-panel .delete-btn').forEach(b => {
+    b.onclick = function(e){
+      var id = parseInt(e.target.dataset.id);
+      if(confirm("Supprimer ?")){
+        cards = cards.filter(c => c.id !== id);
+        currentCardIdx = 0;
+        refreshDecks();
+        saveProgress();
+        displayCard();
+        renderManageTable();
+      }
+    };
+  });
+}
+G('saveEdBtn').onclick = function(){
+  var id = parseInt(G('editModal').dataset.editId), c = cards.find(x => x.id === id);
+  if(c){
+    c.text = G('edText').value.trim();
+    c.pronunciation = G('edPron').value.trim();
+    c.french = G('edFr').value.trim();
+    c.english = G('edEn').value.trim() || c.french;
+    c.theme = G('edTheme').value || autoTheme(c.text, c.french);
+    c.level = parseInt(G('edLevel').value) || autoLevel(c.text, currentLang);
+    saveProgress();
+    renderManageTable();
+    displayCard();
+  }
+  G('editModal').classList.remove('visible');
+};
+G('canEdBtn').onclick = function(){ G('editModal').classList.remove('visible'); };
+G('togManBtn').onclick = function(){
+  G('managePanel').classList.toggle('visible');
+  if(G('managePanel').classList.contains('visible')) renderManageTable();
+};
+populateThemeSelect(G('manualTheme'));
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.onclick = function(){
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(tt => tt.classList.remove('visible'));
+    G('tab'+b.dataset.tab.charAt(0).toUpperCase()+b.dataset.tab.slice(1)).classList.add('visible');
+  };
+});
+G('addEB').onclick = function(){
+  openEP(function(r){
+    if(r.type==='emoji'){ G('addEV').value = r.value; setEPrev(G('addEP'), r.value, ''); }
+    else if(r.type==='image'){ G('addIV').value = r.value; setEPrev(G('addEP'), '', r.value); }
+    else setEPrev(G('addEP'), '', '');
+  });
+};
+G('addEP').onclick = function(){ G('addEB').click(); };
+G('addIU').onchange = function(){
+  var file = this.files[0]; if(!file) return;
+  f2b64(file, function(d){ G('addIV').value = d; setEPrev(G('addEP'), '', d); });
+  this.value = '';
+};
+G('addManBtn').onclick = function(){
+  var tt = G('manualText').value.trim(), f = G('manualFrench').value.trim(), p = G('manualPron').value.trim(), e = G('manualEnglish').value.trim();
+  if(!tt || !f) return alert("Remplissez texte et traduction");
+  var th = G('manualTheme').value || autoTheme(tt, f);
+  var lv = parseInt(G('manualLevel').value) || autoLevel(tt, currentLang);
+  addNewCards([{
+    text: tt,
+    french: f,
+    english: e || f,
+    pronunciation: p,
+    theme: th,
+    level: lv,
+    customEmoji: G('addEV').value,
+    customImage: G('addIV').value
+  }]);
+  G('manualText').value = '';
+  G('manualFrench').value = '';
+  G('manualEnglish').value = '';
+  G('manualPron').value = '';
+  showHero('mastered');
+};
+G('smartBtn').onclick = function(){
+  var raw = G('smartText').value.trim();
+  if(!raw) return;
+  var tl = G('smartTrans').value.trim().split(/[\n。！？!?]+/).map(s => s.trim()).filter(Boolean);
+  var pl = G('smartPinyin').value.trim().split(/[\n]+/).map(s => s.trim()).filter(Boolean);
+  var lines = raw.split(/[\n。！？!?]+/).map(s => s.trim()).filter(s => s.length>=2);
+  var res = lines.map((l,i) => ({ text: l, french: tl[i] || '(à traduire)', pinyin: pl[i] || '' }));
+  if(!res.length) return;
+  var rd = G('smartResult');
+  rd.style.display = 'block';
+  rd.innerHTML = '<button id="smartAddAll" style="background:#2ecc71;color:#fff;border:none;border-radius:30px;padding:8px 20px;cursor:pointer;font-weight:700">✅ Tout ('+res.length+')</button>';
+  G('smartAddAll').onclick = function(){
+    addNewCards(res);
+    this.textContent = '✅';
+    this.disabled = true;
+    showHero('acquired');
+  };
+};
+G('togAddBtn').onclick = function(){ G('addForms').classList.toggle('visible'); };
+
+// Import/Export simplifié (non détaillé pour garder le code lisible)
+var ankiParsed = [], csvParsed = [];
+document.querySelectorAll('.import-tab').forEach(b => {
+  b.onclick = function(){
+    document.querySelectorAll('.import-tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.import-tab-content').forEach(tt => tt.classList.remove('visible'));
+    G('itab'+b.dataset.itab.charAt(0).toUpperCase()+b.dataset.itab.slice(1)).classList.add('visible');
+  };
+});
+G('togImpBtn').onclick = function(){ G('importPanel').classList.toggle('visible'); };
+function showStatus(id,type,msg){ var el=G(id); el.style.display='block'; el.className='import-status '+type; el.textContent=msg; }
+function stripHTML(s){ return s.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').trim(); }
+G('ankiFile').onchange = function(e){ /* ... */ };
+G('ankiImpBtn').onclick = function(){ /* ... */ };
+G('ankiCanBtn').onclick = function(){ /* ... */ };
+G('csvFile').onchange = function(e){ /* ... */ };
+G('csvImpBtn').onclick = function(){ /* ... */ };
+G('csvCanBtn').onclick = function(){ /* ... */ };
+G('jsonFile').onchange = function(e){ /* ... */ };
+function downloadFile(c,fn,tt){ var b=new Blob([c],{type:tt}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fn; a.click(); }
+G('expCsv').onclick = function(){ /* ... */ };
+G('expJson').onclick = function(){ /* ... */ };
+G('expAnki').onclick = function(){ /* ... */ };
+G('expFull').onclick = function(){ /* ... */ };
+
+var twFilter='all', twView='chars', twSearchQ='', twTheme='all';
+G('togWallBtn').onclick = function(){ G('tileWallPanel').classList.toggle('visible'); if(G('tileWallPanel').classList.contains('visible')) renderTileWall(); };
+document.querySelectorAll('.tw-filter').forEach(b => {
+  b.onclick = function(){
+    document.querySelectorAll('.tw-filter').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    twFilter = b.dataset.twf;
+    renderTileWall();
+  };
+});
+document.querySelectorAll('.tw-view-btn').forEach(b => {
+  b.onclick = function(){
+    document.querySelectorAll('.tw-view-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    twView = b.dataset.twv;
+    renderTileWall();
+  };
+});
+G('twSearch').oninput = function(){ twSearchQ = this.value.trim().toLowerCase(); renderTileWall(); };
+G('tileWall').addEventListener('click', function(e){
+  var tile = e.target.closest('.tile');
+  if(!tile) return;
+  e.stopPropagation();
+  var cid = tile.dataset.cardId;
+  if(cid){
+    var id = parseInt(cid), idx = -1;
+    for(var i=0;i<cards.length;i++) if(cards[i].id === id){ idx=i; break; }
+    if(idx>=0){
+      currentDeck = Math.floor(idx/DECK_SIZE);
+      currentFilter = 'all';
+      filterBtns.forEach(b => b.classList.remove('active'));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+      var fl = getFiltered();
+      for(var j=0;j<fl.length;j++) if(fl[j].id === id){ currentCardIdx=j; break; }
+      G('tileWallPanel').classList.remove('visible');
+      displayCard();
+      updateStats();
+      renderCardList();
+    }
+  }
+});
+function buildThemeSel(){
+  var sel = G('themeSelector');
+  if(!sel) return;
+  var used = {};
+  cards.forEach(c => { if(c.theme) used[c.theme] = true; });
+  var h = '<button class="theme-btn'+(twTheme==='all'?' active':'')+'" data-twt="all">Tous</button>';
+  Object.keys(THEMES).forEach(k => {
+    if(!used[k]) return;
+    var tt = THEMES[k], ac = twTheme===k;
+    h += '<button class="theme-btn'+(ac?' active':'')+'" data-twt="'+k+'">'+tt.emoji+'</button>';
+  });
+  sel.innerHTML = h;
+  sel.querySelectorAll('.theme-btn').forEach(b => {
+    b.onclick = function(){
+      twTheme = b.dataset.twt;
+      buildThemeSel();
+      renderTileWall();
+    };
+  });
+}
+function renderTileWall(){
+  buildThemeSel();
+  if(twView === 'themes') renderThemeWall();
+  else renderWordWall();
+}
+function getWallCards(){
+  var list = cards.filter(c => c.box !== -1);
+  if(twFilter !== 'all'){
+    var fb = parseInt(twFilter);
+    list = list.filter(c => c.box === fb);
+  }
+  if(twTheme !== 'all') list = list.filter(c => c.theme === twTheme);
+  if(twSearchQ) list = list.filter(c => c.text.toLowerCase().indexOf(twSearchQ)>=0 || c.french.toLowerCase().indexOf(twSearchQ)>=0);
+  return list;
+}
+function renderWordWall(){
+  var wall = G('tileWall'), stats = G('tileWallStats');
+  wall.style.gridTemplateColumns = 'repeat(auto-fill,minmax(60px,1fr))';
+  var list = getWallCards();
+  list.sort((a,b) => b.box - a.box);
+  var html = '';
+  list.forEach(c => {
+    var kc = 'k'+c.box, st = c.text.length>5 ? c.text.substring(0,4)+'…' : c.text;
+    html += '<div class="tile '+kc+'" data-card-id="'+c.id+'"><div class="tile-tooltip">'+escAttr(c.text)+' — '+escAttr(c.french)+'</div><div class="tile-char tile-char-other">'+st+'</div></div>';
+  });
+  wall.innerHTML = html || '<div style="text-align:center;padding:20px;color:#95a5a6">Aucune</div>';
+  var tot = list.length, c1 = list.filter(c => c.box===1).length, c2 = list.filter(c => c.box===2).length;
+  stats.innerHTML = '📚 <span>'+tot+'</span> • ✅ <span>'+c1+'</span> • 🎓 <span>'+c2+'</span>';
+}
+function renderThemeWall(){
+  var wall = G('tileWall'), stats = G('tileWallStats');
+  wall.style.gridTemplateColumns = '1fr';
+  var fc = getWallCards(), byTheme = {};
+  fc.forEach(c => {
+    var th = c.theme || 'general';
+    if(!byTheme[th]) byTheme[th] = [];
+    byTheme[th].push(c);
+  });
+  var html = '';
+  Object.keys(THEMES).forEach(key => {
+    if(!byTheme[key] || !byTheme[key].length) return;
+    var th = THEMES[key], items = byTheme[key];
+    var mastered = items.filter(c => c.box>=1).length;
+    var pct = Math.round(mastered/items.length*100);
+    html += '<div class="theme-wall-section"><div class="theme-wall-header">'+th.emoji+' '+th.name+' ('+pct+'%)</div><div class="theme-stats-bar"><div class="theme-stats-fill" style="width:'+pct+'%;background:'+th.color+'"></div></div><div class="theme-wall-grid" style="margin-top:8px">';
+    items.forEach(c => {
+      var kc = 'k'+c.box, st = c.text.length>4 ? c.text.substring(0,3)+'…' : c.text;
+      html += '<div class="tile '+kc+'" data-card-id="'+c.id+'" style="min-height:50px"><div class="tile-tooltip">'+escAttr(c.text)+' — '+escAttr(c.french)+'</div><div class="tile-char" style="font-size:1rem">'+st+'</div></div>';
+    });
+    html += '</div></div>';
+  });
+  wall.innerHTML = html || 'Aucun';
+  stats.innerHTML = '🏷️ <span>'+Object.keys(byTheme).length+'</span> thèmes';
+}
+function renderCardList(){
+  var f = getFiltered(), h = '';
+  f.forEach((c,idx) => {
+    var th = c.theme && THEMES[c.theme] ? THEMES[c.theme].emoji : '';
+    h += '<div class="card-list-item" data-cli="'+idx+'"><span>'+th+' '+c.text.substring(0,16)+'</span><span style="color:#7f8c8d">'+c.french.substring(0,12)+'</span></div>';
+  });
+  G('cardList').innerHTML = h || 'Aucune';
+  G('cardList').querySelectorAll('.card-list-item').forEach(el => {
+    el.onclick = function(){ currentCardIdx = parseInt(el.dataset.cli); displayCard(); };
+  });
+}
+function refreshDecks(){
+  var td = Math.ceil(cards.length/DECK_SIZE);
+  G('deckSelector').innerHTML = '';
+  for(var i=0;i<td;i++){
+    var b = document.createElement('button');
+    b.classList.add('deck-btn');
+    b.textContent = 'D'+(i+1);
+    b.dataset.deck = i;
+    b.onclick = function(){
+      document.querySelectorAll('.deck-btn').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      currentDeck = parseInt(this.dataset.deck);
+      currentCardIdx = 0;
+      displayCard();
+      updateStats();
+      renderCardList();
+    };
+    G('deckSelector').appendChild(b);
+  }
+  if(G('deckSelector').children.length) G('deckSelector').children[0].classList.add('active');
+}
+filterBtns.forEach(b => {
+  b.onclick = function(){
+    filterBtns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentFilter = b.dataset.filter;
+    currentCardIdx = 0;
+    displayCard();
+    renderCardList();
+  };
+});
+G('resetBtn').onclick = function(){
+  if(confirm("Réinitialiser ?")){
+    cards = cards.map(c => Object.assign({}, c, { box:0, reviewCount:0, forgottenCount:0, lastReview:null, pronunciationScores:[] }));
+    saveProgress();
+    currentCardIdx = 0;
+    displayCard();
+    xp = 0; level = 1;
+    G('xpDisplay').innerText = '0/100';
+    G('xpFill').style.width = '0%';
+    G('levelDisplay').innerText = 'Niv. 1';
+  }
+};
+document.querySelectorAll('.lang-btn').forEach(b => {
+  b.onclick = function(){
+    document.querySelectorAll('.lang-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentLang = b.dataset.lang;
+    cards = loadLangCards(currentLang);
+    cards = loadProgress();
+    currentDeck = 0;
+    currentFilter = 'all';
+    filterBtns.forEach(x => x.classList.remove('active'));
+    document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+    currentCardIdx = 0;
+    showTrad = false;
+    displayCard();
+    updateStats();
+    renderCardList();
+    refreshDecks();
+    updateGamification();
+    if(recognition){ recognition.lang = getRecLang(currentLang); }
+    if(window.speechSynthesis) populateVoices();
+    if(G('tileWallPanel').classList.contains('visible')) renderTileWall();
+    updateMascot(spUser.role, currentLang);
+    showHero('welcome');
+  };
+});
+function initApp(){
+  cards = loadLangCards(currentLang);
+  cards = loadProgress();
+  refreshDecks();
+  initXP();
+  displayCard();
+  updateStats();
+  renderCardList();
+  updateGamification();
+  resetIdle();
+}
+initAvatarPicker();
+initColorPicker();
+renderLoginPage();
+var users = getUsers();
+if(users.length === 1) loginAsUser(users[0].id);
+})();
+</script>
+</body>
+</html>

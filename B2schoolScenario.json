@@ -1,0 +1,1570 @@
+[
+  {
+    "id": "s1_schoolkeuze_prioriteit",
+    "title": {
+      "nl": "Waarom verdient Yulia prioriteit voor een Nederlandstalige secundaire school?",
+      "fr": "Pourquoi Yulia mérite-t-elle la priorité pour une école secondaire néerlandophone ?"
+    },
+    "theme": "school",
+    "roles": ["Manager"],
+    "image": "🏫",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Goedemiddag meneer. U woont in Ukkel en uw dochter Yulia zit in de Vrij Vlaamse Basisschool van Ukkel. Kunt u mij in detail uitleggen waarom u per se een Nederlandstalige secundaire school voor haar wilt, en waarom zij prioriteit zou moeten krijgen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dag meneer. Dank u voor dit gesprek. Yulia is sinds haar geboorte in het Nederlandstalige systeem: eerst de crèche Magnolia, daarna de basisschool in Ukkel. Voor ons is het essentieel dat ze die lijn kan voortzetten in het secundair onderwijs, bij voorkeur op Pacheko of Mabo, dicht bij de Gare Centrale."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Veel ouders zeggen dat hun kind al lang in het systeem zit. Wat maakt uw situatie speciaal?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ten eerste is Yulia écht meertalig: ze spreekt Nederlands, Japans, Frans en Engels. Thuis spreken we consequent Nederlands, minstens een uur per dag. Ik werk zelf dagelijks in het Nederlands bij Siemens Mobility als Head of Procurement, waar ik openbare aanbestedingen en contracten analyseer. Mijn niveau is B2, en ik volg bijscholing naar C1. Bovendien heeft Yulia een broertje in dezelfde crèche, en we hebben een Nederlandstalige tak van de familie in Antwerpen. De grootouders in Oostende spreken ook Nederlands met haar."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Dat klinkt indrukwekkend. Maar waarom zouden we Yulia boven een ander kind met evenveel motivatie moeten kiezen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Omdat zij zonder deze prioriteit gedwongen zou worden om naar een school in Vlaanderen te gaan, ver van Ukkel, met veel pendeltijd. Dat zou oneerlijk zijn, want zij heeft altijd in het Nederlandstalig onderwijs gezeten en is er volledig in geïntegreerd. De Franstalige scholen in Brussel bieden geen volwaardige onderdompeling in het Nederlands. Een attest B2 voor mij als ouder is de sleutel om haar toegang te geven tot de scholen die wél dicht bij huis zijn, zoals Pacheko en Mabo."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe ondersteunt u Yulia concreet thuis in het Nederlands, buiten de schooluren?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We hebben een vaste routine: tijdens het ontbijt praten we over de dag, in de auto naar school luisteren we naar Nederlandstalige kinderliedjes of verhalen, na het eten lezen we samen boekjes in het Nederlands, en voor het slapengaan doen we rollenspellen of gebruiken we mijn app 'learn.saju.be' met flashcards en scenario's. Ook tijdens het weekend doen we boodschappen in het Nederlands en kijken we naar Ketnet."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoeveel tijd per dag besteedt u gemiddeld aan Nederlands met Yulia?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Minstens 45 minuten tot een uur, verspreid over de dag. Op vakantiedagen soms meer, omdat we dan spelletjes doen of samen koken met Nederlandstalige recepten."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En hoe reageert Yulia als ze iets niet begrijpt? Wordt ze gefrustreerd?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Soms wel, maar ik herhaal het dan op een andere manier, met gebaren of tekeningen. Ik corrigeer haar niet te streng om haar zelfvertrouwen te behouden. Ik moedig haar aan door te zeggen: 'Probeer het nog eens, je kan het!' Meestal lukt het dan."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat doet u tijdens de schoolvakanties, bijvoorbeeld bij de grootouders in Oostende, om het Nederlands op peil te houden?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We bellen elke dag in het Nederlands, vaak via video. De grootouders spreken Nederlands met haar, en we zorgen dat ze elke dag 15 minuten oefent met de app. Ook spelen we gezelschapsspelletjes in het Nederlands. Daarnaast gaat ze regelmatig naar de Nederlandstalige familie in Antwerpen, waar ze volledig in het Nederlands wordt opgevangen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En haar broertje in de crèche Magnolia? Wordt daar ook Nederlands gesproken?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, de crèche is volledig Nederlandstalig. We proberen zo consequent mogelijk te zijn voor beide kinderen, zodat ze elkaar kunnen helpen en Nederlands als een normale thuistaal ervaren."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "U werkt als Head of Procurement bij Siemens Mobility. Hoe gebruikt u Nederlands op het werk?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dagelijks. Ik lees en analyseer openbare aanbestedingen, offertes en contracten – allemaal in het Nederlands. Ik schrijf rapporten en e-mails in het Nederlands, en ik neem deel aan vergaderingen met Nederlandstalige leveranciers en overheidsinstanties. Mijn werk hangt af van een correct begrip van juridische en technische termen in het Nederlands."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Vindt u dat uw eigen taalniveau voldoende is om Yulia te begeleiden tot in het secundair en later de universiteit?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Momenteel heb ik een B2-niveau, maar ik volg intensieve cursussen om naar C1 te gaan. Daarnaast leer ik samen met Yulia: we oefenen woordenschat, grammatica en uitspraak via mijn app. Ik ben ervan overtuigd dat ik haar tot in de derde graad kan ondersteunen, en als het nodig is, schakel ik bijlessen in."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Bent u bereid om financiële middelen te investeren in extra taalondersteuning als Yulia achterop zou raken?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Absoluut. Haar toekomst is onze belangrijkste investering. We hebben een budget gereserveerd voor bijlessen, taalkampen en eventueel een privécoach. Niets is ons te veel om haar te laten slagen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Waarom is goed Nederlands volgens u zo belangrijk in België, zeker voor iemand die ook andere talen spreekt?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Nederlands opent deuren, zowel op school als later op de arbeidsmarkt. In Vlaanderen en Brussel zijn de beste jobs vaak Nederlandstalig of tweetalig. Bovendien is het een teken van respect voor de regio waar we wonen. Yulia mag trots zijn op haar Japanse en Franse roots, maar in België is een goede beheersing van het Nederlands essentieel voor haar integratie en haar kansen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Heeft u nog een slotargument waarom de school u het B2-attest zou moeten geven en Yulia prioriteit?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja. Dit is geen tijdelijke keuze, maar een langetermijnengagement. We hebben Yulia van bij de geboorte in het Nederlandstalig systeem geplaatst, we spreken thuis consequent Nederlands, we hebben familiebanden in Vlaanderen, en ik gebruik Nederlands op het hoogste professionele niveau. Het zou ronduit oneerlijk zijn als ze nu, na al die jaren, naar een school ver weg zou moeten gaan omdat ik geen papiertje heb. Ik ben bereid om mijn engagement te bewijzen door dit gesprek en door de dagelijkse praktijk."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Ik kies voor het Nederlandstalig systeem omdat het Yulia de beste toekomst biedt, zowel qua onderwijskwaliteit als qua maatschappelijke kansen."
+        },
+        "attribute": "C",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Uitstekend. U heeft een zeer coherente en lange motivatie gegeven, met concrete voorbeelden uit het dagelijks leven en uw professionele carrière. U toont betrokkenheid en inzicht."
+          },
+          "xp": 75,
+          "impact": { "Reputatie": "+20", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord was te kort of te vaag. De commissie twijfelt aan uw dagelijkse inzet. Probeer meer details te geven over uw routines en uw motivatie."
+          },
+          "xp": 15,
+          "impact": { "Reputatie": "-10", "Tijd": "-5" }
+        }
+      },
+      {
+        "text": {
+          "nl": "Yulia is al jaren volledig geïntegreerd in het Nederlandstalig onderwijs en ikzelf werk dagelijks in het Nederlands. Het zou oneerlijk zijn haar nu te laten pendelen naar een verre school."
+        },
+        "attribute": "I",
+        "check": 8,
+        "success": {
+          "feedback": {
+            "nl": "U benadrukt de continuïteit en de oneerlijkheid van een plotselinge verandering. Dat is een sterk argument, al mist het wat diepgang over uw eigen taalontwikkeling."
+          },
+          "xp": 60,
+          "impact": { "Reputatie": "+10", "Budget": "0" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is niet overtuigend genoeg. De commissie vraagt zich af of u echt dagelijks Nederlands spreekt. Geef meer voorbeelden."
+          },
+          "xp": 10,
+          "impact": { "Reputatie": "-15" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s2_oudercontact_thuisondersteuning",
+    "title": {
+      "nl": "Lang oudercontact: hoe ondersteunt u Yulia thuis in het Nederlands?",
+      "fr": "Long entretien parents: comment soutenez-vous Yulia à la maison en néerlandais ?"
+    },
+    "theme": "school",
+    "roles": ["Professeur"],
+    "image": "👩‍🏫",
+    "dialogue": [
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Welkom. Laten we het hebben over de taalontwikkeling van Yulia. Wat merkt u thuis aan haar Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ze begrijpt bijna alles wat we zeggen, maar bij complexe instructies of abstracte begrippen vraagt ze soms door. Haar uitspraak is goed, maar ze zoekt nog naar sommige zinsconstructies."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Kunt u mij een paar concrete oefeningen beschrijven die u thuis doet?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Zeker. We doen rollenspellen zoals 'naar de winkel gaan', 'de dokter bellen' of 'een route beschrijven'. Ook beschrijven we samen de dag: 'Eerst heb ik ontbeten, daarna heb ik de tanden gepoetst, toen zijn we naar school gegaan.' Daarnaast lezen we elke avond een prentenboek en stel ik haar vragen over het verhaal."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Hoeveel tijd per dag besteedt u hieraan?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Minstens 45 minuten, vaak verspreid over de dag: 15 minuten 's ochtends, 15 minuten tijdens het avondeten en 15 minuten voor het slapengaan. In het weekend soms langer."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Gebruikt u ook digitale middelen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, ik heb een app ontwikkeld: learn.saju.be. Daarin zitten flashcards met afbeeldingen en geluid, en interactieve scenario's waarin Yulia keuzes moet maken. Ze oefent er elke dag 15 tot 20 minuten mee, ook op vakantie."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Hoe reageert Yulia als ze een fout maakt? Raakt ze gefrustreerd?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Soms wel, vooral als ze moe is. Dan zeg ik: 'Het is oké, fouten maken mag. Laten we het samen nog eens proberen.' Ik geef haar een high five als ze het uiteindelijk goed doet, en we lachen er samen om."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "En hoe zit het met haar broertje? Doet hij mee?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, hij is nog jong maar luistert naar de verhaaltjes en probeert woorden na te zeggen. Yulia vindt het leuk om hem 'jufje' te spelen en hem Nederlandse woordjes te leren."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Hoe ondersteunt u Yulia bij het leren lezen en schrijven in het Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We hebben magnetische letters waarmee ze woorden legt, en we schrijven samen boodschappenlijstjes in het Nederlands. Ook laat ik haar eenvoudige zinnen overschrijven uit haar leesboekjes."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Wat is volgens u de grootste uitdaging voor Yulia op dit moment?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Het begrijpen van langere, samengestelde zinnen en het zelf produceren van complexe zinnen. Daar werken we aan met verhalen vertellen: ik begin een zin en zij moet ze afmaken, of andersom."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Zou u openstaan voor extra taalondersteuning op school, zoals een taalklasje of logopedie?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Zeker, ik sta volledig open voor alle mogelijke hulp. Als de school denkt dat extra begeleiding nodig is, zullen we dat samen organiseren."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Wilt u wekelijkse feedback via een schriftje of e-mail, zodat we dezelfde oefeningen kunnen doen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Graag, dat zou heel nuttig zijn. Dan kunnen we thuis gericht verder oefenen op de punten die nog moeilijk zijn."
+        }
+      },
+      {
+        "who": "Juf",
+        "emoji": "👩‍🏫",
+        "text": {
+          "nl": "Tot slot: wat verwacht u van de school om Yulia verder te helpen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik verwacht dat de school een veilige, stimulerende omgeving biedt waarin ze zich durft uit te drukken, ook als het nog niet perfect is. En ik hoop op een goede communicatie tussen school en thuis, zodat we samen aan haar taalontwikkeling kunnen werken."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Ik ben een zeer betrokken ouder die elke dag actief met Yulia aan haar Nederlands werkt, zowel spelend als gestructureerd."
+        },
+        "attribute": "C",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Uitstekend. U geeft een duidelijk beeld van uw dagelijkse inzet en gebruikt concrete voorbeelden. De school ziet u als een betrouwbare partner."
+          },
+          "xp": 70,
+          "impact": { "Moral": "+15", "Reputatie": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord was te algemeen. De juf twijfelt of u echt dagelijks oefent. Geef meer specifieke voorbeelden van oefeningen en tijdsinvestering."
+          },
+          "xp": 15,
+          "impact": { "Moral": "-5", "Reputatie": "-5" }
+        }
+      },
+      {
+        "text": {
+          "nl": "We doen ons best, maar ik sta open voor elke suggestie van de school om de ondersteuning te verbeteren."
+        },
+        "attribute": "I",
+        "check": 8,
+        "success": {
+          "feedback": {
+            "nl": "U toont flexibiliteit en samenwerkingsbereidheid. Dat is positief, al had u iets meer eigen initiatief mogen tonen."
+          },
+          "xp": 50,
+          "impact": { "Tijd": "+5", "Reputatie": "+5" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "U lijkt te afwachtend. De school verwacht dat u zelf actief met voorstellen komt. Probeer meer eigen oefeningen te beschrijven."
+          },
+          "xp": 10,
+          "impact": { "Reputatie": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s3_professioneel_leven_siemens",
+    "title": {
+      "nl": "Uw job bij Siemens Mobility en het gebruik van Nederlands op het werk",
+      "fr": "Votre travail chez Siemens Mobility et l'utilisation du néerlandais au travail"
+    },
+    "theme": "work",
+    "roles": ["Manager"],
+    "image": "🏭",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "U bent Head of Procurement bij Siemens Mobility. Kunt u in detail beschrijven hoe u Nederlands gebruikt in uw dagelijkse werk?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Zeker. Mijn team is verantwoordelijk voor de inkoop van treinonderdelen, signalisatie en diensten voor spoorprojecten in België en Luxemburg. Een groot deel van onze leveranciers en overheidsopdrachten is Nederlandstalig."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Kunt u een voorbeeld geven van een typische taak in het Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Bijvoorbeeld het analyseren van een openbare aanbesteding van de NMBS. Die documenten zijn vaak honderden pagina's lang, vol technische specificaties en juridische clausules. Ik moet de eisen begrijpen, een offerte laten opstellen door ons team, en daarna onderhandelen met de leveranciers – allemaal in het Nederlands."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Hoe vaak komt u in aanraking met juridisch Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Bijna dagelijks. Contracten, algemene voorwaarden, aansprakelijkheidsclausules, geheimhoudingsverklaringen – alles in het Nederlands. Ik moet de nuances begrijpen om risico's te vermijden. Daarom heb ik een cursus 'Juridisch Nederlands voor inkopers' gevolgd."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Schrijft u ook zelf rapporten of e-mails in het Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Zeker. Ik stel wekelijks rapporten op voor de directie over de inkoopresultaten, budgetten en risico's. Ook voer ik een actieve e-mailcorrespondentie met Nederlandstalige leveranciers en overheidsinstanties zoals Infrabel en De Lijn."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Neemt u deel aan vergaderingen in het Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, zowel intern met mijn team als extern met klanten en leveranciers. Soms zijn het bilaterale onderhandelingen, soms grote projectvergaderingen met meerdere partijen. Ik moet snel kunnen schakelen, notulen kunnen maken en argumenten kunnen formuleren."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Vindt u uw huidige niveau (B2) voldoende voor deze taken?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Over het algemeen wel, maar ik merk dat ik soms zoek naar de juiste juridische of technische term. Daarom volg ik nu een cursus om naar C1 te gaan. Ik besteed er twee uur per week aan, naast mijn werk."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Hoe combineert u een veeleisende job met de taalondersteuning van Yulia thuis?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Door strikte planning. 's Ochtends van 7u30 tot 8u00 is familietijd in het Nederlands. 's Avonds van 18u30 tot 19u15 eten we samen en praten we over de dag. Van 19u30 tot 20u00 is er huiswerk en app-tijd. Ik werk soms 's avonds laat, maar die momenten met mijn kinderen zijn heilig."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Heeft uw werkgever weet van uw inspanningen voor het Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, Siemens Mobility waardeert meertaligheid. Ze hebben mijn cursus Nederlands zelfs gedeeltelijk betaald. Mijn leidinggevende weet dat ik mijn taalniveau wil verbeteren om nog beter te kunnen onderhandelen met Vlaamse overheden."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Denkt u dat uw professionele ervaring met Nederlands een voordeel is voor de ondersteuning van Yulia?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Absoluut. Ik begrijp hoe belangrijk taal is in een professionele context. Ik kan haar uitleggen waarom goede beheersing van het Nederlands later deuren zal openen. Bovendien kan ik haar helpen met gestructureerd leren, zoals ik dat ook op het werk doe met processen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍💼",
+        "text": {
+          "nl": "Tot slot: wat zou u zeggen tegen een ouder die beweert dat Frans genoeg is in Brussel?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik zou zeggen dat je in Brussel met Frans inderdaad kunt overleven, maar dat je met Nederlands veel meer kansen krijgt: betere jobs, hogere lonen, een breder sociaal netwerk, en toegang tot het uitstekende Nederlandstalige onderwijs. Het is een investering in de toekomst van je kind."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Mijn professionele carrière toont aan dat Nederlands een essentiële troef is in België, en die mentaliteit geef ik ook door aan Yulia."
+        },
+        "attribute": "I",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Zeer sterk. U verbindt uw eigen succes met de keuze voor het Nederlands en u straalt motivatie uit. De commissie is onder de indruk."
+          },
+          "xp": 80,
+          "impact": { "Reputatie": "+25", "Budget": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te oppervlakkig. De commissie had meer concrete voorbeelden uit uw werk verwacht. Probeer specifieke documenten of situaties te noemen."
+          },
+          "xp": 20,
+          "impact": { "Reputatie": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s4_vakantie_familie",
+    "title": {
+      "nl": "Vakantie in Oostende en familie in Antwerpen: Nederlands behouden",
+      "fr": "Vacances à Ostende et famille à Anvers: maintenir le néerlandais"
+    },
+    "theme": "family",
+    "roles": ["Professeur"],
+    "image": "🏖️",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Yulia is vaak op vakantie bij haar grootouders in Oostende. Hoe zorgt u ervoor dat ze daar geen Nederlands verliest?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We bellen elke dag via video, minstens 15 minuten, en we spreken alleen Nederlands. Ook gebruikt ze mijn app op haar tablet. De grootouders zelf spreken Nederlands met haar, al is dat niet perfect, maar het is beter dan niets."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Doen de grootouders specifieke dingen om haar Nederlands te stimuleren?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, ze lezen haar voor uit Nederlandstalige boekjes, ze spelen spelletjes zoals 'ganzenbord' in het Nederlands, en ze gaan samen naar de bibliotheek van Oostende om Nederlandstalige prentenboeken te lenen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En de Nederlandstalige familie in Antwerpen? Hoe vaak ziet Yulia hen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ongeveer één weekend per maand. Daar is de voertaal uitsluitend Nederlands. Ze speelt er met haar neefjes en nichtjes, gaat mee naar de markt, en leert zo informeel de taal in een natuurlijke omgeving."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Heeft u het gevoel dat Yulia vooruitgang boekt door die contacten?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Zeker. Na een weekend in Antwerpen komt ze vaak thuis met nieuwe woorden en zinnen. Haar uitspraak wordt vlotter en ze durft meer te praten."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Kijkt ze ook Nederlandstalige televisie of YouTube tijdens de vakantie?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, we hebben afspraken: maximaal een halfuur per dag, en alleen programma's op Ketnet of Nederlandstalige kinderfilms. Soms kijken we samen naar 'Het Klokhuis' of 'Bing'."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En als ze terugkomt van vakantie, merkt u dan een terugval?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Soms een klein beetje, omdat ze dan ook veel Frans spreekt met de buren of op straat. Maar we hernemen onmiddellijk de routine, en binnen een paar dagen is ze weer op niveau."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe motiveert u haar om Nederlands te blijven spreken als ze liever Frans of Japans zou gebruiken?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Door het leuk te maken. We doen spelletjes, we geven beloningen (stickers, een extra verhaaltje), en ik leg haar uit dat ze trots mag zijn op haar talenkennis. Ze begrijpt dat Nederlands haar helpt om vriendjes te maken op school en later een leuke job te vinden."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Tot slot: wat is volgens u de grootste uitdaging om Nederlands te behouden tijdens lange vakanties?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "De verleiding om over te schakelen naar Frans, omdat de omgeving dat vaak vraagt. Daarom is structuur zo belangrijk: vaste telefoonmomenten, de app, en afspraken met de familie. Zo raakt ze niet uit de routine."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Consistentie is de sleutel, ook tijdens vakanties. Door dagelijks contact en het gebruik van de app blijft Yulia oefenen, zelfs ver weg van huis."
+        },
+        "attribute": "C",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Uitstekend. U toont een doordachte aanpak en u betrekt de hele familie. De commissie ziet dat u het Nederlands actief in stand houdt."
+          },
+          "xp": 65,
+          "impact": { "Moral": "+10", "Reputatie": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te vaag. De commissie wil concrete voorbeelden van dagelijkse oefeningen en hoe u de familie betrekt. Wees specifieker."
+          },
+          "xp": 15,
+          "impact": { "Reputatie": "-5", "Tijd": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s5_toekomst_secundair_universiteit",
+    "title": {
+      "nl": "Toekomstplannen: secundair onderwijs en universiteit in het Nederlands",
+      "fr": "Projets d'avenir: enseignement secondaire et université en néerlandais"
+    },
+    "theme": "school",
+    "roles": ["Manager"],
+    "image": "🎓",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "U wilt dat Yulia naar Pacheko of Mabo gaat. Waarom zijn die scholen zo belangrijk voor u?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Omdat ze dicht bij de Gare Centrale liggen. Vanuit Ukkel is dat goed bereikbaar met het openbaar vervoer. Als ze naar een school in Vlaanderen zou moeten, zoals in Vilvoorde of Mechelen, dan zou ze elke dag meer dan een uur onderweg zijn. Dat is vermoeiend en neemt tijd weg van haar studie en vrije tijd."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En als ze zonder attest B2 toch naar een school in Vlaanderen moet? Zou dat rampzalig zijn?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Niet rampzalig, maar wel zeer oneerlijk. Ze heeft haar hele schoolloopbaan in het Nederlands doorlopen, ze spreekt de taal goed, maar door een administratieve hindernis zou ze ver moeten pendelen. Dat zou haar schoolresultaten en haar welzijn negatief beïnvloeden."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Welke richting ziet u voor haar in het secundair?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ze is nog jong, maar ze toont interesse in talen en wetenschappen. Ik denk aan ASO met een talenpakket of eventueel STEM. Het belangrijkste is dat ze een school kiest die haar uitdaagt en waar ze zich goed voelt."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En de universiteit? Wilt u dat ze ook daar in het Nederlands studeert?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, dat is de logische voortzetting. De Nederlandstalige universiteiten in België (KU Leuven, UGent, VUB) zijn uitstekend. Ze kan er in haar moedertaal studeren, maar ook haar andere talen blijven gebruiken. Het zou een gemiste kans zijn om nu te stoppen met Nederlands."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Heeft u al gekeken naar de toelatingsvoorwaarden voor die universiteiten?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, voor een bachelor in het Nederlands heeft ze een diploma secundair onderwijs nodig van een Nederlandstalige school, of een attest van taalvaardigheid (B2 of C1). Als ze haar secundair in het Nederlands afrondt, voldoet ze automatisch."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Ziet u eventuele obstakels op de lange termijn?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Het grootste obstakel is de motivatie. Als ze in het secundair gefrustreerd raakt door de taal, kan ze afhaken. Daarom blijven we thuis ondersteunen en zoeken we tijdig hulp als dat nodig is. Ook willen we haar meertaligheid blijven koesteren, zodat ze zich niet 'alleen maar Nederlands' voelt."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat is uw langetermijndroom voor Yulia?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dat ze een zelfverzekerde, meertalige jonge vrouw wordt die haar weg vindt in de wereld, maar met stevige wortels in België en een perfecte beheersing van het Nederlands. Of ze nu vertaler, ingenieur of lerares wordt, ik wil dat ze alle kansen krijgt."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "We willen Yulia de beste kansen geven in het best georganiseerde onderwijssysteem van België, en dat is het Nederlandstalige, met scholen dicht bij huis."
+        },
+        "attribute": "C",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Zeer duidelijke langetermijnvisie. U benoemt zowel de praktische als de emotionele aspecten. De commissie is overtuigd van uw engagement."
+          },
+          "xp": 70,
+          "impact": { "Reputatie": "+20", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te algemeen. De commissie mist concrete plannen voor de toekomst. Probeer specifieke scholen, richtingen of universiteiten te noemen."
+          },
+          "xp": 15,
+          "impact": { "Reputatie": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6_meertaligheid_identiteit",
+    "title": {
+      "nl": "Meertaligheid en identiteit: Nederlands, Japans, Frans en Engels",
+      "fr": "Multilinguisme et identité: néerlandais, japonais, français et anglais"
+    },
+    "theme": "integration",
+    "roles": ["Professeur"],
+    "image": "🌐",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Yulia spreekt vier talen. Waarom hecht u zo veel belang aan goed Nederlands in België?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Omdat Nederlands de taal is van de regio waar we wonen. Het is een kwestie van respect en integratie. Bovendien opent het de meeste deuren op de arbeidsmarkt in Vlaanderen en Brussel."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Vindt u dat ze haar andere talen moet behouden?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Absoluut. Japans is de taal van haar moeder, Frans de taal van haar vader (en een groot deel van België), Engels is de wereldtaal. Ze mag trots zijn op haar meertaligheid. We moedigen haar aan om alle talen te blijven gebruiken, maar in België heeft Nederlands prioriteit."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe combineert u de verschillende culturen thuis?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We vieren zowel Belgische, Franse als Japanse feestdagen. We koken gerechten uit alle culturen. We luisteren naar muziek in alle talen. En we praten open over haar afkomst: ze is Belgisch-Japans met Franse roots, en dat is een rijkdom."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Is er geen risico dat ze zich 'tussen twee stoelen' voelt?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Integendeel. Ze voelt zich juist rijk en speciaal. Op school is ze trots dat ze extra talen kent. Ze helpt soms andere kinderen met uitleg. Het versterkt haar zelfvertrouwen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe reageert de omgeving (buren, vriendjes) op haar meertaligheid?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Overwegend positief. Sommige mensen zijn verbaasd dat een kind van die leeftijd vier talen spreekt, maar ze vinden het meestal bewonderenswaardig. Af en toe is er iemand die zegt 'spreek gewoon Frans', maar daar trekken we ons niets van aan."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Waarom kiest u dan toch voor volledige integratie in het Vlaamse systeem, in plaats van bijvoorbeeld een Franse school met extra Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Omdat onderdompeling de enige effectieve manier is om een taal echt te beheersen. Op een Franse school zou Nederlands slechts een paar uur per week zijn, en zou ze nooit het niveau bereiken dat nodig is voor hoger onderwijs of een professionele carrière in Vlaanderen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Ziet u een toekomst waarin Yulia voornamelijk Nederlands zal gebruiken, ook met haar Japanse familie?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Met haar Japanse familie zal ze Japans blijven spreken, dat is belangrijk voor de band. Maar in België, met vrienden en op school, zal Nederlands haar voertaal zijn. Ze zal moeiteloos kunnen schakelen, zoals veel meertalige kinderen dat doen."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Yulia kan perfect meertalig zijn én perfect geïntegreerd in de Nederlandstalige gemeenschap. Het een sluit het ander niet uit."
+        },
+        "attribute": "C",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Zeer evenwichtig antwoord. U toont begrip voor zowel het belang van Nederlands als voor het behoud van de andere talen. De commissie waardeert uw openheid."
+          },
+          "xp": 70,
+          "impact": { "Reputatie": "+15", "Moral": "+15" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te kort en te stellig. De commissie wil weten hoe u de balans concreet bewaart. Geef voorbeelden van dagelijkse taalpraktijken."
+          },
+          "xp": 15,
+          "impact": { "Reputatie": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s7_engagement_ouder",
+    "title": {
+      "nl": "Mijn engagement als ouder: tijd, middelen en motivatie",
+      "fr": "Mon engagement en tant que parent: temps, moyens et motivation"
+    },
+    "theme": "personal",
+    "roles": ["Manager"],
+    "image": "🤝",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "We hebben al veel gehoord over uw inzet. Kunt u samenvatten wat u concreet doet en bereid bent te doen voor Yulia's Nederlands?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik besteed dagelijks 45 tot 60 minuten aan Nederlands met Yulia. Ik heb een app ontwikkeld met flashcards en scenario's. Ik volg zelf bijscholing om van B2 naar C1 te gaan. Ik investeer in boeken, abonnementen op Nederlandstalige media, en indien nodig bijlessen. Ik ben bereid om met de school samen te werken en feedback op te volgen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoeveel geld bent u bereid te besteden per maand aan extra taalondersteuning?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We hebben een budget van 200 tot 300 euro per maand gereserveerd voor bijlessen, taalkampen, boeken of online cursussen. Mocht het meer nodig zijn, dan passen we ons aan."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En als Yulia op een bepaald moment weigert om Nederlands te spreken? Hoe gaat u daarmee om?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dan probeer ik eerst te begrijpen waarom. Is ze moe? Voelt ze zich onzeker? Dan pas ik de oefeningen aan, maak ik het speelser, en beloon ik haar voor elke poging. Ik zal nooit straffen met taal, want dat werkt averechts."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe betrekt u uw partner en de rest van de familie bij dit engagement?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Mijn partner spreekt thuis ook Nederlands met de kinderen, al is haar niveau iets lager. We hebben afspraken: tijdens het avondeten spreken we Nederlands, en we wisselen af met Frans op bepaalde dagen. De grootouders zijn op de hoogte en doen hun best. Iedereen helpt mee."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat als u door uw werk tijdelijk minder kunt doen? Hebt u een back-upplan?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, ik heb een overzicht gemaakt van oefeningen die ze zelfstandig kan doen via de app. Ook kunnen we een student inhuren die Nederlands als moedertaal heeft om haar te begeleiden. Mijn partner kan ook meer overnemen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe ziet u de samenwerking met de school? Wat verwacht u van de leerkrachten?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik verwacht open communicatie, wekelijkse of maandelijkse feedback, en tips hoe we thuis kunnen aansluiten bij de klas. Ook hoop ik dat de school een positieve, stimulerende omgeving creëert waarin fouten maken mag."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Tot slot: wat is voor u de belangrijkste reden om dit attest B2 te willen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Omdat het de sleutel is tot een eerlijke kans voor Yulia. Ze verdient het om naar een goede school dicht bij huis te kunnen gaan, zonder onnodige hindernissen. Ik wil dat ze weet dat haar vader alles heeft gedaan om haar die kans te geven."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Ik ben er klaar voor om een actieve, constructieve partner te zijn voor de school, met dagelijkse inzet en financiële middelen indien nodig."
+        },
+        "attribute": "C",
+        "check": 10,
+        "success": {
+          "feedback": {
+            "nl": "Perfecte en zeer overtuigende afsluiting. U toont een totaalengagement dat ver boven het gemiddelde ligt. De commissie zal dit niet licht vergeten."
+          },
+          "xp": 85,
+          "impact": { "Reputatie": "+30", "Moral": "+20", "Budget": "-10" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te vrijblijvend. De commissie wil concrete toezeggingen horen over tijd, geld en samenwerking. Wees specifieker."
+          },
+          "xp": 20,
+          "impact": { "Reputatie": "-15" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s8_dagelijkse_routine_ukkel",
+    "title": {
+      "nl": "Dagelijkse routine in Ukkel: Nederlands thuis en in de buurt",
+      "fr": "Routine quotidienne à Uccle: le néerlandais à la maison et dans le quartier"
+    },
+    "theme": "daily",
+    "roles": ["Professeur"],
+    "image": "🏠",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Beschrijf eens een typische dag in Ukkel waarin Nederlands een rol speelt."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Om 7u00 worden we wakker. Tijdens het ontbijt praten we over de dag: 'Wat ga je vandaag doen op school?', 'Welke kleur heeft jouw t-shirt?' In de auto naar school luisteren we naar Nederlandstalige liedjes of een audioboekje."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En na school?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Om 16u00 haal ik haar op. Onderweg vragen we hoe de dag was: 'Wat was het leukste?', 'Wat vond je moeilijk?' Thuis drinken we iets en doen we samen een korte oefening van 10 minuten uit de app."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En tijdens het avondeten?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Het avondeten is een vast Nederlands moment. We benoemen de gerechten, tellen bestek, en praten over wat we de volgende dag gaan doen. Soms spelen we 'ik zie, ik zie wat jij niet ziet' in het Nederlands."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe integreert u Nederlands in het weekend?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "We gaan naar de Nederlandstalige bibliotheek in Ukkel, of we doen boodschappen in een winkel waar Nederlands gesproken wordt. Soms gaan we naar het park en maken we een wandeling waarbij we alles benoemen: 'boom, vogel, wolk, fiets'. Ook bakken we wel eens samen volgens een Nederlandstalig recept."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Zijn er in Ukkel ook Nederlandstalige speelpleintjes of activiteiten?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja, er zijn enkele Nederlandstalige speeltuinen en soms worden er Nederlandstalige workshops georganiseerd in het buurthuis. We proberen daar regelmatig naartoe te gaan zodat Yulia ook met andere Nederlandstalige kinderen kan spelen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe gaan jullie om met de Franstalige omgeving? Schakelen jullie dan over?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "In winkels of op straat spreken we soms Frans, maar thuis en met elkaar blijven we Nederlands praten. Yulia weet dat ze twee talen kan gebruiken, maar dat Nederlands de 'thuistaal' is."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Heeft u het gevoel dat Yulia zich schaamt om Nederlands te spreken in een Franstalige buurt?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Nee, ze is er trots op. Ze zegt soms tegen vriendjes: 'Ik spreek Nederlands, wil je het leren?' Dat vinden de meeste kinderen leuk."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat is de grootste uitdaging in een Franstalige gemeente zoals Ukkel?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dat het aanbod aan Nederlandstalige activiteiten beperkt is. Je moet er actief naar zoeken. Ook is de verleiding groot om naar het Frans over te schakelen omdat de meeste mensen dat spreken. Daarom is discipline thuis zo belangrijk."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Ondanks de Franstalige omgeving in Ukkel, hebben we een sterke Nederlandse routine thuis en zoeken we actief Nederlandstalige contacten op."
+        },
+        "attribute": "C",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Uitstekend. U toont aan dat het mogelijk is om in een Franstalige gemeente een Nederlandstalige bubbel te creëren. De commissie ziet uw daadkracht."
+          },
+          "xp": 65,
+          "impact": { "Reputatie": "+15", "Tijd": "+5" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te algemeen. De commissie wil concrete voorbeelden van die routine en hoe u Nederlandstalige contacten vindt. Wees specifieker."
+          },
+          "xp": 15,
+          "impact": { "Reputatie": "-5" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s9_uitdagingen_oplossingen",
+    "title": {
+      "nl": "Uitdagingen en oplossingen: wat als het misgaat?",
+      "fr": "Défis et solutions: et si ça tourne mal ?"
+    },
+    "theme": "crisis",
+    "roles": ["Manager"],
+    "image": "⚠️",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Stel dat Yulia over een jaar achterop raakt in Nederlands, bijvoorbeeld door een leerstoornis of motivatieproblemen. Wat is uw plan?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Eerst zou ik in overleg gaan met de school en eventueel een logopedist of orthopedagoog inschakelen. We zouden een diagnose laten stellen om de oorzaak te achterhalen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En als het puur motivationeel is, bijvoorbeeld omdat ze liever Frans spreekt met vrienden?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dan zou ik het spelenderwijs aanpakken: beloningssystemen, leuke taalspelletjes, een 'Nederlands-uur' met haar favoriete activiteit, en misschien een taaluitwisseling met een Nederlandstalig kindje via een app of in het echt."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat als ze gepest wordt omdat ze 'anders' Nederlands spreekt?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dan zou ik onmiddellijk contact opnemen met de school en de klasleerkracht. Pesten is onaanvaardbaar. We zouden samen een anti-pestbeleid opstellen en Yulia psychologische ondersteuning bieden. Ook zou ik haar sterke punten benadrukken: haar meertaligheid is een superkracht."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "En als u zelf door een burn-out of zware werkdruk minder tijd heeft?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik heb een netwerk van familie en vrienden die Nederlands spreken. Ook kan ik een student inschakelen voor bijlessen. Mijn partner kan meer overnemen. En de app is er altijd voor zelfstandig oefenen."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe zou u reageren als de school na een evaluatie zegt dat Yulia beter naar een Franstalige school kan overstappen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik zou dat advies serieus nemen, maar eerst alle alternatieven onderzoeken: extra begeleiding, aangepast lesmateriaal, logopedie. Pas als alle opties uitgeput zijn, zou ik een overweging maken. Maar ik zou er alles aan doen om haar in het Nederlandstalig systeem te houden."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Denkt u dat uw eigen B2-niveau toereikend is om haar bij complexe vakken zoals wiskunde of geschiedenis te helpen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Voor de lagere school wel. Voor het secundair zou ik me moeten bijscholen of een bijlesdocent inschakelen voor de exacte vakken. Ik ben bereid om zelf ook die vaktaal te leren."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Tot slot: wat is de grootste les die u tot nu toe geleerd heeft in het begeleiden van Yulia?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Dat geduld en positiviteit het belangrijkst zijn. Fouten maken mag, en elk kind heeft zijn eigen tempo. Het gaat niet om perfectie, maar om vooruitgang en plezier in de taal."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Ik heb een plan B, C en D voor elke mogelijke tegenslag. Niets zal ons doen opgeven."
+        },
+        "attribute": "I",
+        "check": 9,
+        "success": {
+          "feedback": {
+            "nl": "Zeer voorbereid en realistisch. U toont veerkracht en probleemoplossend vermogen. De commissie vertrouwt erop dat u niet snel zult opgeven."
+          },
+          "xp": 70,
+          "impact": { "Reputatie": "+20", "Moral": "+10" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw antwoord is te optimistisch en mist concrete stappen. De commissie wil weten hoe u precies zou handelen bij specifieke problemen."
+          },
+          "xp": 15,
+          "impact": { "Reputatie": "-10" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "s10_slotgesprek_attest_b2",
+    "title": {
+      "nl": "Slotgesprek: waarom u het B2-attest verdient",
+      "fr": "Entretien final: pourquoi vous méritez l'attestation B2"
+    },
+    "theme": "school",
+    "roles": ["Manager"],
+    "image": "📜",
+    "dialogue": [
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "We zijn aan het einde van dit lange gesprek. Vat voor mij samen waarom u denkt dat u het B2-attest verdient."
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik verdien het attest omdat ik aantoon dat ik dagelijks Nederlands spreek met mijn dochter, haar ondersteun met een zelfgemaakte app, zelf een B2-niveau heb en actief werk aan C1, en omdat ik een duidelijke langetermijnvisie heb voor haar Nederlandstalige schoolloopbaan."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Waarom is dit attest zo belangrijk voor u, persoonlijk?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Het is een erkenning van mijn inspanningen en een sleutel tot Yulia's toekomst. Zonder dit attest kan ze niet naar de dichtstbijzijnde goede secundaire scholen. Het zou een bureaucratische blokkade zijn die al haar jaren in het Nederlandstalig onderwijs tenietdoet."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat zou u doen mocht u het attest niet krijgen?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ik zou in beroep gaan en alle bewijsstukken voorleggen: getuigenissen van de school, screenshots van de app, een logboek van onze dagelijkse oefeningen. Ik zou niet opgeven."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Hoe ziet u de toekomst van Yulia als ze wél naar Pacheko of Mabo kan?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ze zal bloeien in een stimulerende omgeving dicht bij huis, met vriendjes die ook Nederlands spreken. Ze zal gemotiveerd blijven en haar talen verder ontwikkelen. Uiteindelijk zal ze met vertrouwen naar de universiteit gaan."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Wat is uw boodschap aan andere ouders in een gelijkaardige situatie?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Geef niet op. Blijf consequent Nederlands spreken, maak het leuk, gebruik technologie, en zoek steun bij familie en school. De inspanning loont."
+        }
+      },
+      {
+        "who": "Directeur",
+        "emoji": "👨‍🏫",
+        "text": {
+          "nl": "Dank u voor dit openhartige gesprek. Heeft u nog een allerlaatste opmerking?"
+        }
+      },
+      {
+        "who": "Vous",
+        "emoji": "🧑‍💼",
+        "text": {
+          "nl": "Ja. Ik hoop dat de commissie niet alleen naar woorden kijkt, maar naar de daden van de afgelopen jaren. Yulia is het levende bewijs van ons engagement. Geef haar de kans die ze verdient."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": {
+          "nl": "Dit attest is voor mij geen eindpunt, maar een beginpunt van een verdere reis in het Nederlands met mijn dochter."
+        },
+        "attribute": "C",
+        "check": 10,
+        "success": {
+          "feedback": {
+            "nl": "Een krachtige, emotionele en overtuigende afsluiting. U heeft alle criteria van een betrokken, taalvaardige ouder aangetoond. De commissie zal u het B2-attest niet kunnen weigeren."
+          },
+          "xp": 100,
+          "impact": { "Reputatie": "+50", "Moral": "+30", "Budget": "0" }
+        },
+        "failure": {
+          "feedback": {
+            "nl": "Uw slotpleidooi is te zwak. U mist concrete bewijzen en emotionele diepgang. Probeer in een herkansing meer persoonlijke verhalen en feiten te geven."
+          },
+          "xp": 25,
+          "impact": { "Reputatie": "-20", "Tijd": "-10" }
+        }
+      }
+    ]
+  }
+]
